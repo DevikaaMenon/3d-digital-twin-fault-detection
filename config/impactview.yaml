@@ -1,0 +1,15 @@
+# Chapter feature 3: impact view in the dashboard (GET /impact). Simulation sources only.
+# When a machine is warned about, the dashboard asks for an ESTIMATE of what an unplanned stop of
+# that machine would do to the rest of the line. The backend forks the running simulation (the
+# what-if fork, ADR 0031): one copy unchanged, one copy with the machine out of service for the
+# assumed unplanned outage, both run `outage + tail_s` seconds.
+# The outage comes from the pre-registered chapter assumptions (base case), so the view and the
+# feature 2 study use the same numbers: outage = mean of repair_delay_s + repair_s.
+assumptions: config/chapter/impact.yaml
+tail_s: 300                 # simulated after the outage ends, while the buffers refill / drain
+min_extra_s: 15             # list a machine when it is starved / blocked this much longer than unchanged
+history_s: 1                # readings before the fork sent along (the view needs none)
+request_timeout_s: 60
+label: >-
+  Estimate from simulation assumptions: an unplanned stop of this machine for the assumed
+  repair time, simulated from the current state of the line. Not a forecast or a measurement.

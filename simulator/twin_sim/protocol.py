@@ -52,6 +52,10 @@ class Simulator(Protocol):
 
     def machine(self, machine_id: str) -> MachineDyn: ...
 
+    def output_count(self, machine_id: str) -> int:
+        """Parts that have left the line of ``machine_id`` so far."""
+        ...
+
     def snapshot(self) -> Any: ...
 
     def clone_from(self, snap: Any) -> Simulator:

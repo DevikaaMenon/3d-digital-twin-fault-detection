@@ -62,10 +62,18 @@ def run_fork(
     baseline = template.clone_from(fork.snapshot)
     changed = template.clone_from(fork.snapshot)
     ack = changed.apply_command(_command(req, fork.as_of))
+    start = baseline.output_count(req.machine_id)
     unchanged = _run(baseline, req.horizon_s)
+    made = baseline.output_count(req.machine_id) - start
     # a rejected change leaves the copy as it was: the projection equals the baseline
-    scenario = unchanged if ack.status is AckStatus.REJECTED else _run(changed, req.horizon_s)
+    if ack.status is AckStatus.REJECTED:
+        scenario, made2 = unchanged, made
+    else:
+        scenario = _run(changed, req.horizon_s)
+        made2 = changed.output_count(req.machine_id) - start
     return WhatIfSimResult(
+        baseline_produced=made,
+        scenario_produced=made2,
         as_of=fork.as_of,
         action_status=ack.status,
         action_reason=ack.reason,

@@ -1098,3 +1098,29 @@ details.about li + li {
   margin-right: 6px;
   padding-right: 6px;
 }
+
+/* Impact view (chapter feature 3): an estimate, so it is framed and labelled as one. */
+.impact-card {
+  border: 1px dashed var(--warn, #b7791f);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 8px;
+}
+.impact-card .card-head h3 {
+  margin: 0;
+}
+.impact-label {
+  font-style: italic;
+}
+.impact-headline {
+  font-weight: 600;
+  margin: 0;
+}
+.impact-machines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}

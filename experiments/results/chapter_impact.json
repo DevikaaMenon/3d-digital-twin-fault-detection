@@ -1,0 +1,5228 @@
+{
+  "label": "pre-registered assumptions; alarms post-hoc",
+  "runs": 30,
+  "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 11,
+    "ci": 0.95
+  },
+  "base": {
+    "prep_s": 60.0,
+    "planned_s": 300.0,
+    "rearm_s": 60.0,
+    "repair_delay_s": [
+      120.0,
+      600.0
+    ],
+    "repair_s": 600.0,
+    "jam_clear_s": [
+      30.0,
+      120.0
+    ],
+    "falsealarm_parts": 0.0
+  },
+  "settings": [
+    {
+      "setting": "base",
+      "value": null,
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 40.3,
+            "benefit": {
+              "mean": 63.93333333333333,
+              "lo": 37.05750000000001,
+              "hi": 93.27499999999999
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              63.93333333333333
+            ],
+            "seed_min": 63.93333333333333,
+            "seed_max": 63.93333333333333,
+            "starved_s": 560.0,
+            "blocked_s": 266.53333333333336,
+            "downtime_s": 370.6666666666667,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 540.5333333333333,
+              "lo": 228.7983333333334,
+              "hi": 906.8974999999998
+            },
+            "blocked_s_saved": {
+              "mean": 601.4333333333333,
+              "lo": 322.89916666666676,
+              "hi": 932.1024999999998
+            }
+          },
+          "gru": {
+            "lost_parts": 41.72222222222222,
+            "benefit": {
+              "mean": 62.51111111111111,
+              "lo": 34.99416666666667,
+              "hi": 92.44861111111109
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              62.6,
+              62.4,
+              62.53333333333333
+            ],
+            "seed_min": 62.4,
+            "seed_max": 62.6,
+            "starved_s": 591.7555555555556,
+            "blocked_s": 263.34444444444443,
+            "downtime_s": 395.4,
+            "actions": 1.0222222222222221,
+            "prevented": 0.9222222222222223,
+            "late": 0.3,
+            "false_actions": 0.1,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 508.7777777777779,
+              "lo": 159.71305555555557,
+              "hi": 904.6149999999999
+            },
+            "blocked_s_saved": {
+              "mean": 604.6222222222223,
+              "lo": 327.59944444444443,
+              "hi": 938.6819444444446
+            }
+          },
+          "combined": {
+            "lost_parts": 82.32222222222222,
+            "benefit": {
+              "mean": 21.911111111111108,
+              "lo": 0.9525000000000033,
+              "hi": 46.140833333333326
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              19.833333333333332,
+              22.966666666666665,
+              22.933333333333334
+            ],
+            "seed_min": 19.833333333333332,
+            "seed_max": 22.966666666666665,
+            "starved_s": 756.6333333333333,
+            "blocked_s": 554.4333333333333,
+            "downtime_s": 1006.4111111111112,
+            "actions": 3.1222222222222222,
+            "prevented": 1.0666666666666667,
+            "late": 0.3111111111111111,
+            "false_actions": 2.0555555555555554,
+            "trips": 0.4888888888888889,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 343.89999999999986,
+              "lo": 26.032222222222206,
+              "hi": 692.7802777777778
+            },
+            "blocked_s_saved": {
+              "mean": 313.5333333333334,
+              "lo": 82.78222222222225,
+              "hi": 590.8133333333333
+            }
+          }
+        },
+        "noise_20": {
+          "threshold": {
+            "lost_parts": 38.43333333333333,
+            "benefit": {
+              "mean": 65.8,
+              "lo": 38.99333333333334,
+              "hi": 95.80083333333333
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              65.8
+            ],
+            "seed_min": 65.8,
+            "seed_max": 65.8,
+            "starved_s": 549.7666666666667,
+            "blocked_s": 249.0,
+            "downtime_s": 361.9,
+            "actions": 0.9,
+            "prevented": 0.9,
+            "late": 0.03333333333333333,
+            "false_actions": 0.0,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 550.7666666666667,
+              "lo": 239.06750000000002,
+              "hi": 918.0224999999998
+            },
+            "blocked_s_saved": {
+              "mean": 618.9666666666667,
+              "lo": 339.0208333333334,
+              "hi": 951.0508333333332
+            }
+          },
+          "gru": {
+            "lost_parts": 41.72222222222222,
+            "benefit": {
+              "mean": 62.511111111111106,
+              "lo": 35.00527777777778,
+              "hi": 92.42583333333334
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              62.56666666666667,
+              62.46666666666667,
+              62.5
+            ],
+            "seed_min": 62.46666666666667,
+            "seed_max": 62.56666666666667,
+            "starved_s": 591.9111111111112,
+            "blocked_s": 263.2888888888889,
+            "downtime_s": 395.3666666666667,
+            "actions": 1.0222222222222221,
+            "prevented": 0.9222222222222223,
+            "late": 0.3,
+            "false_actions": 0.1,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 508.62222222222226,
+              "lo": 159.82166666666672,
+              "hi": 904.0016666666668
+            },
+            "blocked_s_saved": {
+              "mean": 604.6777777777778,
+              "lo": 327.40361111111116,
+              "hi": 938.8127777777777
+            }
+          },
+          "combined": {
+            "lost_parts": 85.66666666666667,
+            "benefit": {
+              "mean": 18.56666666666667,
+              "lo": -1.378333333333332,
+              "hi": 40.40555555555555
+            },
+            "decision": "no clear benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              15.5,
+              19.633333333333333,
+              20.566666666666666
+            ],
+            "seed_min": 15.5,
+            "seed_max": 20.566666666666666,
+            "starved_s": 736.4444444444445,
+            "blocked_s": 581.8666666666667,
+            "downtime_s": 1079.1555555555556,
+            "actions": 3.3777777777777778,
+            "prevented": 1.0777777777777777,
+            "late": 0.3111111111111111,
+            "false_actions": 2.3,
+            "trips": 0.4888888888888889,
+            "skipped_in_maintenance": 0.05555555555555555,
+            "starved_s_saved": {
+              "mean": 364.08888888888885,
+              "lo": 32.23166666666667,
+              "hi": 738.3113888888887
+            },
+            "blocked_s_saved": {
+              "mean": 286.09999999999997,
+              "lo": 79.80694444444445,
+              "hi": 526.0308333333332
+            }
+          }
+        },
+        "mcar_20": {
+          "threshold": {
+            "lost_parts": 41.766666666666666,
+            "benefit": {
+              "mean": 62.46666666666667,
+              "lo": 34.76583333333333,
+              "hi": 92.9125
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              62.46666666666667
+            ],
+            "seed_min": 62.46666666666667,
+            "seed_max": 62.46666666666667,
+            "starved_s": 587.7333333333333,
+            "blocked_s": 266.6333333333333,
+            "downtime_s": 380.6333333333333,
+            "actions": 0.9,
+            "prevented": 0.8666666666666667,
+            "late": 0.1,
+            "false_actions": 0.03333333333333333,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 512.8,
+              "lo": 194.81166666666684,
+              "hi": 884.8025
+            },
+            "blocked_s_saved": {
+              "mean": 601.3333333333334,
+              "lo": 322.67750000000007,
+              "hi": 931.9758333333332
+            }
+          },
+          "gru": {
+            "lost_parts": 41.78888888888889,
+            "benefit": {
+              "mean": 62.44444444444446,
+              "lo": 34.96083333333334,
+              "hi": 92.31777777777776
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              62.5,
+              62.4,
+              62.43333333333333
+            ],
+            "seed_min": 62.4,
+            "seed_max": 62.5,
+            "starved_s": 592.4666666666667,
+            "blocked_s": 263.3333333333333,
+            "downtime_s": 395.5,
+            "actions": 1.0222222222222221,
+            "prevented": 0.9222222222222223,
+            "late": 0.3,
+            "false_actions": 0.1,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.03333333333333333,
+            "starved_s_saved": {
+              "mean": 508.0666666666667,
+              "lo": 158.75666666666672,
+              "hi": 903.5952777777776
+            },
+            "blocked_s_saved": {
+              "mean": 604.6333333333333,
+              "lo": 327.40166666666664,
+              "hi": 938.5024999999997
+            }
+          },
+          "combined": {
+            "lost_parts": 82.31111111111112,
+            "benefit": {
+              "mean": 21.92222222222222,
+              "lo": 0.8111111111111104,
+              "hi": 45.49111111111111
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              16.9,
+              24.166666666666668,
+              24.7
+            ],
+            "seed_min": 16.9,
+            "seed_max": 24.7,
+            "starved_s": 713.1777777777778,
+            "blocked_s": 576.6333333333333,
+            "downtime_s": 1017.4,
+            "actions": 3.1555555555555554,
+            "prevented": 1.0666666666666667,
+            "late": 0.3111111111111111,
+            "false_actions": 2.088888888888889,
+            "trips": 0.4888888888888889,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 387.35555555555555,
+              "lo": 52.21527777777782,
+              "hi": 756.5233333333332
+            },
+            "blocked_s_saved": {
+              "mean": 291.3333333333333,
+              "lo": 63.740277777777834,
+              "hi": 556.8633333333332
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "prep_s",
+      "value": 0,
+      "assumptions": {
+        "prep_s": 0.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 38.56666666666667,
+            "benefit": {
+              "mean": 65.66666666666667,
+              "lo": 39.45750000000001,
+              "hi": 95.36833333333333
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              65.66666666666667
+            ],
+            "seed_min": 65.66666666666667,
+            "seed_max": 65.66666666666667,
+            "starved_s": 555.5,
+            "blocked_s": 248.5,
+            "downtime_s": 365.93333333333334,
+            "actions": 0.9,
+            "prevented": 0.9,
+            "late": 0.03333333333333333,
+            "false_actions": 0.0,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 545.0333333333333,
+              "lo": 226.7891666666667,
+              "hi": 915.4
+            },
+            "blocked_s_saved": {
+              "mean": 619.4666666666667,
+              "lo": 340.4975000000001,
+              "hi": 950.5574999999999
+            }
+          },
+          "gru": {
+            "lost_parts": 38.91111111111111,
+            "benefit": {
+              "mean": 65.32222222222222,
+              "lo": 39.14222222222223,
+              "hi": 94.99055555555556
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              65.3,
+              65.33333333333333,
+              65.33333333333333
+            ],
+            "seed_min": 65.3,
+            "seed_max": 65.33333333333333,
+            "starved_s": 558.0444444444445,
+            "blocked_s": 249.85555555555555,
+            "downtime_s": 371.1333333333333,
+            "actions": 0.9444444444444444,
+            "prevented": 0.9444444444444444,
+            "late": 0.43333333333333335,
+            "false_actions": 0.0,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.03333333333333333,
+            "starved_s_saved": {
+              "mean": 542.4888888888888,
+              "lo": 221.85527777777776,
+              "hi": 908.3322222222222
+            },
+            "blocked_s_saved": {
+              "mean": 618.1111111111111,
+              "lo": 336.8208333333333,
+              "hi": 947.8849999999999
+            }
+          },
+          "combined": {
+            "lost_parts": 81.66666666666667,
+            "benefit": {
+              "mean": 22.566666666666666,
+              "lo": 0.7419444444444468,
+              "hi": 46.644999999999996
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              20.8,
+              23.2,
+              23.7
+            ],
+            "seed_min": 20.8,
+            "seed_max": 23.7,
+            "starved_s": 730.0666666666667,
+            "blocked_s": 581.6555555555556,
+            "downtime_s": 1004.7333333333333,
+            "actions": 3.2222222222222223,
+            "prevented": 1.1111111111111112,
+            "late": 0.4444444444444444,
+            "false_actions": 2.111111111111111,
+            "trips": 0.45555555555555555,
+            "skipped_in_maintenance": 0.1,
+            "starved_s_saved": {
+              "mean": 370.46666666666664,
+              "lo": 66.3827777777779,
+              "hi": 709.4827777777776
+            },
+            "blocked_s_saved": {
+              "mean": 286.3111111111111,
+              "lo": 46.722777777777786,
+              "hi": 566.5102777777777
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "prep_s",
+      "value": 10,
+      "assumptions": {
+        "prep_s": 10.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 38.6,
+            "benefit": {
+              "mean": 65.63333333333334,
+              "lo": 39.32416666666668,
+              "hi": 95.17333333333333
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              65.63333333333334
+            ],
+            "seed_min": 65.63333333333334,
+            "seed_max": 65.63333333333334,
+            "starved_s": 554.2333333333333,
+            "blocked_s": 249.26666666666668,
+            "downtime_s": 365.23333333333335,
+            "actions": 0.9,
+            "prevented": 0.9,
+            "late": 0.03333333333333333,
+            "false_actions": 0.0,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 546.3,
+              "lo": 228.05833333333334,
+              "hi": 918.6566666666666
+            },
+            "blocked_s_saved": {
+              "mean": 618.7,
+              "lo": 340.6033333333334,
+              "hi": 950.0724999999999
+            }
+          },
+          "gru": {
+            "lost_parts": 38.78888888888889,
+            "benefit": {
+              "mean": 65.44444444444444,
+              "lo": 39.23305555555556,
+              "hi": 95.11194444444443
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              65.4,
+              65.46666666666667,
+              65.46666666666667
+            ],
+            "seed_min": 65.4,
+            "seed_max": 65.46666666666667,
+            "starved_s": 557.7111111111111,
+            "blocked_s": 249.48888888888888,
+            "downtime_s": 370.35555555555555,
+            "actions": 0.9444444444444444,
+            "prevented": 0.9444444444444444,
+            "late": 0.43333333333333335,
+            "false_actions": 0.0,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.03333333333333333,
+            "starved_s_saved": {
+              "mean": 542.8222222222223,
+              "lo": 222.32138888888892,
+              "hi": 908.7922222222222
+            },
+            "blocked_s_saved": {
+              "mean": 618.4777777777778,
+              "lo": 337.3333333333334,
+              "hi": 948.6972222222222
+            }
+          },
+          "combined": {
+            "lost_parts": 81.13333333333334,
+            "benefit": {
+              "mean": 23.1,
+              "lo": 1.611666666666676,
+              "hi": 47.224999999999994
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              21.166666666666668,
+              23.633333333333333,
+              24.5
+            ],
+            "seed_min": 21.166666666666668,
+            "seed_max": 24.5,
+            "starved_s": 723.1666666666666,
+            "blocked_s": 584.5333333333333,
+            "downtime_s": 990.6,
+            "actions": 3.2222222222222223,
+            "prevented": 1.1111111111111112,
+            "late": 0.4222222222222222,
+            "false_actions": 2.111111111111111,
+            "trips": 0.45555555555555555,
+            "skipped_in_maintenance": 0.1,
+            "starved_s_saved": {
+              "mean": 377.3666666666666,
+              "lo": 70.68111111111116,
+              "hi": 713.7588888888889
+            },
+            "blocked_s_saved": {
+              "mean": 283.43333333333334,
+              "lo": 48.73472222222233,
+              "hi": 562.3569444444445
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "prep_s",
+      "value": 30,
+      "assumptions": {
+        "prep_s": 30.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 38.56666666666667,
+            "benefit": {
+              "mean": 65.66666666666667,
+              "lo": 39.15833333333334,
+              "hi": 95.50166666666667
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              65.66666666666667
+            ],
+            "seed_min": 65.66666666666667,
+            "seed_max": 65.66666666666667,
+            "starved_s": 553.3666666666667,
+            "blocked_s": 248.3,
+            "downtime_s": 363.9,
+            "actions": 0.9,
+            "prevented": 0.9,
+            "late": 0.03333333333333333,
+            "false_actions": 0.0,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 547.1666666666666,
+              "lo": 231.84333333333336,
+              "hi": 917.1158333333332
+            },
+            "blocked_s_saved": {
+              "mean": 619.6666666666666,
+              "lo": 340.8408333333334,
+              "hi": 951.4499999999999
+            }
+          },
+          "gru": {
+            "lost_parts": 38.71111111111111,
+            "benefit": {
+              "mean": 65.52222222222223,
+              "lo": 39.19722222222222,
+              "hi": 95.2236111111111
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              65.56666666666666,
+              65.46666666666667,
+              65.53333333333333
+            ],
+            "seed_min": 65.46666666666667,
+            "seed_max": 65.56666666666666,
+            "starved_s": 555.7,
+            "blocked_s": 249.62222222222223,
+            "downtime_s": 368.6666666666667,
+            "actions": 0.9444444444444444,
+            "prevented": 0.9444444444444444,
+            "late": 0.43333333333333335,
+            "false_actions": 0.0,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.03333333333333333,
+            "starved_s_saved": {
+              "mean": 544.8333333333334,
+              "lo": 226.02055555555555,
+              "hi": 914.1194444444443
+            },
+            "blocked_s_saved": {
+              "mean": 618.3444444444445,
+              "lo": 338.7625000000001,
+              "hi": 949.8444444444442
+            }
+          },
+          "combined": {
+            "lost_parts": 81.44444444444444,
+            "benefit": {
+              "mean": 22.78888888888889,
+              "lo": 1.6233333333333433,
+              "hi": 46.125833333333325
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              20.333333333333332,
+              24.266666666666666,
+              23.766666666666666
+            ],
+            "seed_min": 20.333333333333332,
+            "seed_max": 24.266666666666666,
+            "starved_s": 731.8,
+            "blocked_s": 581.0333333333333,
+            "downtime_s": 993.0888888888888,
+            "actions": 3.2,
+            "prevented": 1.0888888888888888,
+            "late": 0.4222222222222222,
+            "false_actions": 2.111111111111111,
+            "trips": 0.4777777777777778,
+            "skipped_in_maintenance": 0.07777777777777778,
+            "starved_s_saved": {
+              "mean": 368.73333333333335,
+              "lo": 68.56361111111114,
+              "hi": 700.1263888888889
+            },
+            "blocked_s_saved": {
+              "mean": 286.93333333333334,
+              "lo": 50.836388888889,
+              "hi": 566.1705555555556
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "prep_s",
+      "value": 60,
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 40.3,
+            "benefit": {
+              "mean": 63.93333333333333,
+              "lo": 37.05750000000001,
+              "hi": 93.27499999999999
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              63.93333333333333
+            ],
+            "seed_min": 63.93333333333333,
+            "seed_max": 63.93333333333333,
+            "starved_s": 560.0,
+            "blocked_s": 266.53333333333336,
+            "downtime_s": 370.6666666666667,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 540.5333333333333,
+              "lo": 228.7983333333334,
+              "hi": 906.8974999999998
+            },
+            "blocked_s_saved": {
+              "mean": 601.4333333333333,
+              "lo": 322.89916666666676,
+              "hi": 932.1024999999998
+            }
+          },
+          "gru": {
+            "lost_parts": 41.72222222222222,
+            "benefit": {
+              "mean": 62.51111111111111,
+              "lo": 34.99416666666667,
+              "hi": 92.44861111111109
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              62.6,
+              62.4,
+              62.53333333333333
+            ],
+            "seed_min": 62.4,
+            "seed_max": 62.6,
+            "starved_s": 591.7555555555556,
+            "blocked_s": 263.34444444444443,
+            "downtime_s": 395.4,
+            "actions": 1.0222222222222221,
+            "prevented": 0.9222222222222223,
+            "late": 0.3,
+            "false_actions": 0.1,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 508.7777777777779,
+              "lo": 159.71305555555557,
+              "hi": 904.6149999999999
+            },
+            "blocked_s_saved": {
+              "mean": 604.6222222222223,
+              "lo": 327.59944444444443,
+              "hi": 938.6819444444446
+            }
+          },
+          "combined": {
+            "lost_parts": 82.32222222222222,
+            "benefit": {
+              "mean": 21.911111111111108,
+              "lo": 0.9525000000000033,
+              "hi": 46.140833333333326
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              19.833333333333332,
+              22.966666666666665,
+              22.933333333333334
+            ],
+            "seed_min": 19.833333333333332,
+            "seed_max": 22.966666666666665,
+            "starved_s": 756.6333333333333,
+            "blocked_s": 554.4333333333333,
+            "downtime_s": 1006.4111111111112,
+            "actions": 3.1222222222222222,
+            "prevented": 1.0666666666666667,
+            "late": 0.3111111111111111,
+            "false_actions": 2.0555555555555554,
+            "trips": 0.4888888888888889,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 343.89999999999986,
+              "lo": 26.032222222222206,
+              "hi": 692.7802777777778
+            },
+            "blocked_s_saved": {
+              "mean": 313.5333333333334,
+              "lo": 82.78222222222225,
+              "hi": 590.8133333333333
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "prep_s",
+      "value": 120,
+      "assumptions": {
+        "prep_s": 120.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 53.03333333333333,
+            "benefit": {
+              "mean": 51.2,
+              "lo": 25.265833333333333,
+              "hi": 80.33666666666666
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              51.2
+            ],
+            "seed_min": 51.2,
+            "seed_max": 51.2,
+            "starved_s": 543.5,
+            "blocked_s": 525.0666666666667,
+            "downtime_s": 443.6,
+            "actions": 0.6333333333333333,
+            "prevented": 0.6333333333333333,
+            "late": 0.26666666666666666,
+            "false_actions": 0.0,
+            "trips": 0.7333333333333333,
+            "skipped_in_maintenance": 0.03333333333333333,
+            "starved_s_saved": {
+              "mean": 557.0333333333333,
+              "lo": 213.18166666666667,
+              "hi": 930.6291666666666
+            },
+            "blocked_s_saved": {
+              "mean": 342.9,
+              "lo": 90.3966666666667,
+              "hi": 644.5775
+            }
+          },
+          "gru": {
+            "lost_parts": 50.84444444444444,
+            "benefit": {
+              "mean": 53.38888888888889,
+              "lo": 23.89111111111112,
+              "hi": 84.72777777777777
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              53.4,
+              53.333333333333336,
+              53.43333333333333
+            ],
+            "seed_min": 53.333333333333336,
+            "seed_max": 53.43333333333333,
+            "starved_s": 630.1777777777778,
+            "blocked_s": 400.5111111111111,
+            "downtime_s": 470.02222222222224,
+            "actions": 1.2,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.3333333333333333,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 470.35555555555555,
+              "lo": 97.56861111111114,
+              "hi": 881.1744444444444
+            },
+            "blocked_s_saved": {
+              "mean": 467.4555555555556,
+              "lo": 144.7025,
+              "hi": 825.2916666666666
+            }
+          },
+          "combined": {
+            "lost_parts": 85.31111111111112,
+            "benefit": {
+              "mean": 18.922222222222224,
+              "lo": -3.924722222222219,
+              "hi": 44.033611111111114
+            },
+            "decision": "no clear benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              17.433333333333334,
+              19.2,
+              20.133333333333333
+            ],
+            "seed_min": 17.433333333333334,
+            "seed_max": 20.133333333333333,
+            "starved_s": 766.3333333333334,
+            "blocked_s": 594.9333333333333,
+            "downtime_s": 1035.9666666666667,
+            "actions": 3.1666666666666665,
+            "prevented": 1.011111111111111,
+            "late": 0.07777777777777778,
+            "false_actions": 2.1555555555555554,
+            "trips": 0.5,
+            "skipped_in_maintenance": 0.08888888888888889,
+            "starved_s_saved": {
+              "mean": 334.2,
+              "lo": 5.7294444444444785,
+              "hi": 693.9197222222223
+            },
+            "blocked_s_saved": {
+              "mean": 273.0333333333333,
+              "lo": 26.71833333333334,
+              "hi": 562.8277777777778
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "prep_s",
+      "value": 300,
+      "assumptions": {
+        "prep_s": 300.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 101.43333333333334,
+            "benefit": {
+              "mean": 2.8,
+              "lo": -6.4,
+              "hi": 14.8
+            },
+            "decision": "no clear benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              2.8
+            ],
+            "seed_min": 2.8,
+            "seed_max": 2.8,
+            "starved_s": 1164.1333333333334,
+            "blocked_s": 814.7666666666667,
+            "downtime_s": 747.1666666666666,
+            "actions": 0.1,
+            "prevented": 0.1,
+            "late": 0.7666666666666667,
+            "false_actions": 0.0,
+            "trips": 1.2,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": -63.6,
+              "lo": -190.8,
+              "hi": 0.0
+            },
+            "blocked_s_saved": {
+              "mean": 53.2,
+              "lo": -78.3,
+              "hi": 237.9
+            }
+          },
+          "gru": {
+            "lost_parts": 93.31111111111112,
+            "benefit": {
+              "mean": 10.92222222222222,
+              "lo": -6.324166666666666,
+              "hi": 31.515833333333315
+            },
+            "decision": "no clear benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              12.7,
+              10.033333333333333,
+              10.033333333333333
+            ],
+            "seed_min": 10.033333333333333,
+            "seed_max": 12.7,
+            "starved_s": 1034.0333333333333,
+            "blocked_s": 811.4777777777778,
+            "downtime_s": 744.5333333333333,
+            "actions": 0.6444444444444445,
+            "prevented": 0.3111111111111111,
+            "late": 0.5888888888888889,
+            "false_actions": 0.3333333333333333,
+            "trips": 1.0555555555555556,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 66.5,
+              "lo": -156.5611111111111,
+              "hi": 305.9180555555555
+            },
+            "blocked_s_saved": {
+              "mean": 56.48888888888891,
+              "lo": -127.83388888888884,
+              "hi": 310.6572222222222
+            }
+          },
+          "combined": {
+            "lost_parts": 96.78888888888889,
+            "benefit": {
+              "mean": 7.444444444444444,
+              "lo": -13.567777777777776,
+              "hi": 29.271111111111114
+            },
+            "decision": "no clear benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              12.666666666666666,
+              4.9,
+              4.766666666666667
+            ],
+            "seed_min": 4.766666666666667,
+            "seed_max": 12.666666666666666,
+            "starved_s": 806.2777777777778,
+            "blocked_s": 750.4777777777778,
+            "downtime_s": 1131.5,
+            "actions": 2.6,
+            "prevented": 0.5555555555555556,
+            "late": 0.35555555555555557,
+            "false_actions": 2.0444444444444443,
+            "trips": 0.8111111111111111,
+            "skipped_in_maintenance": 0.1,
+            "starved_s_saved": {
+              "mean": 294.25555555555553,
+              "lo": -35.43722222222192,
+              "hi": 658.4177777777776
+            },
+            "blocked_s_saved": {
+              "mean": 117.48888888888887,
+              "lo": -33.01166666666657,
+              "hi": 308.146111111111
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "prep_s",
+      "value": 600,
+      "assumptions": {
+        "prep_s": 600.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 100.6,
+            "benefit": {
+              "mean": 3.6333333333333333,
+              "lo": -4.8,
+              "hi": 15.7
+            },
+            "decision": "no clear benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              3.6333333333333333
+            ],
+            "seed_min": 3.6333333333333333,
+            "seed_max": 3.6333333333333333,
+            "starved_s": 1156.4,
+            "blocked_s": 800.0666666666667,
+            "downtime_s": 747.1333333333333,
+            "actions": 0.1,
+            "prevented": 0.1,
+            "late": 0.7,
+            "false_actions": 0.0,
+            "trips": 1.2,
+            "skipped_in_maintenance": 0.03333333333333333,
+            "starved_s_saved": {
+              "mean": -55.86666666666667,
+              "lo": -167.6,
+              "hi": 0.0
+            },
+            "blocked_s_saved": {
+              "mean": 67.9,
+              "lo": -44.5,
+              "hi": 248.2
+            }
+          },
+          "gru": {
+            "lost_parts": 108.3,
+            "benefit": {
+              "mean": -4.066666666666667,
+              "lo": -14.179444444444444,
+              "hi": 9.471666666666662
+            },
+            "decision": "no clear benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              -4.033333333333333,
+              -4.066666666666666,
+              -4.1
+            ],
+            "seed_min": -4.1,
+            "seed_max": -4.033333333333333,
+            "starved_s": 1229.7444444444445,
+            "blocked_s": 881.0444444444445,
+            "downtime_s": 844.6222222222223,
+            "actions": 0.43333333333333335,
+            "prevented": 0.1,
+            "late": 0.7,
+            "false_actions": 0.3333333333333333,
+            "trips": 1.2,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": -129.2111111111111,
+              "lo": -278.51166666666666,
+              "hi": -7.533333333333333
+            },
+            "blocked_s_saved": {
+              "mean": -13.077777777777783,
+              "lo": -156.64499999999998,
+              "hi": 195.6266666666666
+            }
+          },
+          "combined": {
+            "lost_parts": 111.38888888888889,
+            "benefit": {
+              "mean": -7.155555555555556,
+              "lo": -21.223888888888887,
+              "hi": 9.218333333333328
+            },
+            "decision": "no clear benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              -7.433333333333334,
+              -4.833333333333333,
+              -9.2
+            ],
+            "seed_min": -9.2,
+            "seed_max": -4.833333333333333,
+            "starved_s": 1024.8555555555556,
+            "blocked_s": 820.9333333333333,
+            "downtime_s": 1182.6333333333334,
+            "actions": 1.8888888888888888,
+            "prevented": 0.18888888888888888,
+            "late": 0.6555555555555556,
+            "false_actions": 1.7,
+            "trips": 1.0777777777777777,
+            "skipped_in_maintenance": 0.17777777777777778,
+            "starved_s_saved": {
+              "mean": 75.67777777777776,
+              "lo": -185.3886111111111,
+              "hi": 333.6777777777777
+            },
+            "blocked_s_saved": {
+              "mean": 47.03333333333332,
+              "lo": -134.51638888888888,
+              "hi": 291.25166666666667
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "prep_s",
+      "value": 900,
+      "assumptions": {
+        "prep_s": 900.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 105.63333333333334,
+            "benefit": {
+              "mean": -1.4,
+              "lo": -4.2,
+              "hi": 0.0
+            },
+            "decision": "no clear benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              -1.4
+            ],
+            "seed_min": -1.4,
+            "seed_max": -1.4,
+            "starved_s": 1100.5333333333333,
+            "blocked_s": 894.9,
+            "downtime_s": 816.4666666666667,
+            "actions": 0.03333333333333333,
+            "prevented": 0.0,
+            "late": 0.7333333333333333,
+            "false_actions": 0.03333333333333333,
+            "trips": 1.2666666666666666,
+            "skipped_in_maintenance": 0.1,
+            "starved_s_saved": {
+              "mean": 0.0,
+              "lo": 0.0,
+              "hi": 0.0
+            },
+            "blocked_s_saved": {
+              "mean": -26.933333333333334,
+              "lo": -80.8,
+              "hi": 0.0
+            }
+          },
+          "gru": {
+            "lost_parts": 108.17777777777778,
+            "benefit": {
+              "mean": -3.9444444444444438,
+              "lo": -13.889166666666664,
+              "hi": 9.79
+            },
+            "decision": "no clear benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              -3.966666666666667,
+              -3.933333333333333,
+              -3.933333333333333
+            ],
+            "seed_min": -3.966666666666667,
+            "seed_max": -3.933333333333333,
+            "starved_s": 1183.1,
+            "blocked_s": 870.3,
+            "downtime_s": 878.4666666666667,
+            "actions": 0.36666666666666664,
+            "prevented": 0.03333333333333333,
+            "late": 0.7333333333333333,
+            "false_actions": 0.3333333333333333,
+            "trips": 1.2333333333333334,
+            "skipped_in_maintenance": 0.1,
+            "starved_s_saved": {
+              "mean": -82.56666666666666,
+              "lo": -197.97666666666666,
+              "hi": 7.47749999999999
+            },
+            "blocked_s_saved": {
+              "mean": -2.3333333333333335,
+              "lo": -139.73444444444445,
+              "hi": 198.87611111111102
+            }
+          },
+          "combined": {
+            "lost_parts": 115.18888888888888,
+            "benefit": {
+              "mean": -10.955555555555556,
+              "lo": -24.469722222222217,
+              "hi": 3.2480555555555526
+            },
+            "decision": "no clear benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              -11.866666666666667,
+              -8.733333333333333,
+              -12.266666666666667
+            ],
+            "seed_min": -12.266666666666667,
+            "seed_max": -8.733333333333333,
+            "starved_s": 1122.6777777777777,
+            "blocked_s": 885.6,
+            "downtime_s": 1111.7555555555555,
+            "actions": 1.5777777777777777,
+            "prevented": 0.18888888888888888,
+            "late": 0.6111111111111112,
+            "false_actions": 1.3888888888888888,
+            "trips": 1.1444444444444444,
+            "skipped_in_maintenance": 0.05555555555555555,
+            "starved_s_saved": {
+              "mean": -22.144444444444456,
+              "lo": -237.20333333333332,
+              "hi": 189.8924999999999
+            },
+            "blocked_s_saved": {
+              "mean": -17.633333333333336,
+              "lo": -184.37305555555554,
+              "hi": 206.2841666666667
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "planned_s",
+      "value": 60,
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 60.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 15.566666666666666,
+            "benefit": {
+              "mean": 88.66666666666667,
+              "lo": 56.30250000000003,
+              "hi": 125.50166666666667
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              88.66666666666667
+            ],
+            "seed_min": 88.66666666666667,
+            "seed_max": 88.66666666666667,
+            "starved_s": 266.56666666666666,
+            "blocked_s": 59.96666666666667,
+            "downtime_s": 170.76666666666668,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 833.9666666666667,
+              "lo": 427.24333333333334,
+              "hi": 1290.0766666666664
+            },
+            "blocked_s_saved": {
+              "mean": 808.0,
+              "lo": 442.2066666666667,
+              "hi": 1240.180833333333
+            }
+          },
+          "gru": {
+            "lost_parts": 14.988888888888889,
+            "benefit": {
+              "mean": 89.24444444444445,
+              "lo": 56.79611111111112,
+              "hi": 126.5072222222222
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              89.3,
+              89.16666666666667,
+              89.26666666666667
+            ],
+            "seed_min": 89.16666666666667,
+            "seed_max": 89.3,
+            "starved_s": 291.5444444444444,
+            "blocked_s": 29.466666666666665,
+            "downtime_s": 171.9777777777778,
+            "actions": 1.0222222222222221,
+            "prevented": 0.9222222222222223,
+            "late": 0.3,
+            "false_actions": 0.1,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 808.9888888888889,
+              "lo": 408.31999999999994,
+              "hi": 1270.373055555555
+            },
+            "blocked_s_saved": {
+              "mean": 838.5,
+              "lo": 483.7366666666668,
+              "hi": 1261.11
+            }
+          },
+          "combined": {
+            "lost_parts": 24.166666666666668,
+            "benefit": {
+              "mean": 80.06666666666665,
+              "lo": 50.3775,
+              "hi": 113.45916666666669
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              78.93333333333334,
+              79.6,
+              81.66666666666667
+            ],
+            "seed_min": 78.93333333333334,
+            "seed_max": 81.66666666666667,
+            "starved_s": 314.18888888888887,
+            "blocked_s": 132.46666666666667,
+            "downtime_s": 336.4111111111111,
+            "actions": 3.2222222222222223,
+            "prevented": 1.0666666666666667,
+            "late": 0.34444444444444444,
+            "false_actions": 2.1555555555555554,
+            "trips": 0.5222222222222223,
+            "skipped_in_maintenance": 0.03333333333333333,
+            "starved_s_saved": {
+              "mean": 786.3444444444444,
+              "lo": 404.5880555555557,
+              "hi": 1238.1991666666663
+            },
+            "blocked_s_saved": {
+              "mean": 735.5000000000001,
+              "lo": 429.2908333333334,
+              "hi": 1114.8558333333333
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "planned_s",
+      "value": 150,
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 150.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 24.8,
+            "benefit": {
+              "mean": 79.43333333333334,
+              "lo": 47.32583333333334,
+              "hi": 114.67083333333333
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              79.43333333333334
+            ],
+            "seed_min": 79.43333333333334,
+            "seed_max": 79.43333333333334,
+            "starved_s": 409.9,
+            "blocked_s": 112.83333333333333,
+            "downtime_s": 258.76666666666665,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 690.6333333333333,
+              "lo": 323.62250000000006,
+              "hi": 1120.6399999999999
+            },
+            "blocked_s_saved": {
+              "mean": 755.1333333333333,
+              "lo": 406.66583333333335,
+              "hi": 1163.1474999999998
+            }
+          },
+          "gru": {
+            "lost_parts": 23.533333333333335,
+            "benefit": {
+              "mean": 80.7,
+              "lo": 49.42805555555556,
+              "hi": 116.31055555555554
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              80.66666666666667,
+              80.73333333333333,
+              80.7
+            ],
+            "seed_min": 80.66666666666667,
+            "seed_max": 80.73333333333333,
+            "starved_s": 417.25555555555553,
+            "blocked_s": 90.24444444444444,
+            "downtime_s": 261.6333333333333,
+            "actions": 1.0222222222222221,
+            "prevented": 0.9222222222222223,
+            "late": 0.3,
+            "false_actions": 0.1,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 683.2777777777778,
+              "lo": 298.4511111111111,
+              "hi": 1128.3094444444446
+            },
+            "blocked_s_saved": {
+              "mean": 777.7222222222223,
+              "lo": 441.0969444444445,
+              "hi": 1178.8369444444443
+            }
+          },
+          "combined": {
+            "lost_parts": 44.62222222222222,
+            "benefit": {
+              "mean": 59.61111111111111,
+              "lo": 34.44833333333334,
+              "hi": 89.00833333333334
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              58.3,
+              59.3,
+              61.233333333333334
+            ],
+            "seed_min": 58.3,
+            "seed_max": 61.233333333333334,
+            "starved_s": 487.5444444444444,
+            "blocked_s": 278.5888888888889,
+            "downtime_s": 595.5777777777778,
+            "actions": 3.1777777777777776,
+            "prevented": 1.0666666666666667,
+            "late": 0.3,
+            "false_actions": 2.111111111111111,
+            "trips": 0.4888888888888889,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 612.9888888888889,
+              "lo": 267.8758333333334,
+              "hi": 1012.2663888888887
+            },
+            "blocked_s_saved": {
+              "mean": 589.3777777777779,
+              "lo": 315.5566666666666,
+              "hi": 929.6088888888889
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "planned_s",
+      "value": 300,
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 40.3,
+            "benefit": {
+              "mean": 63.93333333333333,
+              "lo": 37.05750000000001,
+              "hi": 93.27499999999999
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              63.93333333333333
+            ],
+            "seed_min": 63.93333333333333,
+            "seed_max": 63.93333333333333,
+            "starved_s": 560.0,
+            "blocked_s": 266.53333333333336,
+            "downtime_s": 370.6666666666667,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 540.5333333333333,
+              "lo": 228.7983333333334,
+              "hi": 906.8974999999998
+            },
+            "blocked_s_saved": {
+              "mean": 601.4333333333333,
+              "lo": 322.89916666666676,
+              "hi": 932.1024999999998
+            }
+          },
+          "gru": {
+            "lost_parts": 41.72222222222222,
+            "benefit": {
+              "mean": 62.51111111111111,
+              "lo": 34.99416666666667,
+              "hi": 92.44861111111109
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              62.6,
+              62.4,
+              62.53333333333333
+            ],
+            "seed_min": 62.4,
+            "seed_max": 62.6,
+            "starved_s": 591.7555555555556,
+            "blocked_s": 263.34444444444443,
+            "downtime_s": 395.4,
+            "actions": 1.0222222222222221,
+            "prevented": 0.9222222222222223,
+            "late": 0.3,
+            "false_actions": 0.1,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 508.7777777777779,
+              "lo": 159.71305555555557,
+              "hi": 904.6149999999999
+            },
+            "blocked_s_saved": {
+              "mean": 604.6222222222223,
+              "lo": 327.59944444444443,
+              "hi": 938.6819444444446
+            }
+          },
+          "combined": {
+            "lost_parts": 82.32222222222222,
+            "benefit": {
+              "mean": 21.911111111111108,
+              "lo": 0.9525000000000033,
+              "hi": 46.140833333333326
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              19.833333333333332,
+              22.966666666666665,
+              22.933333333333334
+            ],
+            "seed_min": 19.833333333333332,
+            "seed_max": 22.966666666666665,
+            "starved_s": 756.6333333333333,
+            "blocked_s": 554.4333333333333,
+            "downtime_s": 1006.4111111111112,
+            "actions": 3.1222222222222222,
+            "prevented": 1.0666666666666667,
+            "late": 0.3111111111111111,
+            "false_actions": 2.0555555555555554,
+            "trips": 0.4888888888888889,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 343.89999999999986,
+              "lo": 26.032222222222206,
+              "hi": 692.7802777777778
+            },
+            "blocked_s_saved": {
+              "mean": 313.5333333333334,
+              "lo": 82.78222222222225,
+              "hi": 590.8133333333333
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "planned_s",
+      "value": 600,
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 600.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 70.4,
+            "benefit": {
+              "mean": 33.833333333333336,
+              "lo": 16.56166666666667,
+              "hi": 51.369166666666665
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              33.833333333333336
+            ],
+            "seed_min": 33.833333333333336,
+            "seed_max": 33.833333333333336,
+            "starved_s": 805.8666666666667,
+            "blocked_s": 592.1666666666666,
+            "downtime_s": 569.2333333333333,
+            "actions": 0.8333333333333334,
+            "prevented": 0.8333333333333334,
+            "late": 0.1,
+            "false_actions": 0.0,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 294.6666666666667,
+              "lo": 61.46333333333343,
+              "hi": 526.9133333333333
+            },
+            "blocked_s_saved": {
+              "mean": 275.8,
+              "lo": 92.3691666666667,
+              "hi": 486.07416666666654
+            }
+          },
+          "gru": {
+            "lost_parts": 78.15555555555555,
+            "benefit": {
+              "mean": 26.077777777777776,
+              "lo": 5.190555555555564,
+              "hi": 47.089444444444446
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              26.366666666666667,
+              25.866666666666667,
+              26.0
+            ],
+            "seed_min": 25.866666666666667,
+            "seed_max": 26.366666666666667,
+            "starved_s": 890.1666666666666,
+            "blocked_s": 637.9444444444445,
+            "downtime_s": 639.2777777777778,
+            "actions": 0.9888888888888889,
+            "prevented": 0.8888888888888888,
+            "late": 0.3333333333333333,
+            "false_actions": 0.1,
+            "trips": 0.5222222222222223,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 210.3666666666667,
+              "lo": -139.23888888888888,
+              "hi": 561.068611111111
+            },
+            "blocked_s_saved": {
+              "mean": 230.02222222222224,
+              "lo": 39.10750000000001,
+              "hi": 454.55888888888893
+            }
+          },
+          "combined": {
+            "lost_parts": 138.32222222222222,
+            "benefit": {
+              "mean": -34.08888888888888,
+              "lo": -57.72027777777777,
+              "hi": -14.010833333333336
+            },
+            "decision": "harm",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              -35.266666666666666,
+              -31.3,
+              -35.7
+            ],
+            "seed_min": -35.7,
+            "seed_max": -31.3,
+            "starved_s": 972.7444444444444,
+            "blocked_s": 986.7,
+            "downtime_s": 1737.6666666666667,
+            "actions": 3.111111111111111,
+            "prevented": 1.011111111111111,
+            "late": 0.23333333333333334,
+            "false_actions": 2.1,
+            "trips": 0.4222222222222222,
+            "skipped_in_maintenance": 0.2222222222222222,
+            "starved_s_saved": {
+              "mean": 127.7888888888889,
+              "lo": -221.5163888888888,
+              "hi": 445.408611111111
+            },
+            "blocked_s_saved": {
+              "mean": -118.73333333333332,
+              "lo": -348.3027777777777,
+              "hi": 127.37305555555554
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "planned_s",
+      "value": 900,
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 900.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 101.2,
+            "benefit": {
+              "mean": 3.033333333333333,
+              "lo": -9.534999999999998,
+              "hi": 13.8
+            },
+            "decision": "no clear benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              3.033333333333333
+            ],
+            "seed_min": 3.033333333333333,
+            "seed_max": 3.033333333333333,
+            "starved_s": 1087.5333333333333,
+            "blocked_s": 861.9666666666667,
+            "downtime_s": 783.2,
+            "actions": 0.8333333333333334,
+            "prevented": 0.8333333333333334,
+            "late": 0.1,
+            "false_actions": 0.0,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 13.0,
+              "lo": -150.0158333333332,
+              "hi": 145.3425
+            },
+            "blocked_s_saved": {
+              "mean": 6.0,
+              "lo": -112.77249999999997,
+              "hi": 126.30416666666666
+            }
+          },
+          "gru": {
+            "lost_parts": 112.37777777777778,
+            "benefit": {
+              "mean": -8.144444444444446,
+              "lo": -26.589444444444442,
+              "hi": 7.082499999999995
+            },
+            "decision": "no clear benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              -8.3,
+              -7.8,
+              -8.333333333333334
+            ],
+            "seed_min": -8.333333333333334,
+            "seed_max": -7.8,
+            "starved_s": 1216.7444444444445,
+            "blocked_s": 920.1111111111111,
+            "downtime_s": 892.1555555555556,
+            "actions": 0.9888888888888889,
+            "prevented": 0.8888888888888888,
+            "late": 0.3333333333333333,
+            "false_actions": 0.1,
+            "trips": 0.5,
+            "skipped_in_maintenance": 0.08888888888888889,
+            "starved_s_saved": {
+              "mean": -116.21111111111112,
+              "lo": -451.3608333333333,
+              "hi": 221.01944444444445
+            },
+            "blocked_s_saved": {
+              "mean": -52.14444444444442,
+              "lo": -241.11361111111114,
+              "hi": 104.6511111111111
+            }
+          },
+          "combined": {
+            "lost_parts": 173.51111111111112,
+            "benefit": {
+              "mean": -69.27777777777779,
+              "lo": -95.57305555555556,
+              "hi": -46.11861111111112
+            },
+            "decision": "harm",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              -72.23333333333333,
+              -65.46666666666667,
+              -70.13333333333334
+            ],
+            "seed_min": -72.23333333333333,
+            "seed_max": -65.46666666666667,
+            "starved_s": 1186.2222222222222,
+            "blocked_s": 1110.6444444444444,
+            "downtime_s": 2282.5666666666666,
+            "actions": 2.922222222222222,
+            "prevented": 1.011111111111111,
+            "late": 0.2,
+            "false_actions": 1.9111111111111112,
+            "trips": 0.35555555555555557,
+            "skipped_in_maintenance": 0.32222222222222224,
+            "starved_s_saved": {
+              "mean": -85.6888888888889,
+              "lo": -449.8111111111111,
+              "hi": 244.3286111111111
+            },
+            "blocked_s_saved": {
+              "mean": -242.6777777777778,
+              "lo": -531.7202777777776,
+              "hi": 8.97833333333324
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "planned_s",
+      "value": 1200,
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 1200.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 128.33333333333334,
+            "benefit": {
+              "mean": -24.1,
+              "lo": -36.40416666666666,
+              "hi": -12.963333333333336
+            },
+            "decision": "harm",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              -24.1
+            ],
+            "seed_min": -24.1,
+            "seed_max": -24.1,
+            "starved_s": 1327.8666666666666,
+            "blocked_s": 1097.4333333333334,
+            "downtime_s": 983.6666666666666,
+            "actions": 0.9,
+            "prevented": 0.9,
+            "late": 0.03333333333333333,
+            "false_actions": 0.0,
+            "trips": 0.43333333333333335,
+            "skipped_in_maintenance": 0.13333333333333333,
+            "starved_s_saved": {
+              "mean": -227.33333333333334,
+              "lo": -359.075,
+              "hi": -112.55166666666668
+            },
+            "blocked_s_saved": {
+              "mean": -229.46666666666667,
+              "lo": -391.0541666666667,
+              "hi": -95.06500000000003
+            }
+          },
+          "gru": {
+            "lost_parts": 141.96666666666667,
+            "benefit": {
+              "mean": -37.73333333333333,
+              "lo": -57.415,
+              "hi": -20.80916666666667
+            },
+            "decision": "harm",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              -37.9,
+              -37.666666666666664,
+              -37.63333333333333
+            ],
+            "seed_min": -37.9,
+            "seed_max": -37.63333333333333,
+            "starved_s": 1480.4555555555555,
+            "blocked_s": 1175.411111111111,
+            "downtime_s": 1120.3,
+            "actions": 1.0555555555555556,
+            "prevented": 0.9555555555555556,
+            "late": 0.26666666666666666,
+            "false_actions": 0.1,
+            "trips": 0.4,
+            "skipped_in_maintenance": 0.15555555555555556,
+            "starved_s_saved": {
+              "mean": -379.9222222222222,
+              "lo": -766.4719444444441,
+              "hi": -21.663333333333345
+            },
+            "blocked_s_saved": {
+              "mean": -307.4444444444444,
+              "lo": -553.4988888888888,
+              "hi": -113.91083333333336
+            }
+          },
+          "combined": {
+            "lost_parts": 188.15555555555557,
+            "benefit": {
+              "mean": -83.92222222222225,
+              "lo": -112.7088888888889,
+              "hi": -56.41027777777777
+            },
+            "decision": "harm",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              -89.66666666666667,
+              -78.86666666666666,
+              -83.23333333333333
+            ],
+            "seed_min": -89.66666666666667,
+            "seed_max": -78.86666666666666,
+            "starved_s": 1169.4,
+            "blocked_s": 1186.6666666666667,
+            "downtime_s": 2565.3555555555554,
+            "actions": 2.577777777777778,
+            "prevented": 0.9444444444444444,
+            "late": 0.23333333333333334,
+            "false_actions": 1.6333333333333333,
+            "trips": 0.3888888888888889,
+            "skipped_in_maintenance": 0.32222222222222224,
+            "starved_s_saved": {
+              "mean": -68.8666666666667,
+              "lo": -491.19666666666666,
+              "hi": 321.0941666666666
+            },
+            "blocked_s_saved": {
+              "mean": -318.7,
+              "lo": -667.6619444444443,
+              "hi": -27.304166666666827
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "rearm_s",
+      "value": 0,
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 300.0,
+        "rearm_s": 0.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 40.3,
+            "benefit": {
+              "mean": 63.93333333333333,
+              "lo": 37.05750000000001,
+              "hi": 93.27499999999999
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              63.93333333333333
+            ],
+            "seed_min": 63.93333333333333,
+            "seed_max": 63.93333333333333,
+            "starved_s": 560.0,
+            "blocked_s": 266.53333333333336,
+            "downtime_s": 370.6666666666667,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 540.5333333333333,
+              "lo": 228.7983333333334,
+              "hi": 906.8974999999998
+            },
+            "blocked_s_saved": {
+              "mean": 601.4333333333333,
+              "lo": 322.89916666666676,
+              "hi": 932.1024999999998
+            }
+          },
+          "gru": {
+            "lost_parts": 41.72222222222222,
+            "benefit": {
+              "mean": 62.51111111111111,
+              "lo": 34.99416666666667,
+              "hi": 92.44861111111109
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              62.6,
+              62.4,
+              62.53333333333333
+            ],
+            "seed_min": 62.4,
+            "seed_max": 62.6,
+            "starved_s": 591.7555555555556,
+            "blocked_s": 263.34444444444443,
+            "downtime_s": 395.4,
+            "actions": 1.0222222222222221,
+            "prevented": 0.9222222222222223,
+            "late": 0.3,
+            "false_actions": 0.1,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 508.7777777777779,
+              "lo": 159.71305555555557,
+              "hi": 904.6149999999999
+            },
+            "blocked_s_saved": {
+              "mean": 604.6222222222223,
+              "lo": 327.59944444444443,
+              "hi": 938.6819444444446
+            }
+          },
+          "combined": {
+            "lost_parts": 82.95555555555555,
+            "benefit": {
+              "mean": 21.27777777777778,
+              "lo": 0.09972222222222339,
+              "hi": 45.221388888888875
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              19.1,
+              22.166666666666668,
+              22.566666666666666
+            ],
+            "seed_min": 19.1,
+            "seed_max": 22.566666666666666,
+            "starved_s": 745.8444444444444,
+            "blocked_s": 570.6222222222223,
+            "downtime_s": 1029.7444444444445,
+            "actions": 3.2,
+            "prevented": 1.0666666666666667,
+            "late": 0.3111111111111111,
+            "false_actions": 2.1333333333333333,
+            "trips": 0.4888888888888889,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 354.68888888888887,
+              "lo": 39.143333333333324,
+              "hi": 703.6824999999999
+            },
+            "blocked_s_saved": {
+              "mean": 297.3444444444445,
+              "lo": 62.41555555555562,
+              "hi": 577.3166666666667
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "rearm_s",
+      "value": 60,
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 40.3,
+            "benefit": {
+              "mean": 63.93333333333333,
+              "lo": 37.05750000000001,
+              "hi": 93.27499999999999
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              63.93333333333333
+            ],
+            "seed_min": 63.93333333333333,
+            "seed_max": 63.93333333333333,
+            "starved_s": 560.0,
+            "blocked_s": 266.53333333333336,
+            "downtime_s": 370.6666666666667,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 540.5333333333333,
+              "lo": 228.7983333333334,
+              "hi": 906.8974999999998
+            },
+            "blocked_s_saved": {
+              "mean": 601.4333333333333,
+              "lo": 322.89916666666676,
+              "hi": 932.1024999999998
+            }
+          },
+          "gru": {
+            "lost_parts": 41.72222222222222,
+            "benefit": {
+              "mean": 62.51111111111111,
+              "lo": 34.99416666666667,
+              "hi": 92.44861111111109
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              62.6,
+              62.4,
+              62.53333333333333
+            ],
+            "seed_min": 62.4,
+            "seed_max": 62.6,
+            "starved_s": 591.7555555555556,
+            "blocked_s": 263.34444444444443,
+            "downtime_s": 395.4,
+            "actions": 1.0222222222222221,
+            "prevented": 0.9222222222222223,
+            "late": 0.3,
+            "false_actions": 0.1,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 508.7777777777779,
+              "lo": 159.71305555555557,
+              "hi": 904.6149999999999
+            },
+            "blocked_s_saved": {
+              "mean": 604.6222222222223,
+              "lo": 327.59944444444443,
+              "hi": 938.6819444444446
+            }
+          },
+          "combined": {
+            "lost_parts": 82.32222222222222,
+            "benefit": {
+              "mean": 21.911111111111108,
+              "lo": 0.9525000000000033,
+              "hi": 46.140833333333326
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              19.833333333333332,
+              22.966666666666665,
+              22.933333333333334
+            ],
+            "seed_min": 19.833333333333332,
+            "seed_max": 22.966666666666665,
+            "starved_s": 756.6333333333333,
+            "blocked_s": 554.4333333333333,
+            "downtime_s": 1006.4111111111112,
+            "actions": 3.1222222222222222,
+            "prevented": 1.0666666666666667,
+            "late": 0.3111111111111111,
+            "false_actions": 2.0555555555555554,
+            "trips": 0.4888888888888889,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 343.89999999999986,
+              "lo": 26.032222222222206,
+              "hi": 692.7802777777778
+            },
+            "blocked_s_saved": {
+              "mean": 313.5333333333334,
+              "lo": 82.78222222222225,
+              "hi": 590.8133333333333
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "rearm_s",
+      "value": 300,
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 300.0,
+        "rearm_s": 300.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 40.3,
+            "benefit": {
+              "mean": 63.93333333333333,
+              "lo": 37.05750000000001,
+              "hi": 93.27499999999999
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              63.93333333333333
+            ],
+            "seed_min": 63.93333333333333,
+            "seed_max": 63.93333333333333,
+            "starved_s": 560.0,
+            "blocked_s": 266.53333333333336,
+            "downtime_s": 370.6666666666667,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 540.5333333333333,
+              "lo": 228.7983333333334,
+              "hi": 906.8974999999998
+            },
+            "blocked_s_saved": {
+              "mean": 601.4333333333333,
+              "lo": 322.89916666666676,
+              "hi": 932.1024999999998
+            }
+          },
+          "gru": {
+            "lost_parts": 41.72222222222222,
+            "benefit": {
+              "mean": 62.51111111111111,
+              "lo": 34.99416666666667,
+              "hi": 92.44861111111109
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              62.6,
+              62.4,
+              62.53333333333333
+            ],
+            "seed_min": 62.4,
+            "seed_max": 62.6,
+            "starved_s": 591.7555555555556,
+            "blocked_s": 263.34444444444443,
+            "downtime_s": 395.4,
+            "actions": 1.0222222222222221,
+            "prevented": 0.9222222222222223,
+            "late": 0.3,
+            "false_actions": 0.1,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 508.7777777777779,
+              "lo": 159.71305555555557,
+              "hi": 904.6149999999999
+            },
+            "blocked_s_saved": {
+              "mean": 604.6222222222223,
+              "lo": 327.59944444444443,
+              "hi": 938.6819444444446
+            }
+          },
+          "combined": {
+            "lost_parts": 82.56666666666666,
+            "benefit": {
+              "mean": 21.666666666666668,
+              "lo": 0.9111111111111129,
+              "hi": 44.19083333333333
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              18.266666666666666,
+              22.0,
+              24.733333333333334
+            ],
+            "seed_min": 18.266666666666666,
+            "seed_max": 24.733333333333334,
+            "starved_s": 787.4666666666667,
+            "blocked_s": 534.3444444444444,
+            "downtime_s": 989.8555555555556,
+            "actions": 3.0,
+            "prevented": 1.0444444444444445,
+            "late": 0.3111111111111111,
+            "false_actions": 1.9555555555555555,
+            "trips": 0.5111111111111111,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 313.0666666666666,
+              "lo": 3.9361111111111065,
+              "hi": 647.9999999999999
+            },
+            "blocked_s_saved": {
+              "mean": 333.6222222222222,
+              "lo": 117.31722222222221,
+              "hi": 604.0894444444444
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "rearm_s",
+      "value": 900,
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 300.0,
+        "rearm_s": 900.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 40.3,
+            "benefit": {
+              "mean": 63.93333333333333,
+              "lo": 37.05750000000001,
+              "hi": 93.27499999999999
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              63.93333333333333
+            ],
+            "seed_min": 63.93333333333333,
+            "seed_max": 63.93333333333333,
+            "starved_s": 560.0,
+            "blocked_s": 266.53333333333336,
+            "downtime_s": 370.6666666666667,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 540.5333333333333,
+              "lo": 228.7983333333334,
+              "hi": 906.8974999999998
+            },
+            "blocked_s_saved": {
+              "mean": 601.4333333333333,
+              "lo": 322.89916666666676,
+              "hi": 932.1024999999998
+            }
+          },
+          "gru": {
+            "lost_parts": 41.72222222222222,
+            "benefit": {
+              "mean": 62.51111111111111,
+              "lo": 34.99416666666667,
+              "hi": 92.44861111111109
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              62.6,
+              62.4,
+              62.53333333333333
+            ],
+            "seed_min": 62.4,
+            "seed_max": 62.6,
+            "starved_s": 591.7555555555556,
+            "blocked_s": 263.34444444444443,
+            "downtime_s": 395.4,
+            "actions": 1.0222222222222221,
+            "prevented": 0.9222222222222223,
+            "late": 0.3,
+            "false_actions": 0.1,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 508.7777777777779,
+              "lo": 159.71305555555557,
+              "hi": 904.6149999999999
+            },
+            "blocked_s_saved": {
+              "mean": 604.6222222222223,
+              "lo": 327.59944444444443,
+              "hi": 938.6819444444446
+            }
+          },
+          "combined": {
+            "lost_parts": 78.96666666666667,
+            "benefit": {
+              "mean": 25.266666666666662,
+              "lo": 5.323333333333342,
+              "hi": 47.09166666666667
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              21.466666666666665,
+              25.266666666666666,
+              29.066666666666666
+            ],
+            "seed_min": 21.466666666666665,
+            "seed_max": 29.066666666666666,
+            "starved_s": 795.9888888888889,
+            "blocked_s": 509.27777777777777,
+            "downtime_s": 891.1111111111111,
+            "actions": 2.6222222222222222,
+            "prevented": 1.011111111111111,
+            "late": 0.26666666666666666,
+            "false_actions": 1.6111111111111112,
+            "trips": 0.5444444444444444,
+            "skipped_in_maintenance": 0.03333333333333333,
+            "starved_s_saved": {
+              "mean": 304.5444444444444,
+              "lo": 16.419166666666676,
+              "hi": 616.9347222222221
+            },
+            "blocked_s_saved": {
+              "mean": 358.68888888888887,
+              "lo": 132.73972222222224,
+              "hi": 633.8263888888889
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "repair_delay_s",
+      "value": [
+        0.0,
+        0.0
+      ],
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          0.0,
+          0.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 63.333333333333336,
+        "starved_s": 696.8,
+        "blocked_s": 542.6333333333333,
+        "downtime_s": 532.0666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.06666666666666667
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 38.86666666666667,
+            "benefit": {
+              "mean": 24.466666666666665,
+              "lo": 12.233333333333333,
+              "hi": 37.70833333333333
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              24.466666666666665
+            ],
+            "seed_min": 24.466666666666665,
+            "seed_max": 24.466666666666665,
+            "starved_s": 534.1666666666666,
+            "blocked_s": 269.43333333333334,
+            "downtime_s": 356.7,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 162.63333333333333,
+              "lo": -13.519999999999982,
+              "hi": 340.755
+            },
+            "blocked_s_saved": {
+              "mean": 273.2,
+              "lo": 137.0041666666667,
+              "hi": 427.6633333333333
+            }
+          },
+          "gru": {
+            "lost_parts": 42.111111111111114,
+            "benefit": {
+              "mean": 21.22222222222222,
+              "lo": 8.039444444444449,
+              "hi": 35.57805555555556
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              20.266666666666666,
+              22.2,
+              21.2
+            ],
+            "seed_min": 20.266666666666666,
+            "seed_max": 22.2,
+            "starved_s": 580.8333333333334,
+            "blocked_s": 293.1111111111111,
+            "downtime_s": 402.74444444444447,
+            "actions": 1.1111111111111112,
+            "prevented": 0.9333333333333333,
+            "late": 0.3111111111111111,
+            "false_actions": 0.17777777777777778,
+            "trips": 0.5222222222222223,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 115.96666666666667,
+              "lo": -79.10305555555553,
+              "hi": 318.3538888888888
+            },
+            "blocked_s_saved": {
+              "mean": 249.5222222222222,
+              "lo": 119.87166666666671,
+              "hi": 393.25472222222226
+            }
+          },
+          "combined": {
+            "lost_parts": 82.94444444444444,
+            "benefit": {
+              "mean": -19.61111111111111,
+              "lo": -33.48888888888889,
+              "hi": -6.952777777777779
+            },
+            "decision": "harm",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              -22.8,
+              -18.533333333333335,
+              -17.5
+            ],
+            "seed_min": -22.8,
+            "seed_max": -17.5,
+            "starved_s": 761.5111111111111,
+            "blocked_s": 569.7,
+            "downtime_s": 1003.1555555555556,
+            "actions": 3.2666666666666666,
+            "prevented": 1.1,
+            "late": 0.28888888888888886,
+            "false_actions": 2.1666666666666665,
+            "trips": 0.45555555555555555,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": -64.7111111111111,
+              "lo": -247.83416666666662,
+              "hi": 98.10666666666663
+            },
+            "blocked_s_saved": {
+              "mean": -27.06666666666668,
+              "lo": -169.37861111111107,
+              "hi": 130.12611111111104
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "repair_delay_s",
+      "value": [
+        30.0,
+        120.0
+      ],
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          30.0,
+          120.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 71.93333333333334,
+        "starved_s": 780.5,
+        "blocked_s": 618.4,
+        "downtime_s": 591.7333333333333,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.06666666666666667
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 39.36666666666667,
+            "benefit": {
+              "mean": 32.56666666666667,
+              "lo": 17.792500000000008,
+              "hi": 49.00416666666666
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              32.56666666666667
+            ],
+            "seed_min": 32.56666666666667,
+            "seed_max": 32.56666666666667,
+            "starved_s": 542.1,
+            "blocked_s": 270.96666666666664,
+            "downtime_s": 359.8666666666667,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 238.4,
+              "lo": 42.89000000000001,
+              "hi": 446.34666666666664
+            },
+            "blocked_s_saved": {
+              "mean": 347.43333333333334,
+              "lo": 176.925,
+              "hi": 545.0675
+            }
+          },
+          "gru": {
+            "lost_parts": 42.25555555555555,
+            "benefit": {
+              "mean": 29.677777777777774,
+              "lo": 13.6463888888889,
+              "hi": 47.656666666666666
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              28.7,
+              30.366666666666667,
+              29.966666666666665
+            ],
+            "seed_min": 28.7,
+            "seed_max": 30.366666666666667,
+            "starved_s": 580.1888888888889,
+            "blocked_s": 293.3,
+            "downtime_s": 405.03333333333336,
+            "actions": 1.0888888888888888,
+            "prevented": 0.9222222222222223,
+            "late": 0.3111111111111111,
+            "false_actions": 0.16666666666666666,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 200.31111111111113,
+              "lo": -30.47916666666662,
+              "hi": 447.4561111111111
+            },
+            "blocked_s_saved": {
+              "mean": 325.1,
+              "lo": 166.5961111111112,
+              "hi": 508.5763888888887
+            }
+          },
+          "combined": {
+            "lost_parts": 82.03333333333333,
+            "benefit": {
+              "mean": -10.099999999999998,
+              "lo": -24.769444444444442,
+              "hi": 3.8697222222222196
+            },
+            "decision": "no clear benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              -13.133333333333333,
+              -10.133333333333333,
+              -7.033333333333333
+            ],
+            "seed_min": -13.133333333333333,
+            "seed_max": -7.033333333333333,
+            "starved_s": 740.2,
+            "blocked_s": 558.2,
+            "downtime_s": 1002.5111111111111,
+            "actions": 3.2555555555555555,
+            "prevented": 1.1,
+            "late": 0.28888888888888886,
+            "false_actions": 2.1555555555555554,
+            "trips": 0.45555555555555555,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 40.300000000000004,
+              "lo": -168.87805555555548,
+              "hi": 253.39472222222219
+            },
+            "blocked_s_saved": {
+              "mean": 60.19999999999997,
+              "lo": -89.20388888888888,
+              "hi": 236.7166666666666
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "repair_delay_s",
+      "value": [
+        120.0,
+        600.0
+      ],
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 40.3,
+            "benefit": {
+              "mean": 63.93333333333333,
+              "lo": 37.05750000000001,
+              "hi": 93.27499999999999
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              63.93333333333333
+            ],
+            "seed_min": 63.93333333333333,
+            "seed_max": 63.93333333333333,
+            "starved_s": 560.0,
+            "blocked_s": 266.53333333333336,
+            "downtime_s": 370.6666666666667,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 540.5333333333333,
+              "lo": 228.7983333333334,
+              "hi": 906.8974999999998
+            },
+            "blocked_s_saved": {
+              "mean": 601.4333333333333,
+              "lo": 322.89916666666676,
+              "hi": 932.1024999999998
+            }
+          },
+          "gru": {
+            "lost_parts": 41.72222222222222,
+            "benefit": {
+              "mean": 62.51111111111111,
+              "lo": 34.99416666666667,
+              "hi": 92.44861111111109
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              62.6,
+              62.4,
+              62.53333333333333
+            ],
+            "seed_min": 62.4,
+            "seed_max": 62.6,
+            "starved_s": 591.7555555555556,
+            "blocked_s": 263.34444444444443,
+            "downtime_s": 395.4,
+            "actions": 1.0222222222222221,
+            "prevented": 0.9222222222222223,
+            "late": 0.3,
+            "false_actions": 0.1,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 508.7777777777779,
+              "lo": 159.71305555555557,
+              "hi": 904.6149999999999
+            },
+            "blocked_s_saved": {
+              "mean": 604.6222222222223,
+              "lo": 327.59944444444443,
+              "hi": 938.6819444444446
+            }
+          },
+          "combined": {
+            "lost_parts": 82.32222222222222,
+            "benefit": {
+              "mean": 21.911111111111108,
+              "lo": 0.9525000000000033,
+              "hi": 46.140833333333326
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              19.833333333333332,
+              22.966666666666665,
+              22.933333333333334
+            ],
+            "seed_min": 19.833333333333332,
+            "seed_max": 22.966666666666665,
+            "starved_s": 756.6333333333333,
+            "blocked_s": 554.4333333333333,
+            "downtime_s": 1006.4111111111112,
+            "actions": 3.1222222222222222,
+            "prevented": 1.0666666666666667,
+            "late": 0.3111111111111111,
+            "false_actions": 2.0555555555555554,
+            "trips": 0.4888888888888889,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 343.89999999999986,
+              "lo": 26.032222222222206,
+              "hi": 692.7802777777778
+            },
+            "blocked_s_saved": {
+              "mean": 313.5333333333334,
+              "lo": 82.78222222222225,
+              "hi": 590.8133333333333
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "repair_delay_s",
+      "value": [
+        600.0,
+        1200.0
+      ],
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          600.0,
+          1200.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 145.13333333333333,
+        "starved_s": 1426.6,
+        "blocked_s": 1196.6,
+        "downtime_s": 1114.0,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2333333333333334,
+        "skipped_in_maintenance": 0.03333333333333333
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 43.7,
+            "benefit": {
+              "mean": 101.43333333333334,
+              "lo": 61.99916666666667,
+              "hi": 146.47583333333333
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              101.43333333333334
+            ],
+            "seed_min": 101.43333333333334,
+            "seed_max": 101.43333333333334,
+            "starved_s": 611.0,
+            "blocked_s": 279.23333333333335,
+            "downtime_s": 397.06666666666666,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 815.6,
+              "lo": 394.9858333333334,
+              "hi": 1262.8774999999996
+            },
+            "blocked_s_saved": {
+              "mean": 917.3666666666667,
+              "lo": 460.9008333333334,
+              "hi": 1464.8983333333333
+            }
+          },
+          "gru": {
+            "lost_parts": 45.36666666666667,
+            "benefit": {
+              "mean": 99.76666666666665,
+              "lo": 59.52194444444445,
+              "hi": 145.89583333333331
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              99.83333333333333,
+              99.66666666666667,
+              99.8
+            ],
+            "seed_min": 99.66666666666667,
+            "seed_max": 99.83333333333333,
+            "starved_s": 645.3111111111111,
+            "blocked_s": 278.22222222222223,
+            "downtime_s": 421.8333333333333,
+            "actions": 1.0222222222222221,
+            "prevented": 0.9222222222222223,
+            "late": 0.3,
+            "false_actions": 0.1,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 781.2888888888889,
+              "lo": 331.5141666666668,
+              "hi": 1251.1477777777773
+            },
+            "blocked_s_saved": {
+              "mean": 918.3777777777777,
+              "lo": 469.1088888888888,
+              "hi": 1463.5525
+            }
+          },
+          "combined": {
+            "lost_parts": 78.2,
+            "benefit": {
+              "mean": 66.93333333333332,
+              "lo": 31.194722222222225,
+              "hi": 108.98333333333335
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              64.26666666666667,
+              68.0,
+              68.53333333333333
+            ],
+            "seed_min": 64.26666666666667,
+            "seed_max": 68.53333333333333,
+            "starved_s": 711.2222222222222,
+            "blocked_s": 563.0777777777778,
+            "downtime_s": 908.3666666666667,
+            "actions": 2.611111111111111,
+            "prevented": 0.9888888888888889,
+            "late": 0.3,
+            "false_actions": 1.6222222222222222,
+            "trips": 0.5,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 715.377777777778,
+              "lo": 243.26055555555567,
+              "hi": 1192.8730555555555
+            },
+            "blocked_s_saved": {
+              "mean": 633.5222222222222,
+              "lo": 215.09305555555565,
+              "hi": 1129.9269444444446
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "repair_s",
+      "value": 150.0,
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 150.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 57.233333333333334,
+        "starved_s": 654.9,
+        "blocked_s": 484.8666666666667,
+        "downtime_s": 486.1,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.03333333333333333
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 36.266666666666666,
+            "benefit": {
+              "mean": 20.966666666666665,
+              "lo": 8.197500000000002,
+              "hi": 34.200833333333335
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              20.966666666666665
+            ],
+            "seed_min": 20.966666666666665,
+            "seed_max": 20.966666666666665,
+            "starved_s": 499.26666666666665,
+            "blocked_s": 259.5,
+            "downtime_s": 339.1333333333333,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 155.63333333333333,
+              "lo": -17.502499999999998,
+              "hi": 324.4149999999999
+            },
+            "blocked_s_saved": {
+              "mean": 225.36666666666667,
+              "lo": 92.0591666666667,
+              "hi": 392.22249999999997
+            }
+          },
+          "gru": {
+            "lost_parts": 39.36666666666667,
+            "benefit": {
+              "mean": 17.866666666666667,
+              "lo": 4.409722222222223,
+              "hi": 32.268055555555556
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              15.266666666666667,
+              19.366666666666667,
+              18.966666666666665
+            ],
+            "seed_min": 15.266666666666667,
+            "seed_max": 19.366666666666667,
+            "starved_s": 538.6777777777778,
+            "blocked_s": 284.4,
+            "downtime_s": 385.43333333333334,
+            "actions": 1.1222222222222222,
+            "prevented": 0.9444444444444444,
+            "late": 0.3,
+            "false_actions": 0.17777777777777778,
+            "trips": 0.5111111111111111,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 116.22222222222221,
+              "lo": -79.14055555555552,
+              "hi": 312.43305555555565
+            },
+            "blocked_s_saved": {
+              "mean": 200.46666666666664,
+              "lo": 62.123888888888956,
+              "hi": 357.44055555555553
+            }
+          },
+          "combined": {
+            "lost_parts": 81.72222222222223,
+            "benefit": {
+              "mean": -24.488888888888887,
+              "lo": -42.05722222222222,
+              "hi": -8.788888888888888
+            },
+            "decision": "harm",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              -28.533333333333335,
+              -24.1,
+              -20.833333333333332
+            ],
+            "seed_min": -28.533333333333335,
+            "seed_max": -20.833333333333332,
+            "starved_s": 762.5888888888888,
+            "blocked_s": 538.4,
+            "downtime_s": 995.0888888888888,
+            "actions": 3.3,
+            "prevented": 1.1,
+            "late": 0.26666666666666666,
+            "false_actions": 2.2,
+            "trips": 0.45555555555555555,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": -107.6888888888889,
+              "lo": -321.1172222222222,
+              "hi": 82.65694444444442
+            },
+            "blocked_s_saved": {
+              "mean": -53.533333333333324,
+              "lo": -214.75916666666663,
+              "hi": 122.23361111111112
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "repair_s",
+      "value": 300.0,
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 300.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 73.23333333333333,
+        "starved_s": 806.7,
+        "blocked_s": 623.9,
+        "downtime_s": 596.5333333333333,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.03333333333333333
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 37.96666666666667,
+            "benefit": {
+              "mean": 35.266666666666666,
+              "lo": 18.365000000000002,
+              "hi": 54.5
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              35.266666666666666
+            ],
+            "seed_min": 35.266666666666666,
+            "seed_max": 35.266666666666666,
+            "starved_s": 523.2333333333333,
+            "blocked_s": 265.73333333333335,
+            "downtime_s": 350.6666666666667,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 283.46666666666664,
+              "lo": 73.75333333333334,
+              "hi": 518.5816666666667
+            },
+            "blocked_s_saved": {
+              "mean": 358.1666666666667,
+              "lo": 172.4925,
+              "hi": 586.0841666666666
+            }
+          },
+          "gru": {
+            "lost_parts": 40.78888888888889,
+            "benefit": {
+              "mean": 32.444444444444436,
+              "lo": 14.393888888888895,
+              "hi": 52.66138888888888
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              30.766666666666666,
+              33.03333333333333,
+              33.53333333333333
+            ],
+            "seed_min": 30.766666666666666,
+            "seed_max": 33.53333333333333,
+            "starved_s": 560.5,
+            "blocked_s": 290.25555555555553,
+            "downtime_s": 394.1222222222222,
+            "actions": 1.1,
+            "prevented": 0.9333333333333333,
+            "late": 0.3111111111111111,
+            "false_actions": 0.16666666666666666,
+            "trips": 0.5222222222222223,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 246.20000000000002,
+              "lo": 8.837500000000025,
+              "hi": 494.65777777777777
+            },
+            "blocked_s_saved": {
+              "mean": 333.64444444444445,
+              "lo": 150.21027777777786,
+              "hi": 552.8963888888889
+            }
+          },
+          "combined": {
+            "lost_parts": 80.63333333333334,
+            "benefit": {
+              "mean": -7.399999999999998,
+              "lo": -24.90305555555555,
+              "hi": 10.411666666666665
+            },
+            "decision": "no clear benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              -11.233333333333333,
+              -5.766666666666667,
+              -5.2
+            ],
+            "seed_min": -11.233333333333333,
+            "seed_max": -5.2,
+            "starved_s": 739.3111111111111,
+            "blocked_s": 541.3222222222222,
+            "downtime_s": 990.6,
+            "actions": 3.2555555555555555,
+            "prevented": 1.1,
+            "late": 0.28888888888888886,
+            "false_actions": 2.1555555555555554,
+            "trips": 0.45555555555555555,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 67.38888888888889,
+              "lo": -165.7886111111111,
+              "hi": 312.4088888888889
+            },
+            "blocked_s_saved": {
+              "mean": 82.57777777777777,
+              "lo": -104.48472222222223,
+              "hi": 298.44944444444445
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "repair_s",
+      "value": 600.0,
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 40.3,
+            "benefit": {
+              "mean": 63.93333333333333,
+              "lo": 37.05750000000001,
+              "hi": 93.27499999999999
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              63.93333333333333
+            ],
+            "seed_min": 63.93333333333333,
+            "seed_max": 63.93333333333333,
+            "starved_s": 560.0,
+            "blocked_s": 266.53333333333336,
+            "downtime_s": 370.6666666666667,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 540.5333333333333,
+              "lo": 228.7983333333334,
+              "hi": 906.8974999999998
+            },
+            "blocked_s_saved": {
+              "mean": 601.4333333333333,
+              "lo": 322.89916666666676,
+              "hi": 932.1024999999998
+            }
+          },
+          "gru": {
+            "lost_parts": 41.72222222222222,
+            "benefit": {
+              "mean": 62.51111111111111,
+              "lo": 34.99416666666667,
+              "hi": 92.44861111111109
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              62.6,
+              62.4,
+              62.53333333333333
+            ],
+            "seed_min": 62.4,
+            "seed_max": 62.6,
+            "starved_s": 591.7555555555556,
+            "blocked_s": 263.34444444444443,
+            "downtime_s": 395.4,
+            "actions": 1.0222222222222221,
+            "prevented": 0.9222222222222223,
+            "late": 0.3,
+            "false_actions": 0.1,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 508.7777777777779,
+              "lo": 159.71305555555557,
+              "hi": 904.6149999999999
+            },
+            "blocked_s_saved": {
+              "mean": 604.6222222222223,
+              "lo": 327.59944444444443,
+              "hi": 938.6819444444446
+            }
+          },
+          "combined": {
+            "lost_parts": 82.32222222222222,
+            "benefit": {
+              "mean": 21.911111111111108,
+              "lo": 0.9525000000000033,
+              "hi": 46.140833333333326
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              19.833333333333332,
+              22.966666666666665,
+              22.933333333333334
+            ],
+            "seed_min": 19.833333333333332,
+            "seed_max": 22.966666666666665,
+            "starved_s": 756.6333333333333,
+            "blocked_s": 554.4333333333333,
+            "downtime_s": 1006.4111111111112,
+            "actions": 3.1222222222222222,
+            "prevented": 1.0666666666666667,
+            "late": 0.3111111111111111,
+            "false_actions": 2.0555555555555554,
+            "trips": 0.4888888888888889,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 343.89999999999986,
+              "lo": 26.032222222222206,
+              "hi": 692.7802777777778
+            },
+            "blocked_s_saved": {
+              "mean": 313.5333333333334,
+              "lo": 82.78222222222225,
+              "hi": 590.8133333333333
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "repair_s",
+      "value": 1200.0,
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 1200.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 147.83333333333334,
+        "starved_s": 1438.9333333333334,
+        "blocked_s": 1220.9,
+        "downtime_s": 1140.0666666666666,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2333333333333334,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 44.2,
+            "benefit": {
+              "mean": 103.63333333333334,
+              "lo": 63.431666666666665,
+              "hi": 147.74249999999998
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              103.63333333333334
+            ],
+            "seed_min": 103.63333333333334,
+            "seed_max": 103.63333333333334,
+            "starved_s": 617.6,
+            "blocked_s": 282.53333333333336,
+            "downtime_s": 400.3666666666667,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 821.3333333333334,
+              "lo": 401.0858333333335,
+              "hi": 1267.1074999999996
+            },
+            "blocked_s_saved": {
+              "mean": 938.3666666666667,
+              "lo": 467.7000000000001,
+              "hi": 1505.2683333333332
+            }
+          },
+          "gru": {
+            "lost_parts": 45.86666666666667,
+            "benefit": {
+              "mean": 101.96666666666665,
+              "lo": 60.90472222222223,
+              "hi": 148.00583333333333
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              102.03333333333333,
+              101.86666666666666,
+              102.0
+            ],
+            "seed_min": 101.86666666666666,
+            "seed_max": 102.03333333333333,
+            "starved_s": 651.9111111111112,
+            "blocked_s": 281.52222222222224,
+            "downtime_s": 425.1333333333333,
+            "actions": 1.0222222222222221,
+            "prevented": 0.9222222222222223,
+            "late": 0.3,
+            "false_actions": 0.1,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 787.0222222222222,
+              "lo": 333.6388888888889,
+              "hi": 1265.1761111111111
+            },
+            "blocked_s_saved": {
+              "mean": 939.3777777777777,
+              "lo": 482.8805555555556,
+              "hi": 1499.023333333333
+            }
+          },
+          "combined": {
+            "lost_parts": 78.7,
+            "benefit": {
+              "mean": 69.13333333333334,
+              "lo": 33.32027777777778,
+              "hi": 110.50499999999998
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              66.46666666666667,
+              70.2,
+              70.73333333333333
+            ],
+            "seed_min": 66.46666666666667,
+            "seed_max": 70.73333333333333,
+            "starved_s": 717.8222222222222,
+            "blocked_s": 566.3777777777777,
+            "downtime_s": 911.6666666666666,
+            "actions": 2.611111111111111,
+            "prevented": 0.9888888888888889,
+            "late": 0.3,
+            "false_actions": 1.6222222222222222,
+            "trips": 0.5,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 721.1111111111113,
+              "lo": 255.08027777777784,
+              "hi": 1193.9066666666665
+            },
+            "blocked_s_saved": {
+              "mean": 654.5222222222221,
+              "lo": 225.60916666666668,
+              "hi": 1167.453888888889
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "falsealarm_parts",
+      "value": 0.0,
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 0.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 40.3,
+            "benefit": {
+              "mean": 63.93333333333333,
+              "lo": 37.05750000000001,
+              "hi": 93.27499999999999
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              63.93333333333333
+            ],
+            "seed_min": 63.93333333333333,
+            "seed_max": 63.93333333333333,
+            "starved_s": 560.0,
+            "blocked_s": 266.53333333333336,
+            "downtime_s": 370.6666666666667,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 540.5333333333333,
+              "lo": 228.7983333333334,
+              "hi": 906.8974999999998
+            },
+            "blocked_s_saved": {
+              "mean": 601.4333333333333,
+              "lo": 322.89916666666676,
+              "hi": 932.1024999999998
+            }
+          },
+          "gru": {
+            "lost_parts": 41.72222222222222,
+            "benefit": {
+              "mean": 62.51111111111111,
+              "lo": 34.99416666666667,
+              "hi": 92.44861111111109
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              62.6,
+              62.4,
+              62.53333333333333
+            ],
+            "seed_min": 62.4,
+            "seed_max": 62.6,
+            "starved_s": 591.7555555555556,
+            "blocked_s": 263.34444444444443,
+            "downtime_s": 395.4,
+            "actions": 1.0222222222222221,
+            "prevented": 0.9222222222222223,
+            "late": 0.3,
+            "false_actions": 0.1,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 508.7777777777779,
+              "lo": 159.71305555555557,
+              "hi": 904.6149999999999
+            },
+            "blocked_s_saved": {
+              "mean": 604.6222222222223,
+              "lo": 327.59944444444443,
+              "hi": 938.6819444444446
+            }
+          },
+          "combined": {
+            "lost_parts": 82.32222222222222,
+            "benefit": {
+              "mean": 21.911111111111108,
+              "lo": 0.9525000000000033,
+              "hi": 46.140833333333326
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              19.833333333333332,
+              22.966666666666665,
+              22.933333333333334
+            ],
+            "seed_min": 19.833333333333332,
+            "seed_max": 22.966666666666665,
+            "starved_s": 756.6333333333333,
+            "blocked_s": 554.4333333333333,
+            "downtime_s": 1006.4111111111112,
+            "actions": 3.1222222222222222,
+            "prevented": 1.0666666666666667,
+            "late": 0.3111111111111111,
+            "false_actions": 2.0555555555555554,
+            "trips": 0.4888888888888889,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 343.89999999999986,
+              "lo": 26.032222222222206,
+              "hi": 692.7802777777778
+            },
+            "blocked_s_saved": {
+              "mean": 313.5333333333334,
+              "lo": 82.78222222222225,
+              "hi": 590.8133333333333
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "falsealarm_parts",
+      "value": 5.0,
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 5.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 40.3,
+            "benefit": {
+              "mean": 63.93333333333333,
+              "lo": 37.05750000000001,
+              "hi": 93.27499999999999
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              63.93333333333333
+            ],
+            "seed_min": 63.93333333333333,
+            "seed_max": 63.93333333333333,
+            "starved_s": 560.0,
+            "blocked_s": 266.53333333333336,
+            "downtime_s": 370.6666666666667,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 540.5333333333333,
+              "lo": 228.7983333333334,
+              "hi": 906.8974999999998
+            },
+            "blocked_s_saved": {
+              "mean": 601.4333333333333,
+              "lo": 322.89916666666676,
+              "hi": 932.1024999999998
+            }
+          },
+          "gru": {
+            "lost_parts": 42.22222222222222,
+            "benefit": {
+              "mean": 62.01111111111111,
+              "lo": 34.15416666666667,
+              "hi": 92.27777777777777
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              62.1,
+              61.9,
+              62.03333333333333
+            ],
+            "seed_min": 61.9,
+            "seed_max": 62.1,
+            "starved_s": 591.7555555555556,
+            "blocked_s": 263.34444444444443,
+            "downtime_s": 395.4,
+            "actions": 1.0222222222222221,
+            "prevented": 0.9222222222222223,
+            "late": 0.3,
+            "false_actions": 0.1,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 508.7777777777779,
+              "lo": 159.71305555555557,
+              "hi": 904.6149999999999
+            },
+            "blocked_s_saved": {
+              "mean": 604.6222222222223,
+              "lo": 327.59944444444443,
+              "hi": 938.6819444444446
+            }
+          },
+          "combined": {
+            "lost_parts": 92.6,
+            "benefit": {
+              "mean": 11.633333333333335,
+              "lo": -9.122499999999992,
+              "hi": 35.592499999999994
+            },
+            "decision": "no clear benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              8.666666666666666,
+              12.966666666666667,
+              13.266666666666667
+            ],
+            "seed_min": 8.666666666666666,
+            "seed_max": 13.266666666666667,
+            "starved_s": 756.6333333333333,
+            "blocked_s": 554.4333333333333,
+            "downtime_s": 1006.4111111111112,
+            "actions": 3.1222222222222222,
+            "prevented": 1.0666666666666667,
+            "late": 0.3111111111111111,
+            "false_actions": 2.0555555555555554,
+            "trips": 0.4888888888888889,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 343.89999999999986,
+              "lo": 26.032222222222206,
+              "hi": 692.7802777777778
+            },
+            "blocked_s_saved": {
+              "mean": 313.5333333333334,
+              "lo": 82.78222222222225,
+              "hi": 590.8133333333333
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "falsealarm_parts",
+      "value": 20.0,
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 20.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 40.3,
+            "benefit": {
+              "mean": 63.93333333333333,
+              "lo": 37.05750000000001,
+              "hi": 93.27499999999999
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              63.93333333333333
+            ],
+            "seed_min": 63.93333333333333,
+            "seed_max": 63.93333333333333,
+            "starved_s": 560.0,
+            "blocked_s": 266.53333333333336,
+            "downtime_s": 370.6666666666667,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 540.5333333333333,
+              "lo": 228.7983333333334,
+              "hi": 906.8974999999998
+            },
+            "blocked_s_saved": {
+              "mean": 601.4333333333333,
+              "lo": 322.89916666666676,
+              "hi": 932.1024999999998
+            }
+          },
+          "gru": {
+            "lost_parts": 43.72222222222222,
+            "benefit": {
+              "mean": 60.51111111111111,
+              "lo": 31.921111111111113,
+              "hi": 91.28083333333332
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              60.6,
+              60.4,
+              60.53333333333333
+            ],
+            "seed_min": 60.4,
+            "seed_max": 60.6,
+            "starved_s": 591.7555555555556,
+            "blocked_s": 263.34444444444443,
+            "downtime_s": 395.4,
+            "actions": 1.0222222222222221,
+            "prevented": 0.9222222222222223,
+            "late": 0.3,
+            "false_actions": 0.1,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 508.7777777777779,
+              "lo": 159.71305555555557,
+              "hi": 904.6149999999999
+            },
+            "blocked_s_saved": {
+              "mean": 604.6222222222223,
+              "lo": 327.59944444444443,
+              "hi": 938.6819444444446
+            }
+          },
+          "combined": {
+            "lost_parts": 123.43333333333334,
+            "benefit": {
+              "mean": -19.200000000000003,
+              "lo": -45.22111111111111,
+              "hi": 8.20777777777777
+            },
+            "decision": "no clear benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              -24.833333333333332,
+              -17.033333333333335,
+              -15.733333333333333
+            ],
+            "seed_min": -24.833333333333332,
+            "seed_max": -15.733333333333333,
+            "starved_s": 756.6333333333333,
+            "blocked_s": 554.4333333333333,
+            "downtime_s": 1006.4111111111112,
+            "actions": 3.1222222222222222,
+            "prevented": 1.0666666666666667,
+            "late": 0.3111111111111111,
+            "false_actions": 2.0555555555555554,
+            "trips": 0.4888888888888889,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 343.89999999999986,
+              "lo": 26.032222222222206,
+              "hi": 692.7802777777778
+            },
+            "blocked_s_saved": {
+              "mean": 313.5333333333334,
+              "lo": 82.78222222222225,
+              "hi": 590.8133333333333
+            }
+          }
+        }
+      }
+    },
+    {
+      "setting": "falsealarm_parts",
+      "value": 50.0,
+      "assumptions": {
+        "prep_s": 60.0,
+        "planned_s": 300.0,
+        "rearm_s": 60.0,
+        "repair_delay_s": [
+          120.0,
+          600.0
+        ],
+        "repair_s": 600.0,
+        "jam_clear_s": [
+          30.0,
+          120.0
+        ],
+        "falsealarm_parts": 50.0
+      },
+      "none": {
+        "lost_parts": 104.23333333333333,
+        "starved_s": 1100.5333333333333,
+        "blocked_s": 867.9666666666667,
+        "downtime_s": 806.4666666666667,
+        "actions": 0.0,
+        "prevented": 0.0,
+        "late": 0.0,
+        "false_actions": 0.0,
+        "trips": 1.2666666666666666,
+        "skipped_in_maintenance": 0.1
+      },
+      "conditions": {
+        "clean": {
+          "threshold": {
+            "lost_parts": 40.3,
+            "benefit": {
+              "mean": 63.93333333333333,
+              "lo": 37.05750000000001,
+              "hi": 93.27499999999999
+            },
+            "decision": "benefit",
+            "seeds": [
+              null
+            ],
+            "seed_benefit": [
+              63.93333333333333
+            ],
+            "seed_min": 63.93333333333333,
+            "seed_max": 63.93333333333333,
+            "starved_s": 560.0,
+            "blocked_s": 266.53333333333336,
+            "downtime_s": 370.6666666666667,
+            "actions": 0.8666666666666667,
+            "prevented": 0.8666666666666667,
+            "late": 0.06666666666666667,
+            "false_actions": 0.0,
+            "trips": 0.5666666666666667,
+            "skipped_in_maintenance": 0.0,
+            "starved_s_saved": {
+              "mean": 540.5333333333333,
+              "lo": 228.7983333333334,
+              "hi": 906.8974999999998
+            },
+            "blocked_s_saved": {
+              "mean": 601.4333333333333,
+              "lo": 322.89916666666676,
+              "hi": 932.1024999999998
+            }
+          },
+          "gru": {
+            "lost_parts": 46.72222222222222,
+            "benefit": {
+              "mean": 57.51111111111111,
+              "lo": 27.485277777777775,
+              "hi": 89.28083333333332
+            },
+            "decision": "benefit",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              57.6,
+              57.4,
+              57.53333333333333
+            ],
+            "seed_min": 57.4,
+            "seed_max": 57.6,
+            "starved_s": 591.7555555555556,
+            "blocked_s": 263.34444444444443,
+            "downtime_s": 395.4,
+            "actions": 1.0222222222222221,
+            "prevented": 0.9222222222222223,
+            "late": 0.3,
+            "false_actions": 0.1,
+            "trips": 0.5333333333333333,
+            "skipped_in_maintenance": 0.022222222222222223,
+            "starved_s_saved": {
+              "mean": 508.7777777777779,
+              "lo": 159.71305555555557,
+              "hi": 904.6149999999999
+            },
+            "blocked_s_saved": {
+              "mean": 604.6222222222223,
+              "lo": 327.59944444444443,
+              "hi": 938.6819444444446
+            }
+          },
+          "combined": {
+            "lost_parts": 185.1,
+            "benefit": {
+              "mean": -80.86666666666666,
+              "lo": -126.11333333333333,
+              "hi": -40.282222222222224
+            },
+            "decision": "harm",
+            "seeds": [
+              0,
+              1,
+              2
+            ],
+            "seed_benefit": [
+              -91.83333333333333,
+              -77.03333333333333,
+              -73.73333333333333
+            ],
+            "seed_min": -91.83333333333333,
+            "seed_max": -73.73333333333333,
+            "starved_s": 756.6333333333333,
+            "blocked_s": 554.4333333333333,
+            "downtime_s": 1006.4111111111112,
+            "actions": 3.1222222222222222,
+            "prevented": 1.0666666666666667,
+            "late": 0.3111111111111111,
+            "false_actions": 2.0555555555555554,
+            "trips": 0.4888888888888889,
+            "skipped_in_maintenance": 0.06666666666666667,
+            "starved_s_saved": {
+              "mean": 343.89999999999986,
+              "lo": 26.032222222222206,
+              "hi": 692.7802777777778
+            },
+            "blocked_s_saved": {
+              "mean": 313.5333333333334,
+              "lo": 82.78222222222225,
+              "hi": 590.8133333333333
+            }
+          }
+        }
+      }
+    }
+  ],
+  "nofault_parts_mean": 557.3333333333334,
+  "no_benefit_or_harm": [
+    {
+      "setting": "prep_s",
+      "value": 120,
+      "policy": "combined",
+      "decision": "no clear benefit",
+      "benefit": {
+        "mean": 18.922222222222224,
+        "lo": -3.924722222222219,
+        "hi": 44.033611111111114
+      }
+    },
+    {
+      "setting": "prep_s",
+      "value": 300,
+      "policy": "threshold",
+      "decision": "no clear benefit",
+      "benefit": {
+        "mean": 2.8,
+        "lo": -6.4,
+        "hi": 14.8
+      }
+    },
+    {
+      "setting": "prep_s",
+      "value": 300,
+      "policy": "gru",
+      "decision": "no clear benefit",
+      "benefit": {
+        "mean": 10.92222222222222,
+        "lo": -6.324166666666666,
+        "hi": 31.515833333333315
+      }
+    },
+    {
+      "setting": "prep_s",
+      "value": 300,
+      "policy": "combined",
+      "decision": "no clear benefit",
+      "benefit": {
+        "mean": 7.444444444444444,
+        "lo": -13.567777777777776,
+        "hi": 29.271111111111114
+      }
+    },
+    {
+      "setting": "prep_s",
+      "value": 600,
+      "policy": "threshold",
+      "decision": "no clear benefit",
+      "benefit": {
+        "mean": 3.6333333333333333,
+        "lo": -4.8,
+        "hi": 15.7
+      }
+    },
+    {
+      "setting": "prep_s",
+      "value": 600,
+      "policy": "gru",
+      "decision": "no clear benefit",
+      "benefit": {
+        "mean": -4.066666666666667,
+        "lo": -14.179444444444444,
+        "hi": 9.471666666666662
+      }
+    },
+    {
+      "setting": "prep_s",
+      "value": 600,
+      "policy": "combined",
+      "decision": "no clear benefit",
+      "benefit": {
+        "mean": -7.155555555555556,
+        "lo": -21.223888888888887,
+        "hi": 9.218333333333328
+      }
+    },
+    {
+      "setting": "prep_s",
+      "value": 900,
+      "policy": "threshold",
+      "decision": "no clear benefit",
+      "benefit": {
+        "mean": -1.4,
+        "lo": -4.2,
+        "hi": 0.0
+      }
+    },
+    {
+      "setting": "prep_s",
+      "value": 900,
+      "policy": "gru",
+      "decision": "no clear benefit",
+      "benefit": {
+        "mean": -3.9444444444444438,
+        "lo": -13.889166666666664,
+        "hi": 9.79
+      }
+    },
+    {
+      "setting": "prep_s",
+      "value": 900,
+      "policy": "combined",
+      "decision": "no clear benefit",
+      "benefit": {
+        "mean": -10.955555555555556,
+        "lo": -24.469722222222217,
+        "hi": 3.2480555555555526
+      }
+    },
+    {
+      "setting": "planned_s",
+      "value": 600,
+      "policy": "combined",
+      "decision": "harm",
+      "benefit": {
+        "mean": -34.08888888888888,
+        "lo": -57.72027777777777,
+        "hi": -14.010833333333336
+      }
+    },
+    {
+      "setting": "planned_s",
+      "value": 900,
+      "policy": "threshold",
+      "decision": "no clear benefit",
+      "benefit": {
+        "mean": 3.033333333333333,
+        "lo": -9.534999999999998,
+        "hi": 13.8
+      }
+    },
+    {
+      "setting": "planned_s",
+      "value": 900,
+      "policy": "gru",
+      "decision": "no clear benefit",
+      "benefit": {
+        "mean": -8.144444444444446,
+        "lo": -26.589444444444442,
+        "hi": 7.082499999999995
+      }
+    },
+    {
+      "setting": "planned_s",
+      "value": 900,
+      "policy": "combined",
+      "decision": "harm",
+      "benefit": {
+        "mean": -69.27777777777779,
+        "lo": -95.57305555555556,
+        "hi": -46.11861111111112
+      }
+    },
+    {
+      "setting": "planned_s",
+      "value": 1200,
+      "policy": "threshold",
+      "decision": "harm",
+      "benefit": {
+        "mean": -24.1,
+        "lo": -36.40416666666666,
+        "hi": -12.963333333333336
+      }
+    },
+    {
+      "setting": "planned_s",
+      "value": 1200,
+      "policy": "gru",
+      "decision": "harm",
+      "benefit": {
+        "mean": -37.73333333333333,
+        "lo": -57.415,
+        "hi": -20.80916666666667
+      }
+    },
+    {
+      "setting": "planned_s",
+      "value": 1200,
+      "policy": "combined",
+      "decision": "harm",
+      "benefit": {
+        "mean": -83.92222222222225,
+        "lo": -112.7088888888889,
+        "hi": -56.41027777777777
+      }
+    },
+    {
+      "setting": "repair_delay_s",
+      "value": [
+        0.0,
+        0.0
+      ],
+      "policy": "combined",
+      "decision": "harm",
+      "benefit": {
+        "mean": -19.61111111111111,
+        "lo": -33.48888888888889,
+        "hi": -6.952777777777779
+      }
+    },
+    {
+      "setting": "repair_delay_s",
+      "value": [
+        30.0,
+        120.0
+      ],
+      "policy": "combined",
+      "decision": "no clear benefit",
+      "benefit": {
+        "mean": -10.099999999999998,
+        "lo": -24.769444444444442,
+        "hi": 3.8697222222222196
+      }
+    },
+    {
+      "setting": "repair_s",
+      "value": 150.0,
+      "policy": "combined",
+      "decision": "harm",
+      "benefit": {
+        "mean": -24.488888888888887,
+        "lo": -42.05722222222222,
+        "hi": -8.788888888888888
+      }
+    },
+    {
+      "setting": "repair_s",
+      "value": 300.0,
+      "policy": "combined",
+      "decision": "no clear benefit",
+      "benefit": {
+        "mean": -7.399999999999998,
+        "lo": -24.90305555555555,
+        "hi": 10.411666666666665
+      }
+    },
+    {
+      "setting": "falsealarm_parts",
+      "value": 5.0,
+      "policy": "combined",
+      "decision": "no clear benefit",
+      "benefit": {
+        "mean": 11.633333333333335,
+        "lo": -9.122499999999992,
+        "hi": 35.592499999999994
+      }
+    },
+    {
+      "setting": "falsealarm_parts",
+      "value": 20.0,
+      "policy": "combined",
+      "decision": "no clear benefit",
+      "benefit": {
+        "mean": -19.200000000000003,
+        "lo": -45.22111111111111,
+        "hi": 8.20777777777777
+      }
+    },
+    {
+      "setting": "falsealarm_parts",
+      "value": 50.0,
+      "policy": "combined",
+      "decision": "harm",
+      "benefit": {
+        "mean": -80.86666666666666,
+        "lo": -126.11333333333333,
+        "hi": -40.282222222222224
+      }
+    }
+  ]
+}
