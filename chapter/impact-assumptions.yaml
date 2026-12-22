@@ -1,0 +1,110 @@
+# Downstream impact simulation: every assumption, marked SOURCED or ASSUMED (chapter task part 2).
+#
+# This file annotates the design that was pre-specified and committed BEFORE the first impact run:
+#   config/chapter/impact.yaml at commit 227f468 (2026-12-22), used by `uv run poe chapter-impact`.
+# The values below are copies of that file. `uv run python chapter/scripts/checkdesign.py` fails if
+# any value here differs from the committed file, so the two cannot drift apart.
+#
+# status:
+#   SOURCED   taken from an external, citable source (none so far, see `source`)
+#   ASSUMED   chosen by us; `basis` says why. Values copied from our simulator's own configuration
+#             are still ASSUMED: config/scenarios/default.yaml has no external source either.
+# MISSING marks a value for which a published figure should be found before the chapter claims
+# anything about real plants.
+
+design: config/chapter/impact.yaml
+designcommit: 227f468
+question: >-
+  Under stated assumptions, how much lost output could an earlier warning avoid on one simulated
+  production line (Line 1, four machines with buffers)?
+
+action:
+  what: SCHEDULE_MAINTENANCE of the alarmed machine (planned maintenance)
+  status: ASSUMED
+  basis: >-
+    The simulator supports STOP, START, SET_SPEED, SET_LOAD, SCHEDULE_MAINTENANCE and RESET
+    (common/twin_common/enums.py:49-55). Planned maintenance clears a developing gradual fault.
+    SET_LOAD would slow a fault (degradation speeds up with load, simulator/twin_sim/physics.py:33)
+    but not stop it; it is not modelled. Shipment, order or inventory actions do not exist in the
+    simulator and cannot be done within minutes of a warning.
+  source: MISSING (no published study of planned-maintenance response to an ML warning was used)
+
+assumptions:
+  prep_s:
+    meaning: time from the alarm to the start of planned maintenance (crew, parts)
+    base: 60
+    sweep: [0, 10, 30, 60, 120, 300, 600, 900]
+    status: ASSUMED
+    basis: >-
+      Chosen near the measured extra warning time of the learned models over the threshold rule
+      (about a minute in E1). The sweep runs to 900 s, longer than any mean alarm-to-trip time.
+    source: MISSING
+  planned_s:
+    meaning: duration of planned maintenance; it removes the developing fault
+    base: 300
+    sweep: [60, 150, 300, 600, 900, 1200]
+    status: ASSUMED
+    basis: half the simulator's unplanned maintenance duration (repair_s); swept to twice repair_s
+    source: MISSING
+  rearm_s:
+    meaning: >-
+      after an action on a machine with no developing fault, its later alarms are ignored for
+      planned_s + rearm_s (model mechanics, not a plant parameter)
+    base: 60
+    sweep: [0, 60, 300, 900]
+    status: ASSUMED
+    basis: modelling choice for the open-loop replay of alarms (A6)
+    source: not applicable
+  repair_delay_s:
+    meaning: wait after an unplanned trip before repair starts (uniform range)
+    base: [120.0, 600.0]
+    sweep: [[0.0, 0.0], [30.0, 120.0], [120.0, 600.0], [600.0, 1200.0]]
+    status: ASSUMED
+    basis: copied from the simulator's recovery settings (config/scenarios/default.yaml)
+    source: MISSING
+  repair_s:
+    meaning: duration of unplanned repair after a trip
+    base: 600.0
+    sweep: [150.0, 300.0, 600.0, 1200.0]
+    status: ASSUMED
+    basis: copied from config/scenarios/default.yaml (maintenance_duration_s)
+    source: MISSING
+  jam_clear_s:
+    meaning: "time to clear a belt jam (no warning can help: belt jams have no precursor)"
+    base: [30.0, 120.0]
+    sweep: null                  # not swept: identical in every policy, so it cancels in the benefit
+    status: ASSUMED
+    basis: copied from config/scenarios/default.yaml
+    source: MISSING
+  falsealarm_parts:
+    meaning: extra parts lost per action on a machine with no developing fault, on top of the simulated downtime
+    base: 0.0
+    sweep: [0.0, 5.0, 20.0, 50.0]
+    status: ASSUMED
+    basis: the simulated downtime of a needless maintenance is already counted; this adds any other cost
+    source: MISSING
+
+policies: [none, threshold, gru, combined]
+alarms:
+  primary: clean
+  secondary: [noise_20, mcar_20]
+  modelseeds: [0, 1, 2]          # GRU and autoencoder seeds of feature 1 (config/chapter/combined.yaml)
+
+runs:
+  source: data/sim, the 30 E1 test runs of Line 1, regenerated from their recorded seeds (base seed 42)
+  check: every regenerated run must reproduce its recorded parts_produced, else the run stops
+
+metrics:
+  primary: lost_parts per hour (no-fault reference parts minus policy parts, plus falsealarm_parts per false action)
+  benefit: lost_parts(none) - lost_parts(policy), paired by run, seeds averaged per run
+  secondary: [starved_s, blocked_s, downtime_s, actions, prevented, late, false_actions, trips, skipped_in_maintenance]
+
+ci:
+  method: 95 % percentile bootstrap over runs
+  resamples: 1000                # config/models/eval.yaml
+  seed: 11                       # config/models/eval.yaml
+
+decision:
+  benefit: CI lower bound > 0
+  harm: CI upper bound < 0
+  noclearbenefit: otherwise
