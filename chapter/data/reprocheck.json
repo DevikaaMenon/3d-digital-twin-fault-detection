@@ -1,0 +1,9 @@
+{
+  "design": "config/chapter/impact.yaml @ 227f468",
+  "rows": 5760,
+  "rerun": 5760,
+  "missing": 0,
+  "extra": 0,
+  "differing": 0,
+  "examples": []
+}

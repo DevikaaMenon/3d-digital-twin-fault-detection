@@ -1,0 +1,9 @@
+dataset,method,seed,warned,evaluable,chance_expected,false_alarms_per_day
+"MetroPT-3 (metro train compressor, real)",autoencoder,0,3,4,,
+"MetroPT-3 (metro train compressor, real)",autoencoder,1,1,4,,
+"MetroPT-3 (metro train compressor, real)",autoencoder,2,3,4,,
+"MetroPT-3 (metro train compressor, real)",iforest,0,0,4,,
+"MetroPT-3 (metro train compressor, real)",iforest,1,0,4,,
+"MetroPT-3 (metro train compressor, real)",iforest,2,0,4,,
+"MetroPT-3 (metro train compressor, real)",threshold,0,2,4,,
+"MetroPT-3 (metro train compressor, real)",zscore,0,2,4,,

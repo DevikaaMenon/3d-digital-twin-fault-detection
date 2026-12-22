@@ -1,0 +1,214 @@
+{
+  "E1": {
+    "commitsofruns": {
+      "592aca2": {
+        "time": "2026-11-15 07:21 UTC",
+        "subject": "Phase 7 follow-ups: learning curves, EMA early stopping, 3-seed sequence-model reruns, paired bootstrap comparisons, regenerated E1",
+        "runs": 9,
+        "hasprotocol": {
+          "config/models/eval.yaml": true,
+          "config/models/dataset.yaml": true,
+          "docs/adr/0019-ml-dataset-labels-splits.md": true,
+          "docs/adr/0020-ml-models-training-tracking.md": true
+        }
+      },
+      "d540f26": {
+        "time": "2026-11-14 12:57 UTC",
+        "subject": "Dashboard: alert raise/clear/ack times, chart fit, cleaner light-theme replay cue",
+        "runs": 26,
+        "hasprotocol": {
+          "config/models/eval.yaml": false,
+          "config/models/dataset.yaml": false,
+          "docs/adr/0019-ml-dataset-labels-splits.md": false,
+          "docs/adr/0020-ml-models-training-tracking.md": false
+        }
+      }
+    },
+    "mlflow": [
+      "E1_clean"
+    ],
+    "runs": 35,
+    "firstrun": "2026-11-14 15:41 UTC",
+    "lastrun": "2026-11-15 09:51 UTC",
+    "protocol": {
+      "config/models/eval.yaml": {
+        "commit": "dc59e68",
+        "time": "2026-11-15 07:21 UTC"
+      },
+      "config/models/dataset.yaml": {
+        "commit": "dc59e68",
+        "time": "2026-11-15 07:21 UTC"
+      },
+      "docs/adr/0019-ml-dataset-labels-splits.md": {
+        "commit": "dc59e68",
+        "time": "2026-11-15 07:21 UTC"
+      },
+      "docs/adr/0020-ml-models-training-tracking.md": {
+        "commit": "dc59e68",
+        "time": "2026-11-15 07:21 UTC"
+      }
+    },
+    "protocolincommitbeforefirstrun": false,
+    "report": {
+      "commit": "dc59e68",
+      "time": "2026-11-15 07:21 UTC"
+    },
+    "runcommits": 2,
+    "runcommitsinhistory": 2
+  },
+  "E2-E4": {
+    "commitsofruns": {
+      "39dfd09": {
+        "time": "2026-11-15 10:46 UTC",
+        "subject": "ML: train each (model, seed) in its own process to keep torch and XGBoost apart",
+        "runs": 51,
+        "hasprotocol": {
+          "config/models/robustness.yaml": false,
+          "docs/adr/0021-robustness-protocol.md": false,
+          "docs/adr/0022-calibration-conformal.md": false,
+          "docs/adr/0023-condition-shift-e4.md": false
+        }
+      },
+      "e60d316": {
+        "time": "2026-11-15 16:15 UTC",
+        "subject": "Phase 8 parts A and B: perturbations, calibration, conformal, E2/E3, E4 condition shift; lint config fixes",
+        "runs": 108,
+        "hasprotocol": {
+          "config/models/robustness.yaml": true,
+          "docs/adr/0021-robustness-protocol.md": true,
+          "docs/adr/0022-calibration-conformal.md": true,
+          "docs/adr/0023-condition-shift-e4.md": true
+        }
+      }
+    },
+    "mlflow": [
+      "P8_robustness",
+      "P8_E4",
+      "P8_aug"
+    ],
+    "runs": 159,
+    "firstrun": "2026-11-15 11:32 UTC",
+    "lastrun": "2026-11-16 17:04 UTC",
+    "protocol": {
+      "config/models/robustness.yaml": {
+        "commit": "31fe748",
+        "time": "2026-11-15 16:15 UTC"
+      },
+      "docs/adr/0021-robustness-protocol.md": {
+        "commit": "31fe748",
+        "time": "2026-11-15 16:15 UTC"
+      },
+      "docs/adr/0022-calibration-conformal.md": {
+        "commit": "31fe748",
+        "time": "2026-11-15 16:15 UTC"
+      },
+      "docs/adr/0023-condition-shift-e4.md": {
+        "commit": "31fe748",
+        "time": "2026-11-15 16:15 UTC"
+      }
+    },
+    "protocolincommitbeforefirstrun": false,
+    "report": {
+      "commit": "31fe748",
+      "time": "2026-11-15 16:15 UTC"
+    },
+    "runcommits": 2,
+    "runcommitsinhistory": 2
+  },
+  "E5": {
+    "commitsofruns": {
+      "10f1995": {
+        "time": "2026-11-17 04:25 UTC",
+        "subject": "Phase 9 A1: E5 protocol and pre-registration (ADR 0024)",
+        "runs": 177,
+        "hasprotocol": {
+          "config/models/e5.yaml": true,
+          "docs/adr/0024-e5-unseen-fault-protocol.md": true,
+          "docs/adr/0025-anomaly-detection.md": false
+        }
+      },
+      "2d8bff2": {
+        "time": "2026-11-17 07:39 UTC",
+        "subject": "Phase 9 parts A and B: E5 unseen-fault data and studies, anomaly detectors, combined policy, explanations",
+        "runs": 6,
+        "hasprotocol": {
+          "config/models/e5.yaml": true,
+          "docs/adr/0024-e5-unseen-fault-protocol.md": true,
+          "docs/adr/0025-anomaly-detection.md": true
+        }
+      }
+    },
+    "mlflow": [
+      "P9_e5"
+    ],
+    "runs": 183,
+    "firstrun": "2026-11-17 05:17 UTC",
+    "lastrun": "2026-11-17 10:39 UTC",
+    "protocol": {
+      "config/models/e5.yaml": {
+        "commit": "60ac501",
+        "time": "2026-11-17 04:25 UTC"
+      },
+      "docs/adr/0024-e5-unseen-fault-protocol.md": {
+        "commit": "60ac501",
+        "time": "2026-11-17 04:25 UTC"
+      },
+      "docs/adr/0025-anomaly-detection.md": {
+        "commit": "dd2b4fe",
+        "time": "2026-11-17 07:39 UTC"
+      }
+    },
+    "protocolincommitbeforefirstrun": false,
+    "report": {
+      "commit": "dd2b4fe",
+      "time": "2026-11-17 07:39 UTC"
+    },
+    "runcommits": 2,
+    "runcommitsinhistory": 2
+  },
+  "Real": {
+    "commitsofruns": {
+      "9c8f779": {
+        "time": "2026-11-17 11:13 UTC",
+        "subject": "Phase 9 part C: E5 results, exploratory follow-ups, torch/XGBoost process isolation",
+        "runs": 6,
+        "hasprotocol": {
+          "config/models/real.yaml": false,
+          "docs/adr/0027-real-data-protocol.md": false
+        }
+      },
+      "a9d08d1": {
+        "time": "2026-11-17 14:00 UTC",
+        "subject": "Phase 10 part A: real-data loaders, audit, mapping and pre-registration (ADR 0027, 0028)",
+        "runs": 109,
+        "hasprotocol": {
+          "config/models/real.yaml": true,
+          "docs/adr/0027-real-data-protocol.md": true
+        }
+      }
+    },
+    "mlflow": [
+      "P10_real"
+    ],
+    "runs": 115,
+    "firstrun": "2026-11-17 12:59 UTC",
+    "lastrun": "2026-11-19 09:41 UTC",
+    "protocol": {
+      "config/models/real.yaml": {
+        "commit": "b3c472c",
+        "time": "2026-11-17 14:00 UTC"
+      },
+      "docs/adr/0027-real-data-protocol.md": {
+        "commit": "b3c472c",
+        "time": "2026-11-17 14:00 UTC"
+      }
+    },
+    "protocolincommitbeforefirstrun": false,
+    "report": {
+      "commit": "b3c472c",
+      "time": "2026-11-17 14:00 UTC"
+    },
+    "runcommits": 2,
+    "runcommitsinhistory": 2
+  }
+}

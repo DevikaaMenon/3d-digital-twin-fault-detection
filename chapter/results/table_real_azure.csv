@@ -1,0 +1,7 @@
+dataset,method,detection_rate,detection_rate_lo,detection_rate_hi,lead_mean_h,false_alarms_per_day,warned,evaluable,chance_expected
+"Azure PdM (public benchmark, SYNTHETIC)",autoencoder,0.0,0.0,0.0,,0.000700127,0.0,108.0,0.155827
+"Azure PdM (public benchmark, SYNTHETIC)",best_supervised,0.953704,0.912942,0.987427,41.1512,0.0584606,103.0,108.0,14.2897
+"Azure PdM (public benchmark, SYNTHETIC)",combined,0.953704,0.912942,0.987427,41.1512,0.0591607,103.0,108.0,14.4243
+"Azure PdM (public benchmark, SYNTHETIC)",persistence,0.0,0.0,0.0,,0.0,0.0,108.0,0.0
+"Azure PdM (public benchmark, SYNTHETIC)",threshold,0.277778,0.2,0.362787,20.3,0.0206537,30.0,108.0,4.97494
+"Azure PdM (public benchmark, SYNTHETIC)",zscore,0.00925926,0.0,0.0309441,33.0,0.000700127,1.0,108.0,0.176291

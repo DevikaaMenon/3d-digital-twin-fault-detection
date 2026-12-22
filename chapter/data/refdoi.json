@@ -1,0 +1,262 @@
+{
+  "1": {
+    "doi": "10.1109/COMST.2022.3208773",
+    "title": "Digital Twins: A Survey on Enabling Technologies, Challenges, Trends and Future Prospects",
+    "year": 2022,
+    "venue": "IEEE Communications Surveys &amp; Tutorials",
+    "volume": "24",
+    "issue": "4",
+    "pages": "2255-2291",
+    "article": null,
+    "authors": [
+      "Stefan Mihai",
+      "Mahnoor Yaqoob",
+      "Dang V. Hung",
+      "William Davis",
+      "Praveer Towakel",
+      "Mohsin Raza",
+      "Mehmet Karamanoglu",
+      "Balbir Barn",
+      "Dattaprasad Shetve",
+      "Raja V. Prasad",
+      "Hrishikesh Venkataraman",
+      "Ramona Trestian",
+      "Huan X. Nguyen"
+    ]
+  },
+  "2": {
+    "doi": "10.1016/j.infsof.2022.107008",
+    "title": "Predictive maintenance using digital twins: A systematic literature review",
+    "year": 2022,
+    "venue": "Information and Software Technology",
+    "volume": "151",
+    "issue": null,
+    "pages": "107008",
+    "article": "107008",
+    "authors": [
+      "Raymon van Dinter",
+      "Bedir Tekinerdogan",
+      "Cagatay Catal"
+    ]
+  },
+  "3": {
+    "doi": "10.1007/s00158-022-03425-4",
+    "title": "A comprehensive review of digital twin — part 1: modeling and twinning enabling technologies",
+    "year": 2022,
+    "venue": "Structural and Multidisciplinary Optimization",
+    "volume": "65",
+    "issue": "12",
+    "pages": null,
+    "article": "354",
+    "authors": [
+      "Adam Thelen",
+      "Xiaoge Zhang",
+      "Olga Fink",
+      "Yan Lu",
+      "Sayan Ghosh",
+      "Byeng D. Youn",
+      "Michael D. Todd",
+      "Sankaran Mahadevan",
+      "Chao Hu",
+      "Zhen Hu"
+    ]
+  },
+  "4": {
+    "doi": "10.1007/s10489-021-03004-y",
+    "title": "Deep learning models for predictive maintenance: a survey, comparison, challenges and prospects",
+    "year": 2022,
+    "venue": "Applied Intelligence",
+    "volume": "52",
+    "issue": "10",
+    "pages": "10934-10964",
+    "article": null,
+    "authors": [
+      "Oscar Serradilla",
+      "Ekhi Zugasti",
+      "Jon Rodriguez",
+      "Urko Zurutuza"
+    ]
+  },
+  "8": {
+    "url": "https://proceedings.neurips.cc/paper/2021/hash/8420d359404024567b5aefda1231af24-Abstract.html",
+    "citation_title": "Revisiting the Calibration of Modern Neural Networks",
+    "citation_publication_date": "2021-12-06",
+    "citation_firstpage": "15682",
+    "citation_lastpage": "15694",
+    "citation_journal_title": "Advances in Neural Information Processing Systems",
+    "citation_volume": "34",
+    "authors": [
+      "Minderer, Matthias",
+      "Djolonga, Josip",
+      "Romijnders, Rob",
+      "Hubis, Frances",
+      "Zhai, Xiaohua",
+      "Houlsby, Neil",
+      "Tran, Dustin",
+      "Lucic, Mario"
+    ]
+  },
+  "9": {
+    "doi": "10.1007/s10462-023-10562-9",
+    "title": "A survey of uncertainty in deep neural networks",
+    "year": 2023,
+    "venue": "Artificial Intelligence Review",
+    "volume": "56",
+    "issue": "S1",
+    "pages": "1513-1589",
+    "article": null,
+    "authors": [
+      "Jakob Gawlikowski",
+      "Cedrique Rovile Njieutcheu Tassi",
+      "Mohsin Ali",
+      "Jongseok Lee",
+      "Matthias Humt",
+      "Jianxiang Feng",
+      "Anna Kruspe",
+      "Rudolph Triebel",
+      "Peter Jung",
+      "Ribana Roscher",
+      "Muhammad Shahzad",
+      "Wen Yang",
+      "Richard Bamler",
+      "Xiao Xiang Zhu"
+    ]
+  },
+  "10": {
+    "url": "https://proceedings.mlr.press/v139/koh21a.html",
+    "citation_title": "WILDS: A Benchmark of in-the-Wild Distribution Shifts",
+    "citation_publication_date": "2021/07/01",
+    "citation_firstpage": "5637",
+    "citation_lastpage": "5664",
+    "citation_conference_title": "International Conference on Machine Learning",
+    "authors": [
+      "Pang Wei Koh",
+      "Shiori Sagawa",
+      "Henrik Marklund",
+      "Sang Michael Xie",
+      "Marvin Zhang",
+      "Akshay Balsubramani",
+      "Weihua Hu",
+      "Michihiro Yasunaga",
+      "Richard Lanas Phillips",
+      "Irena Gao",
+      "Tony Lee",
+      "Etienne David",
+      "Ian Stavness",
+      "Wei Guo",
+      "Berton Earnshaw",
+      "Imran Haque",
+      "Sara M Beery",
+      "Jure Leskovec",
+      "Anshul Kundaje",
+      "Emma Pierson",
+      "Sergey Levine",
+      "Chelsea Finn",
+      "Percy Liang"
+    ]
+  },
+  "11": {
+    "doi": "10.1038/s41597-022-01877-3",
+    "title": "The MetroPT dataset for predictive maintenance",
+    "year": 2022,
+    "venue": "Scientific Data",
+    "volume": "9",
+    "issue": "1",
+    "pages": null,
+    "article": "764",
+    "authors": [
+      "Bruno Veloso",
+      "Rita P. Ribeiro",
+      "João Gama",
+      "Pedro Mota Pereira"
+    ]
+  },
+  "13": {
+    "url": "https://proceedings.mlr.press/v70/guo17a.html",
+    "citation_title": "On Calibration of Modern Neural Networks",
+    "citation_publication_date": "2017/07/17",
+    "citation_firstpage": "1321",
+    "citation_lastpage": "1330",
+    "citation_conference_title": "International Conference on Machine Learning",
+    "authors": [
+      "Chuan Guo",
+      "Geoff Pleiss",
+      "Yu Sun",
+      "Kilian Q. Weinberger"
+    ]
+  },
+  "14": {
+    "url": "https://export.arxiv.org/abs/2107.07511",
+    "citation_title": "A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification",
+    "citation_date": "2021/07/15",
+    "authors": [
+      "Angelopoulos, Anastasios N.",
+      "Bates, Stephen"
+    ],
+    "pagetitle": "[2107.07511] A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification"
+  },
+  "15": {
+    "url": "https://proceedings.neurips.cc/paper/2020/hash/244edd7e85dc81602b7615cd705545f5-Abstract.html",
+    "citation_title": "Classification with Valid and Adaptive Coverage",
+    "citation_publication_date": "2020",
+    "citation_firstpage": "3581",
+    "citation_lastpage": "3591",
+    "citation_journal_title": "Advances in Neural Information Processing Systems",
+    "citation_volume": "33",
+    "authors": [
+      "Romano, Yaniv",
+      "Sesia, Matteo",
+      "Candes, Emmanuel"
+    ]
+  },
+  "16": {
+    "doi": "10.1038/s42256-019-0138-9",
+    "title": "From local explanations to global understanding with explainable AI for trees",
+    "year": 2020,
+    "venue": "Nature Machine Intelligence",
+    "volume": "2",
+    "issue": "1",
+    "pages": "56-67",
+    "article": null,
+    "authors": [
+      "Scott M. Lundberg",
+      "Gabriel Erion",
+      "Hugh Chen",
+      "Alex DeGrave",
+      "Jordan M. Prutkin",
+      "Bala Nair",
+      "Ronit Katz",
+      "Jonathan Himmelfarb",
+      "Nisha Bansal",
+      "Su-In Lee"
+    ]
+  },
+  "17": {
+    "url": "https://proceedings.mlr.press/v70/sundararajan17a.html",
+    "citation_title": "Axiomatic Attribution for Deep Networks",
+    "citation_publication_date": "2017/07/17",
+    "citation_firstpage": "3319",
+    "citation_lastpage": "3328",
+    "citation_conference_title": "International Conference on Machine Learning",
+    "authors": [
+      "Mukund Sundararajan",
+      "Ankur Taly",
+      "Qiqi Yan"
+    ]
+  },
+  "18": {
+    "doi": "10.1109/ICDM.2008.17",
+    "title": "Isolation Forest",
+    "year": 2008,
+    "venue": "2008 Eighth IEEE International Conference on Data Mining",
+    "volume": null,
+    "issue": null,
+    "pages": "413-422",
+    "article": null,
+    "authors": [
+      "Fei Tony Liu",
+      "Kai Ming Ting",
+      "Zhi-Hua Zhou"
+    ]
+  }
+}

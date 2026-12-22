@@ -1,0 +1,150 @@
+{
+  "config": {
+    "label": "pre-registered assumptions; alarms post-hoc",
+    "combined_config": "config\\chapter\\combined.yaml",
+    "sim_dir": "data\\sim",
+    "line_config": "config\\line.yaml",
+    "group": "e1",
+    "policies": [
+      "none",
+      "threshold",
+      "gru",
+      "combined"
+    ],
+    "alarm_condition": "clean",
+    "secondary_conditions": [
+      "noise_20",
+      "mcar_20"
+    ],
+    "base": {
+      "prep_s": 60.0,
+      "planned_s": 300.0,
+      "rearm_s": 60.0,
+      "repair_delay_s": [
+        120.0,
+        600.0
+      ],
+      "repair_s": 600.0,
+      "jam_clear_s": [
+        30.0,
+        120.0
+      ],
+      "falsealarm_parts": 0.0
+    },
+    "sweep": {
+      "prep_s": [
+        0,
+        10,
+        30,
+        60,
+        120,
+        300,
+        600,
+        900
+      ],
+      "planned_s": [
+        60,
+        150,
+        300,
+        600,
+        900,
+        1200
+      ],
+      "rearm_s": [
+        0,
+        60,
+        300,
+        900
+      ],
+      "repair_delay_s": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          120.0
+        ],
+        [
+          120.0,
+          600.0
+        ],
+        [
+          600.0,
+          1200.0
+        ]
+      ],
+      "repair_s": [
+        150.0,
+        300.0,
+        600.0,
+        1200.0
+      ],
+      "falsealarm_parts": [
+        0.0,
+        5.0,
+        20.0,
+        50.0
+      ]
+    },
+    "metrics": {
+      "primary": "lost_parts",
+      "secondary": [
+        "starved_s",
+        "blocked_s",
+        "downtime_s",
+        "actions",
+        "prevented",
+        "late",
+        "false_actions",
+        "trips",
+        "skipped_in_maintenance"
+      ],
+      "benefit": "lost_parts(none) - lost_parts(policy), paired by run",
+      "ci": "eval_config"
+    },
+    "decision": {
+      "benefit": "ci_lo_gt_0",
+      "harm": "ci_hi_lt_0"
+    },
+    "workers": 0,
+    "out_dir": "chapter\\data\\impactrepro",
+    "report_dir": "chapter\\data\\impactrepro",
+    "report_name": "chapter_impact"
+  },
+  "runs": [
+    "run_0000",
+    "run_0004",
+    "run_0013",
+    "run_0020",
+    "run_0023",
+    "run_0024",
+    "run_0026",
+    "run_0027",
+    "run_0036",
+    "run_0040",
+    "run_0042",
+    "run_0049",
+    "run_0053",
+    "run_0066",
+    "run_0079",
+    "run_0092",
+    "run_0095",
+    "run_0097",
+    "run_0103",
+    "run_0113",
+    "run_0115",
+    "run_0149",
+    "run_0151",
+    "run_0162",
+    "run_0168",
+    "run_0170",
+    "run_0178",
+    "run_0185",
+    "run_0191",
+    "run_0197"
+  ],
+  "workers": 15,
+  "elapsed_s": 132.4,
+  "created_at": "2026-12-22T18:31:47.118402+00:00"
+}

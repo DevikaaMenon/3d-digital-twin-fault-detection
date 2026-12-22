@@ -1,0 +1,1107 @@
+[
+  {
+    "n": 1,
+    "report": "S. Mihai, M. Yaqoob, D. V. Hung, W. Davis, P. Towakel, M. Raza et al., “Digital twins: A survey on enabling technologies, challenges, trends and future prospects,” IEEE Communications Surveys & Tutorials, vol. 24, pp. 2255–2291, 2022.",
+    "title": "Digital twins: A survey on enabling technologies, challenges, trends and future prospects",
+    "firstauthor": "Mihai",
+    "crossref": [
+      {
+        "title": "Digital Twins: A Survey on Enabling Technologies, Challenges, Trends and Future Prospects",
+        "authors": [
+          "Stefan Mihai",
+          "Mahnoor Yaqoob",
+          "Dang V. Hung",
+          "William Davis",
+          "Praveer Towakel",
+          "Mohsin Raza",
+          "Mehmet Karamanoglu",
+          "Balbir Barn",
+          "Dattaprasad Shetve",
+          "Raja V. Prasad",
+          "Hrishikesh Venkataraman",
+          "Ramona Trestian",
+          "Huan X. Nguyen"
+        ],
+        "year": 2022,
+        "venue": "IEEE Communications Surveys &amp; Tutorials",
+        "volume": "24",
+        "issue": "4",
+        "pages": "2255-2291",
+        "article": null,
+        "doi": "10.1109/comst.2022.3208773",
+        "type": "journal-article"
+      },
+      {
+        "title": "Digital Twins in Manufacturing: Analysis of Challenges, Successes, and Future Advances",
+        "authors": [
+          "Adam Dooley",
+          "William O’Brien",
+          "Mihai Penica",
+          "Fiona Boyle",
+          "Sean McGrath",
+          "Eoin O’Connell"
+        ],
+        "year": 2025,
+        "venue": "2025 IEEE PES/IAS PowerAfrica",
+        "volume": null,
+        "issue": null,
+        "pages": "1-6",
+        "article": null,
+        "doi": "10.1109/powerafrica65840.2025.11289141",
+        "type": "proceedings-article"
+      },
+      {
+        "title": "Options for and Challenges of Employing Digital Twins in Construction Management",
+        "authors": [
+          "Tareq Salem",
+          "Mihai Dragomir"
+        ],
+        "year": 2022,
+        "venue": "Applied Sciences",
+        "volume": "12",
+        "issue": "6",
+        "pages": "2928",
+        "article": null,
+        "doi": "10.3390/app12062928",
+        "type": "journal-article"
+      }
+    ]
+  },
+  {
+    "n": 2,
+    "report": "R. van Dinter, B. Tekinerdogan and C. Catal, “Predictive maintenance using digital twins: A systematic literature review,” Information and Software Technology, vol. 151, Art. 107008, 2022.",
+    "title": "Predictive maintenance using digital twins: A systematic literature review",
+    "firstauthor": "Dinter",
+    "crossref": [
+      {
+        "title": "Predictive maintenance using digital twins: A systematic literature review",
+        "authors": [
+          "Raymon van Dinter",
+          "Bedir Tekinerdogan",
+          "Cagatay Catal"
+        ],
+        "year": 2022,
+        "venue": "Information and Software Technology",
+        "volume": "151",
+        "issue": null,
+        "pages": "107008",
+        "article": "107008",
+        "doi": "10.1016/j.infsof.2022.107008",
+        "type": "journal-article"
+      },
+      {
+        "title": "Architecting Digital Twin-based predictive maintenance systems",
+        "authors": [
+          "Raymon van Dinter"
+        ],
+        "year": null,
+        "venue": "",
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "article": null,
+        "doi": "10.18174/681699",
+        "type": "dissertation"
+      },
+      {
+        "title": "Reference Architecture for Iot-Based Predictive Maintenance Systems Using Digital Twins",
+        "authors": [
+          "Raymon van Dinter",
+          "Cagatay Catal",
+          "Oscar Arends",
+          "Sameer Deshmukh",
+          "Fouad Elbakly",
+          "Kai Grotepass",
+          "Marcel Stringer",
+          "Oumeyma fekih romdhane",
+          "Bedir Tekinerdogan"
+        ],
+        "year": 2024,
+        "venue": "",
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "article": null,
+        "doi": "10.2139/ssrn.5014879",
+        "type": "posted-content"
+      }
+    ]
+  },
+  {
+    "n": 3,
+    "report": "A. Thelen et al., “A comprehensive review of digital twin — part 1: modeling and twinning enabling technologies,” Structural and Multidisciplinary Optimization, vol. 65, Art. 354, 2022.",
+    "title": "A comprehensive review of digital twin — part 1: modeling and twinning enabling technologies",
+    "firstauthor": "al.",
+    "crossref": [
+      {
+        "title": "Recent trends of digital twin technologies in the energy sector: A comprehensive review",
+        "authors": [
+          "Chaouki Ghenai",
+          "Lama Alhaj Husein",
+          "Marwa Al Nahlawi",
+          "Abdul Kadir Hamid",
+          "Maamar Bettayeb"
+        ],
+        "year": 2022,
+        "venue": "Sustainable Energy Technologies and Assessments",
+        "volume": "54",
+        "issue": null,
+        "pages": "102837",
+        "article": "102837",
+        "doi": "10.1016/j.seta.2022.102837",
+        "type": "journal-article"
+      },
+      {
+        "title": "Digital Twins in the Construction Industry: A Comprehensive Review of Current Implementations, Enabling Technologies, and Future Directions",
+        "authors": [
+          "Hossein Omrany",
+          "Karam M. Al-Obaidi",
+          "Amreen Husain",
+          "Amirhosein Ghaffarianhoseini"
+        ],
+        "year": 2023,
+        "venue": "Sustainability",
+        "volume": "15",
+        "issue": "14",
+        "pages": "10908",
+        "article": null,
+        "doi": "10.3390/su151410908",
+        "type": "journal-article"
+      },
+      {
+        "title": "A Comprehensive Review of Digital Twin Technology: Applications and Innovations in Solar Energy Systems",
+        "authors": [
+          "Mohammed Al-Azba",
+          "Ahmed Abotaleb",
+          "Mohamed Mahgoub"
+        ],
+        "year": 2024,
+        "venue": "",
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "article": null,
+        "doi": "10.2139/ssrn.4712901",
+        "type": "posted-content"
+      }
+    ]
+  },
+  {
+    "n": 4,
+    "report": "O. Serradilla, E. Zugasti, J. Rodriguez and U. Zurutuza, “Deep learning models for predictive maintenance: a survey, comparison, challenges and prospects,” Applied Intelligence, vol. 52, 2022.",
+    "title": "Deep learning models for predictive maintenance: a survey, comparison, challenges and prospects",
+    "firstauthor": "Serradilla",
+    "crossref": [
+      {
+        "title": "Deep learning models for predictive maintenance: a survey, comparison, challenges and prospects",
+        "authors": [
+          "Oscar Serradilla",
+          "Ekhi Zugasti",
+          "Jon Rodriguez",
+          "Urko Zurutuza"
+        ],
+        "year": 2022,
+        "venue": "Applied Intelligence",
+        "volume": "52",
+        "issue": "10",
+        "pages": "10934-10964",
+        "article": null,
+        "doi": "10.1007/s10489-021-03004-y",
+        "type": "journal-article"
+      },
+      {
+        "title": "Adaptable and Explainable Predictive Maintenance: Semi-Supervised Deep Learning for Anomaly Detection and Diagnosis in Press Machine Data",
+        "authors": [
+          "Oscar Serradilla",
+          "Ekhi Zugasti",
+          "Julian Ramirez de Okariz",
+          "Jon Rodriguez",
+          "Urko Zurutuza"
+        ],
+        "year": 2021,
+        "venue": "Applied Sciences",
+        "volume": "11",
+        "issue": "16",
+        "pages": "7376",
+        "article": null,
+        "doi": "10.3390/app11167376",
+        "type": "journal-article"
+      },
+      {
+        "title": "Methodology for data-driven predictive maintenance models design, development and implementation on manufacturing guided by domain knowledge",
+        "authors": [
+          "Oscar Serradilla",
+          "Ekhi Zugasti",
+          "Julian Ramirez de Okariz",
+          "Jon Rodriguez",
+          "Urko Zurutuza"
+        ],
+        "year": 2022,
+        "venue": "International Journal of Computer Integrated Manufacturing",
+        "volume": "35",
+        "issue": "12",
+        "pages": "1310-1334",
+        "article": null,
+        "doi": "10.1080/0951192x.2022.2043562",
+        "type": "journal-article"
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "report": "G. Zerveas, S. Jayaraman, D. Patel, A. Bhamidipaty and C. Eickhoff, “A transformer-based framework for multivariate time series representation learning,” in Proc. 27th ACM SIGKDD Conf. on Knowledge Discovery & Data Mining, 2021, pp. 2114–2124.",
+    "title": "A transformer-based framework for multivariate time series representation learning",
+    "firstauthor": "Zerveas",
+    "crossref": [
+      {
+        "title": "A Transformer-based Framework for Multivariate Time Series Representation Learning",
+        "authors": [
+          "George Zerveas",
+          "Srideepika Jayaraman",
+          "Dhaval Patel",
+          "Anuradha Bhamidipaty",
+          "Carsten Eickhoff"
+        ],
+        "year": 2021,
+        "venue": "Proceedings of the 27th ACM SIGKDD Conference on Knowledge Discovery &amp; Data Mining",
+        "volume": null,
+        "issue": null,
+        "pages": "2114-2124",
+        "article": null,
+        "doi": "10.1145/3447548.3467401",
+        "type": "proceedings-article"
+      },
+      {
+        "title": "Unsupervised Multivariate Time-Series Transformers for Seizure Identification on EEG",
+        "authors": [
+          "İlkay Yıldız Potter",
+          "George Zerveas",
+          "Carsten Eickhoff",
+          "Dominique Duncan"
+        ],
+        "year": 2022,
+        "venue": "2022 21st IEEE International Conference on Machine Learning and Applications (ICMLA)",
+        "volume": null,
+        "issue": null,
+        "pages": "1304-1311",
+        "article": null,
+        "doi": "10.1109/icmla55696.2022.00208",
+        "type": "proceedings-article"
+      },
+      {
+        "title": "CODER: An efficient framework for improving retrieval through COntextual Document Embedding Reranking",
+        "authors": [
+          "George Zerveas",
+          "Navid Rekabsaz",
+          "Daniel Cohen",
+          "Carsten Eickhoff"
+        ],
+        "year": 2022,
+        "venue": "Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing",
+        "volume": null,
+        "issue": null,
+        "pages": "10626-10644",
+        "article": null,
+        "doi": "10.18653/v1/2022.emnlp-main.727",
+        "type": "proceedings-article"
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "report": "Q. Wen, T. Zhou, C. Zhang, W. Chen, Z. Ma, J. Yan and L. Sun, “Transformers in time series: A survey,” in Proc. 32nd Int. Joint Conf. on Artificial Intelligence (IJCAI), 2023, pp. 6778–6786.",
+    "title": "Transformers in time series: A survey",
+    "firstauthor": "Wen",
+    "crossref": [
+      {
+        "title": "Transformers in Time Series: A Survey",
+        "authors": [
+          "Qingsong Wen",
+          "Tian Zhou",
+          "Chaoli Zhang",
+          "Weiqi Chen",
+          "Ziqing Ma",
+          "Junchi Yan",
+          "Liang Sun"
+        ],
+        "year": 2023,
+        "venue": "Proceedings of the Thirty-Second International Joint Conference on Artificial Intelligence",
+        "volume": null,
+        "issue": null,
+        "pages": "6778-6786",
+        "article": null,
+        "doi": "10.24963/ijcai.2023/759",
+        "type": "proceedings-article"
+      },
+      {
+        "title": "Neural Time Series Forecasting: A Problem-Driven Survey from Data Challenges to Model Choice",
+        "authors": [
+          "Chuting Wen"
+        ],
+        "year": 2026,
+        "venue": "Applied and Computational Engineering",
+        "volume": "246",
+        "issue": "1",
+        "pages": "7-14",
+        "article": null,
+        "doi": "10.54254/2755-2721/2026.35997",
+        "type": "journal-article"
+      },
+      {
+        "title": "Time-Series Stock Price Forecasting Based on Neural Networks: A Comprehensive Survey",
+        "authors": [
+          "Guangyang Tian",
+          "Yin Yang",
+          "Shiping Wen"
+        ],
+        "year": 2025,
+        "venue": "Artificial Intelligence Science and Engineering",
+        "volume": "1",
+        "issue": "4",
+        "pages": "255-277",
+        "article": null,
+        "doi": "10.23919/aise.2025.000018",
+        "type": "journal-article"
+      }
+    ]
+  },
+  {
+    "n": 7,
+    "report": "L. Grinsztajn, E. Oyallon and G. Varoquaux, “Why do tree-based models still outperform deep learning on typical tabular data?,” in Advances in Neural Information Processing Systems 35, Datasets and Benchmarks Track, 2022.",
+    "title": "Why do tree-based models still outperform deep learning on typical tabular data?",
+    "firstauthor": "Grinsztajn",
+    "crossref": [
+      {
+        "title": "Why Do Tree-Based Models Still Outperform Deep Learning on Typical Tabular Data?",
+        "authors": [
+          "Leo Grinsztajn",
+          "Edouard Oyallon",
+          "Gael Varoquaux"
+        ],
+        "year": 2022,
+        "venue": "Advances in Neural Information Processing Systems 35",
+        "volume": null,
+        "issue": null,
+        "pages": "507-520",
+        "article": null,
+        "doi": "10.52202/068431-0037",
+        "type": "proceedings-article"
+      },
+      {
+        "title": "Reconciling deep learning with tabular data",
+        "authors": [
+          "Léo Grinsztajn"
+        ],
+        "year": null,
+        "venue": "",
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "article": null,
+        "doi": "10.70675/0c50c60dzd4edz4e4azb669zcbe0051b1dbe",
+        "type": "dissertation"
+      },
+      {
+        "title": "Better by default: Strong pre-tuned MLPs and boosted trees on tabular data",
+        "authors": [
+          "David Holzmüller",
+          "Léo Grinsztajn",
+          "Ingo Steinwart"
+        ],
+        "year": 2024,
+        "venue": "Advances in Neural Information Processing Systems 37",
+        "volume": null,
+        "issue": null,
+        "pages": "26577-26658",
+        "article": null,
+        "doi": "10.52202/079017-0837",
+        "type": "proceedings-article"
+      }
+    ]
+  },
+  {
+    "n": 8,
+    "report": "M. Minderer, J. Djolonga, R. Romijnders, F. Hubis, X. Zhai, N. Houlsby, D. Tran and M. Lucic, “Revisiting the calibration of modern neural networks,” in Advances in Neural Information Processing Systems 34, 2021, pp. 15682–15694.",
+    "title": "Revisiting the calibration of modern neural networks",
+    "firstauthor": "Minderer",
+    "crossref": [
+      {
+        "title": "Scaling Open-Vocabulary Object Detection",
+        "authors": [
+          "Matthias Minderer",
+          "Alexey Gritsenko",
+          "Neil Houlsby"
+        ],
+        "year": 2023,
+        "venue": "Advances in Neural Information Processing Systems 36",
+        "volume": null,
+        "issue": null,
+        "pages": "72983-73007",
+        "article": null,
+        "doi": "10.52202/075280-3191",
+        "type": "proceedings-article"
+      },
+      {
+        "title": "The Spatial Structure of Neural Encoding in Mouse Posterior Cortex during Navigation",
+        "authors": [
+          "Matthias Minderer",
+          "Kristen D. Brown",
+          "Christopher D. Harvey"
+        ],
+        "year": 2019,
+        "venue": "Neuron",
+        "volume": "102",
+        "issue": "1",
+        "pages": "232-248.e11",
+        "article": null,
+        "doi": "10.1016/j.neuron.2019.01.029",
+        "type": "journal-article"
+      },
+      {
+        "title": "On Robustness and Transferability of Convolutional Neural Networks",
+        "authors": [
+          "Josip Djolonga",
+          "Jessica Yung",
+          "Michael Tschannen",
+          "Rob Romijnders",
+          "Lucas Beyer",
+          "Alexander Kolesnikov",
+          "Joan Puigcerver",
+          "Matthias Minderer",
+          "Alexander D'Amour",
+          "Dan Moldovan",
+          "Sylvain Gelly",
+          "Neil Houlsby",
+          "Xiaohua Zhai",
+          "Mario Lucic"
+        ],
+        "year": 2021,
+        "venue": "2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+        "volume": null,
+        "issue": null,
+        "pages": "16453-16463",
+        "article": null,
+        "doi": "10.1109/cvpr46437.2021.01619",
+        "type": "proceedings-article"
+      }
+    ]
+  },
+  {
+    "n": 9,
+    "report": "J. Gawlikowski, C. R. N. Tassi, M. Ali et al., “A survey of uncertainty in deep neural networks,” Artificial Intelligence Review, vol. 56, pp. 1513–1589, 2023.",
+    "title": "A survey of uncertainty in deep neural networks",
+    "firstauthor": "Gawlikowski",
+    "crossref": [
+      {
+        "title": "Structuring Uncertainty for Fine-Grained Sampling in Stochastic Segmentation Networks",
+        "authors": [
+          "Frank Nussbaum",
+          "Jakob Gawlikowski",
+          "Julia Niebling"
+        ],
+        "year": 2022,
+        "venue": "Advances in Neural Information Processing Systems 35",
+        "volume": null,
+        "issue": null,
+        "pages": "27678-27691",
+        "article": null,
+        "doi": "10.52202/068431-2007",
+        "type": "proceedings-article"
+      },
+      {
+        "title": "Estimating Uncertainty of Deep Learning Multi-Label Classifications Using Laplace Approximation",
+        "authors": [
+          "Ferdinand Rewicki",
+          "Jakob Gawlikowski"
+        ],
+        "year": 2022,
+        "venue": "IGARSS 2022 - 2022 IEEE International Geoscience and Remote Sensing Symposium",
+        "volume": null,
+        "issue": null,
+        "pages": "1560-1563",
+        "article": null,
+        "doi": "10.1109/igarss46834.2022.9884167",
+        "type": "proceedings-article"
+      },
+      {
+        "title": "A survey of uncertainty in deep neural networks",
+        "authors": [
+          "Jakob Gawlikowski",
+          "Cedrique Rovile Njieutcheu Tassi",
+          "Mohsin Ali",
+          "Jongseok Lee",
+          "Matthias Humt",
+          "Jianxiang Feng",
+          "Anna Kruspe",
+          "Rudolph Triebel",
+          "Peter Jung",
+          "Ribana Roscher",
+          "Muhammad Shahzad",
+          "Wen Yang",
+          "Richard Bamler",
+          "Xiao Xiang Zhu"
+        ],
+        "year": 2023,
+        "venue": "Artificial Intelligence Review",
+        "volume": "56",
+        "issue": "S1",
+        "pages": "1513-1589",
+        "article": null,
+        "doi": "10.1007/s10462-023-10562-9",
+        "type": "journal-article"
+      }
+    ]
+  },
+  {
+    "n": 10,
+    "report": "P. W. Koh, S. Sagawa, H. Marklund et al., “WILDS: A benchmark of in-the-wild distribution shifts,” in Proc. 38th Int. Conf. on Machine Learning (ICML), PMLR vol. 139, 2021, pp. 5637–5664.",
+    "title": "WILDS: A benchmark of in-the-wild distribution shifts",
+    "firstauthor": "Koh",
+    "crossref": [
+      {
+        "title": "Wild-Time: A Benchmark of in-The-Wild Distribution Shift Over Time",
+        "authors": [
+          "Huaxiu Yao",
+          "Caroline Choi",
+          "Bochuan Cao",
+          "Yoonho Lee",
+          "Pang Wei Koh",
+          "Chelsea Finn"
+        ],
+        "year": 2022,
+        "venue": "Advances in Neural Information Processing Systems 35",
+        "volume": null,
+        "issue": null,
+        "pages": "10309-10324",
+        "article": null,
+        "doi": "10.52202/068431-0749",
+        "type": "proceedings-article"
+      },
+      {
+        "title": "A Dual Augmentation Framework for Domain Generalization with Covariate and Conditional Distribution Shifts",
+        "authors": [
+          "Di Zhao",
+          "Jingfeng Zhang",
+          "Hongsheng Hu",
+          "Philippe Fournier-Viger",
+          "Gillian Dobbie",
+          "Yun  Sing Koh"
+        ],
+        "year": 2025,
+        "venue": "",
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "article": null,
+        "doi": "10.2139/ssrn.5290954",
+        "type": "posted-content"
+      },
+      {
+        "title": "A Dual Augmentation Framework for Domain Generalization with Covariate and Conditional Distribution Shifts",
+        "authors": [
+          "Di Zhao",
+          "Gillian Dobbie",
+          "Jingfeng Zhang",
+          "Hongsheng Hu",
+          "Philippe Fournier-Viger",
+          "Yun  Sing Koh"
+        ],
+        "year": 2025,
+        "venue": "",
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "article": null,
+        "doi": "10.2139/ssrn.5106463",
+        "type": "posted-content"
+      }
+    ]
+  },
+  {
+    "n": 11,
+    "report": "B. Veloso, R. P. Ribeiro, J. Gama and P. M. Pereira, “The MetroPT dataset for predictive maintenance,” Scientific Data, vol. 9, Art. 764, 2022.",
+    "title": "The MetroPT dataset for predictive maintenance",
+    "firstauthor": "Veloso",
+    "crossref": [
+      {
+        "title": "The MetroPT dataset for predictive maintenance",
+        "authors": [
+          "Bruno Veloso",
+          "Rita P. Ribeiro",
+          "João Gama",
+          "Pedro Mota Pereira"
+        ],
+        "year": 2022,
+        "venue": "Scientific Data",
+        "volume": "9",
+        "issue": "1",
+        "pages": null,
+        "article": "764",
+        "doi": "10.1038/s41597-022-01877-3",
+        "type": "journal-article"
+      },
+      {
+        "title": "Data-Driven Predictive Maintenance",
+        "authors": [
+          "Joao Gama",
+          "Rita P. Ribeiro",
+          "Bruno Veloso"
+        ],
+        "year": 2022,
+        "venue": "IEEE Intelligent Systems",
+        "volume": "37",
+        "issue": "4",
+        "pages": "27-29",
+        "article": null,
+        "doi": "10.1109/mis.2022.3167561",
+        "type": "journal-article"
+      },
+      {
+        "title": "A two-stage framework for early failure detection in predictive maintenance: A case study on metro trains",
+        "authors": [
+          "Luis Toribio",
+          "Bruno Veloso",
+          "João Gama",
+          "Amelia Zafra"
+        ],
+        "year": 2026,
+        "venue": "Neurocomputing",
+        "volume": "670",
+        "issue": null,
+        "pages": "132506",
+        "article": "132506",
+        "doi": "10.1016/j.neucom.2025.132506",
+        "type": "journal-article"
+      }
+    ]
+  },
+  {
+    "n": 12,
+    "report": "Microsoft, “Azure AI predictive maintenance modelling guide” dataset (PdM telemetry, errors, maintenance, machines and failures files), distributed via Kaggle.",
+    "title": "Azure AI predictive maintenance modelling guide",
+    "firstauthor": null,
+    "crossref": [
+      {
+        "title": "Azure Open\n                    <scp>AI</scp>\n                    Service",
+        "authors": [],
+        "year": 2026,
+        "venue": "MC Microsoft Certified Azure AI Fundamentals Study Guide",
+        "volume": null,
+        "issue": null,
+        "pages": "213-231",
+        "article": null,
+        "doi": "10.1002/9781394406739.ch11",
+        "type": "other"
+      },
+      {
+        "title": "Describe Azure Machine Learning Capabilities",
+        "authors": [],
+        "year": 2024,
+        "venue": "Microsoft Azure AI Fundamentals AI-900 Exam Guide",
+        "volume": null,
+        "issue": null,
+        "pages": "77-110",
+        "article": null,
+        "doi": "10.5040/bci-0kgz.ch-5",
+        "type": "other"
+      },
+      {
+        "title": "<scp>AI</scp>\n                    Agents in Azure",
+        "authors": [],
+        "year": 2026,
+        "venue": "MC Microsoft Certified Azure AI Fundamentals Study Guide",
+        "volume": null,
+        "issue": null,
+        "pages": "233-259",
+        "article": null,
+        "doi": "10.1002/9781394406739.ch12",
+        "type": "other"
+      }
+    ]
+  },
+  {
+    "n": 13,
+    "report": "C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger, “On calibration of modern neural networks,” in Proc. 34th Int. Conf. on Machine Learning (ICML), 2017.",
+    "title": "On calibration of modern neural networks",
+    "firstauthor": "Guo",
+    "crossref": [
+      {
+        "title": "Feature Manifold-Aware Margin for Logits Calibration in Long-Tailed Recognition",
+        "authors": [
+          "Jiaheng Chen",
+          "Chaopeng Guo"
+        ],
+        "year": 2026,
+        "venue": "2026 International Joint Conference on Neural Networks (IJCNN)",
+        "volume": null,
+        "issue": null,
+        "pages": "1-6",
+        "article": null,
+        "doi": "10.1109/ijcnn69854.2026.11728804",
+        "type": "proceedings-article"
+      },
+      {
+        "title": "C3Net: A cross-modal collaborative calibration of features for object detection using frames and events",
+        "authors": [
+          "Yunhua Chen",
+          "Jinyu Zhong",
+          "Yihao Guo",
+          "Zequan Xie",
+          "Jinsheng Xiao",
+          "Pinghua Chen"
+        ],
+        "year": 2026,
+        "venue": "Neural Networks",
+        "volume": "199",
+        "issue": null,
+        "pages": "108651",
+        "article": "108651",
+        "doi": "10.1016/j.neunet.2026.108651",
+        "type": "journal-article"
+      },
+      {
+        "title": "Region Partitioning and Prototype-Query Calibration for Few-Shot Fine-Grained Image Classification",
+        "authors": [
+          "Zhiqiang Guo",
+          "Longgang Xiao",
+          "Qiwen Jin"
+        ],
+        "year": 2026,
+        "venue": "2026 International Joint Conference on Neural Networks (IJCNN)",
+        "volume": null,
+        "issue": null,
+        "pages": "1-8",
+        "article": null,
+        "doi": "10.1109/ijcnn69854.2026.11728586",
+        "type": "proceedings-article"
+      }
+    ]
+  },
+  {
+    "n": 14,
+    "report": "A. N. Angelopoulos and S. Bates, “A gentle introduction to conformal prediction and distribution-free uncertainty quantification,” arXiv:2107.07511, 2021.",
+    "title": "A gentle introduction to conformal prediction and distribution-free uncertainty quantification",
+    "firstauthor": "Bates",
+    "crossref": [
+      {
+        "title": "Conformal Prediction: A Gentle Introduction",
+        "authors": [
+          "Anastasios N. Angelopoulos",
+          "Stephen Bates"
+        ],
+        "year": 2023,
+        "venue": "",
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "article": null,
+        "doi": "10.1561/9781638281597",
+        "type": "monograph"
+      },
+      {
+        "title": "Conformal Prediction: A Gentle Introduction",
+        "authors": [
+          "Anastasios N. Angelopoulos",
+          "Stephen Bates"
+        ],
+        "year": 2023,
+        "venue": "Foundations and Trends® in Machine Learning",
+        "volume": "16",
+        "issue": "4",
+        "pages": "494-591",
+        "article": null,
+        "doi": "10.1561/2200000101",
+        "type": "journal-article"
+      },
+      {
+        "title": "Robust Design and Uncertainty Quantification for Managing Risks in Engineering",
+        "authors": [
+          "Ron Bates"
+        ],
+        "year": 2016,
+        "venue": "Handbook of Uncertainty Quantification",
+        "volume": null,
+        "issue": null,
+        "pages": "1-16",
+        "article": null,
+        "doi": "10.1007/978-3-319-11259-6_45-1",
+        "type": "book-chapter"
+      }
+    ]
+  },
+  {
+    "n": 15,
+    "report": "Y. Romano, M. Sesia and E. Candès, “Classification with valid and adaptive coverage,” in Advances in Neural Information Processing Systems 33, 2020.",
+    "title": "Classification with valid and adaptive coverage",
+    "firstauthor": "Romano",
+    "crossref": [
+      {
+        "title": "Evolution of Media Coverage on Climate Change and Environmental Awareness: An Analysis of Tweets from UK and US Newspapers",
+        "authors": [
+          "Gianpaolo Zammarchi",
+          "Maurizio Romano",
+          "Claudio Conversano"
+        ],
+        "year": 2023,
+        "venue": "Studies in Classification, Data Analysis, and Knowledge Organization",
+        "volume": null,
+        "issue": null,
+        "pages": "403-411",
+        "article": null,
+        "doi": "10.1007/978-3-031-09034-9_43",
+        "type": "book-chapter"
+      },
+      {
+        "title": "svpChange: Smallest Valid Partitioning for Change-Point Detection",
+        "authors": [
+          "Vincent Runge",
+          "Alexandre Combeau",
+          "Gaetano Romano"
+        ],
+        "year": 2026,
+        "venue": "CRAN: Contributed Packages",
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "article": null,
+        "doi": "10.32614/cran.package.svpchange",
+        "type": "dataset"
+      },
+      {
+        "title": "Kinetic Adaptive Façades. A Systematic Review of Technological and Adaptive Features",
+        "authors": [
+          "Rosa Romano"
+        ],
+        "year": 2021,
+        "venue": "PoliTO Springer Series",
+        "volume": null,
+        "issue": null,
+        "pages": "499-519",
+        "article": null,
+        "doi": "10.1007/978-3-030-59328-5_26",
+        "type": "book-chapter"
+      }
+    ]
+  },
+  {
+    "n": 16,
+    "report": "S. M. Lundberg et al., “From local explanations to global understanding with explainable AI for trees,” Nature Machine Intelligence, vol. 2, 2020.",
+    "title": "From local explanations to global understanding with explainable AI for trees",
+    "firstauthor": "al.",
+    "crossref": [
+      {
+        "title": "Explainable AI Evaluation: A Top-Down Approach for Selecting Optimal Explanations for Black Box Models",
+        "authors": [
+          "SeyedehRoksana Mirzaei",
+          "Hua Mao",
+          "Raid Rafi Omar Al-Nima",
+          "Wai Lok Woo"
+        ],
+        "year": 2023,
+        "venue": "Information",
+        "volume": "15",
+        "issue": "1",
+        "pages": "4",
+        "article": null,
+        "doi": "10.3390/info15010004",
+        "type": "journal-article"
+      },
+      {
+        "title": "Enhancing multi-class neurodegenerative disease classification using deep learning and explainable local interpretable model-agnostic explanations",
+        "authors": [
+          "Jamel Baili",
+          "Abdullah Alqahtani",
+          "Ahmad Almadhor",
+          "Abdullah Al Hejaili",
+          "Tai-hoon Kim"
+        ],
+        "year": 2025,
+        "venue": "Frontiers in Medicine",
+        "volume": "12",
+        "issue": null,
+        "pages": null,
+        "article": "1562629",
+        "doi": "10.3389/fmed.2025.1562629",
+        "type": "journal-article"
+      },
+      {
+        "title": "Explainable Flood Prediction Using Hybrid Deep Learning, GIS, and Explainable AI for Climate-Resilient Disaster Management",
+        "authors": [
+          "Al Abdullah",
+          "Kazi Abdul Mannan"
+        ],
+        "year": 2026,
+        "venue": "",
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "article": null,
+        "doi": "10.2139/ssrn.7243820",
+        "type": "posted-content"
+      }
+    ]
+  },
+  {
+    "n": 17,
+    "report": "M. Sundararajan, A. Taly and Q. Yan, “Axiomatic attribution for deep networks,” in Proc. 34th Int. Conf. on Machine Learning (ICML), 2017.",
+    "title": "Axiomatic attribution for deep networks",
+    "firstauthor": "Sundararajan",
+    "crossref": [
+      {
+        "title": "Axiomatic attribution for multilinear functions",
+        "authors": [
+          "Yi Sun",
+          "Mukund Sundararajan"
+        ],
+        "year": 2011,
+        "venue": "Proceedings of the 12th ACM conference on Electronic commerce",
+        "volume": null,
+        "issue": null,
+        "pages": "177-178",
+        "article": null,
+        "doi": "10.1145/1993574.1993601",
+        "type": "proceedings-article"
+      },
+      {
+        "title": "Artificial Intelligence and Deep Neural Networks",
+        "authors": [
+          "Srikrishnan Sundararajan"
+        ],
+        "year": 2025,
+        "venue": "Transactions on Computer Systems and Networks",
+        "volume": null,
+        "issue": null,
+        "pages": "391-435",
+        "article": null,
+        "doi": "10.1007/978-981-99-0353-5_12",
+        "type": "book-chapter"
+      },
+      {
+        "title": "DLDM: Deep learning-based defense mechanism for denial of service attacks in wireless sensor networks",
+        "authors": [
+          "M. Premkumar",
+          "T.V.P. Sundararajan"
+        ],
+        "year": 2020,
+        "venue": "Microprocessors and Microsystems",
+        "volume": "79",
+        "issue": null,
+        "pages": "103278",
+        "article": "103278",
+        "doi": "10.1016/j.micpro.2020.103278",
+        "type": "journal-article"
+      }
+    ]
+  },
+  {
+    "n": 18,
+    "report": "F. T. Liu, K. M. Ting and Z.-H. Zhou, “Isolation forest,” in Proc. 8th IEEE Int. Conf. on Data Mining (ICDM), 2008.",
+    "title": "Isolation forest",
+    "firstauthor": "Liu",
+    "crossref": [
+      {
+        "title": "Layered isolation forest: A multi-level subspace algorithm for improving isolation forest",
+        "authors": [
+          "Tao Liu",
+          "Zhen Zhou",
+          "Lijun Yang"
+        ],
+        "year": 2024,
+        "venue": "Neurocomputing",
+        "volume": "581",
+        "issue": null,
+        "pages": "127525",
+        "article": "127525",
+        "doi": "10.1016/j.neucom.2024.127525",
+        "type": "journal-article"
+      },
+      {
+        "title": "A new multivariate control chart based on the isolation forest algorithm",
+        "authors": [
+          "Jing Wang",
+          "Liu Liu"
+        ],
+        "year": 2024,
+        "venue": "Quality Engineering",
+        "volume": "36",
+        "issue": "2",
+        "pages": "390-406",
+        "article": null,
+        "doi": "10.1080/08982112.2023.2220773",
+        "type": "journal-article"
+      },
+      {
+        "title": "Anomaly transaction detection in internal audit using isolation forest and XGBoost",
+        "authors": [
+          "Qun Liu"
+        ],
+        "year": 2026,
+        "venue": "IET Conference Proceedings",
+        "volume": "2026",
+        "issue": "22",
+        "pages": "222-226",
+        "article": null,
+        "doi": "10.1049/icp.2026.4399",
+        "type": "journal-article"
+      }
+    ]
+  },
+  {
+    "n": 19,
+    "report": "A. Bifet and R. Gavaldà, “Learning from time-changing data with adaptive windowing,” in Proc. SIAM Int. Conf. on Data Mining (SDM), 2007.",
+    "title": "Learning from time-changing data with adaptive windowing",
+    "firstauthor": "Gavaldà",
+    "crossref": [
+      {
+        "title": "Learning from Time-Changing Data with Adaptive Windowing",
+        "authors": [
+          "Albert Bifet",
+          "Ricard Gavaldà"
+        ],
+        "year": 2007,
+        "venue": "Proceedings of the 2007 SIAM International Conference on Data Mining",
+        "volume": null,
+        "issue": null,
+        "pages": "443-448",
+        "article": null,
+        "doi": "10.1137/1.9781611972771.42",
+        "type": "proceedings-article"
+      },
+      {
+        "title": "Adaptive Windowing",
+        "authors": [
+          "Ricard Gavaldà"
+        ],
+        "year": 2018,
+        "venue": "Encyclopedia of Big Data Technologies",
+        "volume": null,
+        "issue": null,
+        "pages": "1-6",
+        "article": null,
+        "doi": "10.1007/978-3-319-63962-8_194-1",
+        "type": "book-chapter"
+      },
+      {
+        "title": "Adaptive Windowing",
+        "authors": [
+          "Ricard Gavaldà"
+        ],
+        "year": 2019,
+        "venue": "Encyclopedia of Big Data Technologies",
+        "volume": null,
+        "issue": null,
+        "pages": "18-23",
+        "article": null,
+        "doi": "10.1007/978-3-319-77525-8_194",
+        "type": "book-chapter"
+      }
+    ]
+  },
+  {
+    "n": 20,
+    "report": "ANSI/ISA-18.2-2016, Management of Alarm Systems for the Process Industries, International Society of Automation, 2016.",
+    "title": null,
+    "firstauthor": null,
+    "crossref": []
+  }
+]
