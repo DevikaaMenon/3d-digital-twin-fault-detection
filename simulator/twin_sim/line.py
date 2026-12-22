@@ -458,6 +458,10 @@ class LineSimulator:
     def machine(self, machine_id: str) -> MachineDyn:
         return self.machines[self._index[machine_id]]
 
+    def output_count(self, machine_id: str) -> int:
+        """Parts that have left this line so far (one line: ``machine_id`` is not needed)."""
+        return self.produced
+
     # ------------------------------------------------------------------ commands
 
     def _execute(

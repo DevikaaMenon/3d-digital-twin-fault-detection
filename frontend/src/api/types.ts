@@ -66,6 +66,8 @@ export type WhatIfPayload = Schemas["WhatIfPayload"];
 export type WhatIfResponse = Schemas["WhatIfResponse"];
 export type ProjectionPoint = Schemas["ProjectionPoint"];
 export type MachineProjection = Schemas["MachineProjection"];
+export type ImpactEstimate = Schemas["ImpactEstimate"];
+export type ImpactMachine = Schemas["ImpactMachine"];
 
 export type WsClientMessage = Schemas["WsClientMessage"];
 export type WsServerMessage = Schemas["WsServerMessage"];

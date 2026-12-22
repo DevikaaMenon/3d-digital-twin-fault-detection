@@ -17,6 +17,7 @@ import type {
   CommandsResponse,
   HealthResponse,
   HistoryResponse,
+  ImpactEstimate,
   LineResponse,
   MachinesResponse,
   MachineStateResponse,
@@ -67,6 +68,7 @@ export const ENDPOINTS = [
   ["get", "/predict"],
   ["get", "/predict/history"],
   ["post", "/whatif"],
+  ["get", "/impact"],
 ] as const satisfies readonly (readonly [Method, keyof ApiPaths])[];
 
 export class ApiError extends Error {
@@ -165,6 +167,11 @@ export class RestClient {
   /** What-if projection of one change (simulation only): 409 without the capability, 422 if refused. */
   async postWhatif(body: WhatIfPayload): Promise<WhatIfResponse> {
     return (await this.request("POST", "/whatif", {}, undefined, body)) as WhatIfResponse;
+  }
+
+  /** Impact estimate of an unplanned stop (simulation only; 409 without the capability). */
+  getImpact(machineId: string): Promise<ImpactEstimate> {
+    return this.get("/impact", {}, { machineId });
   }
 
   getAlerts(query: Query<Operation<"/alerts", "get">> = {}): Promise<AlertsResponse> {

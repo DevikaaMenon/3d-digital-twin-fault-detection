@@ -473,6 +473,24 @@ Liveness and wiring (no key needed). Role: **none (no key needed)**.
 | 200 | Successful Response | [HealthResponse](#healthresponse) |
 | 422 | Validation Error | [HTTPValidationError](#httpvalidationerror) |
 
+##### `GET /impact`
+
+Impact estimate of an unplanned stop of one machine (simulation only). Role: **viewer**.
+
+An ESTIMATE from simulation assumptions, not a forecast. Forks the simulation behind the active source: one copy unchanged, one with the machine out of service for the assumed unplanned outage (mean repair delay + repair, `config/chapter/impact.yaml`). Returns the parts the line would not make within the horizon and the machines that would be starved or blocked. Nothing is sent to the machine.
+
+| Parameter | In | Required | Type | Description |
+|---|---|---|---|---|
+| `machineId` | query | yes | string |  |
+
+| Status | Description | Body |
+|---|---|---|
+| 200 | Successful Response | [ImpactEstimate](#impactestimate) |
+| 404 | Unknown machine |  |
+| 409 | Not configured, or the source does not support forks |  |
+| 422 | Validation Error | [HTTPValidationError](#httpvalidationerror) |
+| 502 | The simulator behind the source could not run the projection |  |
+
 ##### `GET /metrics`
 
 Prometheus metrics (text exposition format). Role: **viewer**.
@@ -763,6 +781,36 @@ One of: `NORMAL`, `WARNING`, `FAULT`
 | `machines` | array of string \| null | no |  |
 | `readings` | array of [Reading](#reading) \| null | no |  |
 | `buckets` | array of [HistoryBucketModel](#historybucketmodel) \| null | no |  |
+
+##### ImpactEstimate
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `machineId` | string | yes |  |
+| `asOf` | string (date-time) | yes | the fork point |
+| `applied` | boolean | yes | false: the simulator could not take the machine out |
+| `note` | string \| null | no |  |
+| `outageS` | integer | yes | assumed unplanned outage: mean repair delay + repair |
+| `horizonS` | integer | yes | simulated seconds (outage + tail) |
+| `repairDelayS` | array of number | yes |  |
+| `repairS` | number | yes |  |
+| `assumptions` | string | yes | the file the outage assumptions come from |
+| `outputAtRisk` | integer \| null | no | parts the line would not make within the horizon (estimate) |
+| `baselineProduced` | integer \| null | no |  |
+| `scenarioProduced` | integer \| null | no |  |
+| `machines` | array of [ImpactMachine](#impactmachine) | yes | machines that would be starved / blocked |
+| `label` | string | yes | always shown: this is an estimate from assumptions |
+| `elapsedMs` | integer | yes |  |
+
+##### ImpactMachine
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `machineId` | string | yes |  |
+| `effect` | [MachineState](#machinestate) | yes | STARVED or BLOCKED, whichever grows more |
+| `extraStarvedS` | integer | yes | seconds STARVED beyond the unchanged copy |
+| `extraBlockedS` | integer | yes | seconds BLOCKED beyond the unchanged copy |
+| `firstS` | integer \| null | no | seconds after now until it starts |
 
 ##### InferenceInfoModel
 

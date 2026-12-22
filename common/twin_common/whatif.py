@@ -33,3 +33,11 @@ class WhatIfSimResult(ContractModel):
     history: list[Reading] = Field(description="the last readings before the fork point")
     baseline: list[Reading] = Field(description="the copy without the change")
     scenario: list[Reading] = Field(description="the copy with the change applied at the fork")
+    baseline_produced: int | None = Field(
+        default=None,
+        description="parts made on the changed machine's line by the unchanged copy (horizon)",
+    )
+    scenario_produced: int | None = Field(
+        default=None,
+        description="parts made on the changed machine's line by the changed copy (horizon)",
+    )

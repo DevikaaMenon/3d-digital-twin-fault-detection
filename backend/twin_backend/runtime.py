@@ -44,6 +44,7 @@ from twin_common.config.settings import TwinSettings
 from twin_common.config.whatif import WhatIfConfig, load_whatif_config
 
 if TYPE_CHECKING:
+    from twin_backend.impact.service import ImpactService
     from twin_backend.inference.service import InferenceService
     from twin_backend.whatif.service import WhatIfService
 
@@ -75,6 +76,8 @@ class Runtime:
     plant: PlantConfig | None = None
     # the simulator's speed multiplier when the launcher started it (devstack); None = unknown
     simulation_speed: float | None = None
+    # chapter feature 3: impact estimate (None without config/impactview.yaml)
+    impact: ImpactService | None = None
 
     @property
     def plant_cfg(self) -> PlantConfig:
@@ -202,6 +205,16 @@ def build_runtime(
         whatif = WhatIfService(
             whatif_cfg, commands_cfg, line, manager, engine, clock, root, inference_cfg
         )
+    impact = None
+    view = config_dir / "impactview.yaml"
+    if view.is_file():
+        from twin_backend.impact.service import ImpactService
+        from twin_common.config.impactview import load_impactview_config, load_outage
+
+        icfg = load_impactview_config(view)
+        src = icfg.assumptions if icfg.assumptions.is_absolute() else root / icfg.assumptions
+        if src.is_file():
+            impact = ImpactService(icfg, load_outage(src), plant, manager)
     return Runtime(
         settings,
         line,
@@ -223,4 +236,5 @@ def build_runtime(
         inference,
         whatif,
         plant,
+        impact=impact,
     )

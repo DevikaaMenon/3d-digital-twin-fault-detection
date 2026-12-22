@@ -256,6 +256,23 @@ cmd = "python -m twin_ml.experiments.e5"
 help = "Write experiments/results/e5_explain.md + .json + plots from the MLflow study runs"
 cmd = "python -m twin_ml.experiments.report_e5"
 
+# Chapter features (config/chapter/*.yaml; post-hoc, see docs/chapter.md).
+[tool.poe.tasks.chapter-combined]
+help = "Chapter feature 1: GRU / autoencoder / combined alarms on E1-E5 (writes data/chapter/combined/; --force recomputes)"
+cmd = "python -m twin_ml.chapter.combined"
+
+[tool.poe.tasks.chapter-combined-report]
+help = "Write experiments/results/chapter_combined_alarm.md + .json + .png from data/chapter/combined/"
+cmd = "python -m twin_ml.chapter.combinedreport"
+
+[tool.poe.tasks.chapter-impact]
+help = "Chapter feature 2: downstream impact simulation from config/chapter/impact.yaml (writes data/chapter/impact/rows.jsonl; --smoke N for a pipeline check)"
+cmd = "python -m twin_ml.chapter.impact"
+
+[tool.poe.tasks.chapter-impact-report]
+help = "Write experiments/results/chapter_impact.md + .json + .png from data/chapter/impact/rows.jsonl"
+cmd = "python -m twin_ml.chapter.impactreport"
+
 [tool.poe.tasks.real-audit]
 help = "Phase 10 data audit of MetroPT-3 and Azure PdM (files in data/external/), logged to MLflow P10_real"
 cmd = "python -m twin_ml.datasets audit"

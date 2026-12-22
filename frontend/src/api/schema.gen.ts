@@ -178,6 +178,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/impact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Impact estimate of an unplanned stop of one machine (simulation only)
+         * @description An ESTIMATE from simulation assumptions, not a forecast. Forks the simulation behind the active source: one copy unchanged, one with the machine out of service for the assumed unplanned outage (mean repair delay + repair, `config/chapter/impact.yaml`). Returns the parts the line would not make within the horizon and the machines that would be starved or blocked. Nothing is sent to the machine.
+         */
+        get: operations["impact_impact_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/line": {
         parameters: {
             query?: never;
@@ -871,6 +891,86 @@ export interface components {
              * Format: date-time
              */
             start: string;
+        };
+        /** ImpactEstimate */
+        ImpactEstimate: {
+            /**
+             * Applied
+             * @description false: the simulator could not take the machine out
+             */
+            applied: boolean;
+            /**
+             * Asof
+             * Format: date-time
+             * @description the fork point
+             */
+            asOf: string;
+            /**
+             * Assumptions
+             * @description the file the outage assumptions come from
+             */
+            assumptions: string;
+            /** Baselineproduced */
+            baselineProduced?: number | null;
+            /** Elapsedms */
+            elapsedMs: number;
+            /**
+             * Horizons
+             * @description simulated seconds (outage + tail)
+             */
+            horizonS: number;
+            /**
+             * Label
+             * @description always shown: this is an estimate from assumptions
+             */
+            label: string;
+            /** Machineid */
+            machineId: string;
+            /**
+             * Machines
+             * @description machines that would be starved / blocked
+             */
+            machines: components["schemas"]["ImpactMachine"][];
+            /** Note */
+            note?: string | null;
+            /**
+             * Outages
+             * @description assumed unplanned outage: mean repair delay + repair
+             */
+            outageS: number;
+            /**
+             * Outputatrisk
+             * @description parts the line would not make within the horizon (estimate)
+             */
+            outputAtRisk?: number | null;
+            /** Repairdelays */
+            repairDelayS: number[];
+            /** Repairs */
+            repairS: number;
+            /** Scenarioproduced */
+            scenarioProduced?: number | null;
+        };
+        /** ImpactMachine */
+        ImpactMachine: {
+            /** @description STARVED or BLOCKED, whichever grows more */
+            effect: components["schemas"]["MachineState"];
+            /**
+             * Extrablockeds
+             * @description seconds BLOCKED beyond the unchanged copy
+             */
+            extraBlockedS: number;
+            /**
+             * Extrastarveds
+             * @description seconds STARVED beyond the unchanged copy
+             */
+            extraStarvedS: number;
+            /**
+             * Firsts
+             * @description seconds after now until it starts
+             */
+            firstS?: number | null;
+            /** Machineid */
+            machineId: string;
         };
         /** InferenceInfoModel */
         InferenceInfoModel: {
@@ -2369,6 +2469,58 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
+            };
+        };
+    };
+    impact_impact_get: {
+        parameters: {
+            query: {
+                machineId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImpactEstimate"];
+                };
+            };
+            /** @description Unknown machine */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not configured, or the source does not support forks */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description The simulator behind the source could not run the projection */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

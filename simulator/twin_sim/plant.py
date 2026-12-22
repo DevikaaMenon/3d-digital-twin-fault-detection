@@ -130,6 +130,10 @@ class PlantSimulator:
     def t(self) -> float:
         return self.sims[0].t
 
+    def output_count(self, machine_id: str) -> int:
+        """Parts that have left the line of ``machine_id`` so far."""
+        return self._sim(machine_id).produced
+
     def _sim(self, machine_id: str) -> LineSimulator:
         # an unknown machine goes to the first line, which rejects it with a clear reason
         return self._by_machine.get(machine_id, self.sims[0])

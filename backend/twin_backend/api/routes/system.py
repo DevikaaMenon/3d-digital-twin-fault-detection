@@ -1,4 +1,4 @@
-"""GET /health, GET /metrics and POST /whatif (what-if projections, ADR 0031)."""
+"""GET /health, GET /metrics, POST /whatif (what-if projections, ADR 0031) and GET /impact."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from twin_backend.adapters.base import WhatIfError, WhatIfUnsupportedError
 from twin_backend.api.deps import Ctx, Viewer, check_machines
 from twin_backend.api.models import AuthInfo, HealthResponse
 from twin_backend.api.routes.sources import health_model
+from twin_backend.impact.models import ImpactEstimate
 from twin_backend.whatif.models import WhatIfPayload, WhatIfResponse
 from twin_backend.whatif.service import WhatIfRejectedError
 from twin_common.enums import AdapterStatus
@@ -111,5 +112,43 @@ async def whatif(body: WhatIfPayload, ctx: Ctx, _: Viewer) -> WhatIfResponse:
         raise HTTPException(status.HTTP_409_CONFLICT, str(exc)) from exc
     except WhatIfRejectedError as exc:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
+    except WhatIfError as exc:
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(exc)) from exc
+
+
+IMPACT_NOT_CONFIGURED = "the impact view is not configured (no config/impactview.yaml)"
+
+
+@router.get(
+    "/impact",
+    response_model=ImpactEstimate,
+    response_model_exclude_none=True,
+    summary="Impact estimate of an unplanned stop of one machine (simulation only)",
+    description=(
+        "An ESTIMATE from simulation assumptions, not a forecast. Forks the simulation behind "
+        "the active source: one copy unchanged, one with the machine out of service for the "
+        "assumed unplanned outage (mean repair delay + repair, `config/chapter/impact.yaml`). "
+        "Returns the parts the line would not make within the horizon and the machines that "
+        "would be starved or blocked. Nothing is sent to the machine."
+    ),
+    responses={
+        404: {"description": "Unknown machine"},
+        409: {"description": "Not configured, or the source does not support forks"},
+        502: {"description": "The simulator behind the source could not run the projection"},
+    },
+)
+async def impact(
+    ctx: Ctx,
+    _: Viewer,
+    machine_id: Annotated[str, Query(alias="machineId", min_length=1)],
+) -> ImpactEstimate:
+    check_machines(ctx, [machine_id])
+    svc = ctx.runtime.impact
+    if svc is None:
+        raise HTTPException(status.HTTP_409_CONFLICT, IMPACT_NOT_CONFIGURED)
+    try:
+        return await svc.estimate(machine_id)
+    except WhatIfUnsupportedError as exc:
+        raise HTTPException(status.HTTP_409_CONFLICT, str(exc)) from exc
     except WhatIfError as exc:
         raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(exc)) from exc

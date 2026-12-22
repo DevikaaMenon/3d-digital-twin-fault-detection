@@ -12,6 +12,7 @@ import { HistoryPanel } from "../charts/HistoryPanel.tsx";
 import { LiveCharts } from "../charts/LiveCharts.tsx";
 import { CommandPanel } from "../components/CommandPanel.tsx";
 import { DetailsPanel } from "../components/DetailsPanel.tsx";
+import { ImpactCard } from "../components/ImpactCard.tsx";
 import { PredictionSummary } from "../components/PredictionPanel.tsx";
 import { useModel } from "../context.ts";
 import { displayUnit, formatValue } from "../format.ts";
@@ -117,6 +118,7 @@ export function MachineDetailPage({ view }: { view: "live" | "history" }) {
           <DetailsPanel />
         </GlassCard>
         <div className="detail-side">
+          {known && <ImpactCard machineId={id} />}
           <GlassCard label={`Commands for ${id}`}>
             <CommandPanel />
           </GlassCard>

@@ -1,0 +1,50 @@
+# Chapter feature 1: combined alarm evaluation (post-hoc; see docs/chapter.md).
+# Built by: uv run poe chapter-combined, then uv run poe chapter-combined-report
+#
+# The live alarm rule (backend/twin_backend/inference/alarms.py, ADR 0030):
+#   supervised alarm  = uncalibrated argmax at the primary horizon is WARNING or FAULT,
+#                       sustained for eval.yaml early_warning.sustain_s;
+#   autoencoder alarm = score above its per-kind threshold at `percentile`, sustained the same way;
+#   combined          = supervised alarm OR autoencoder alarm.
+# Nothing here is fitted or tuned: the models are the finished E1 / P8_E4 runs, the autoencoder
+# is refitted from its fixed seed exactly as in Phase 9, and its threshold is the Phase 9
+# primary percentile, fixed before any test data was seen.
+label: "post-hoc"          # every table and plot carries this label (the test sets were already used)
+eval_config: config/models/eval.yaml
+e5_config: config/models/e5.yaml
+robustness_config: config/models/robustness.yaml
+models_dir: config/models
+
+supervised: gru            # the deployed supervised model (config/inference.yaml)
+reference: threshold       # the static threshold rule; its alarms feed feature 2
+detector: autoencoder
+percentile: 99.9           # the live autoencoder threshold (deploy.yaml, e5.yaml primary_percentile)
+horizon: 30                # the live primary horizon
+seeds: [0, 1, 2]           # supervised seed s is paired with autoencoder seed s (Phase 9 pairing)
+
+# Which test condition stands for which experiment. A group = one dataset and its models.
+groups:
+  e1:                                   # the E1 models (trained on every load band)
+    study: e5_e1models                  # e5.yaml study: source runs of the supervised models
+    detector_study: e5_anomaly          # e5.yaml study whose stored autoencoder alarms are the drift check
+    dataset_config: config/models/dataset.yaml
+    conditions:
+      E1: clean
+      E2: noise_20                      # robustness.yaml primary level
+      E3: mcar_20                       # robustness.yaml primary level
+      E5: e5
+    secondary: [noise_10, noise_30, mcar_5, mcar_10, mcar_30]   # other levels, reported apart
+  e4:                                   # trained on low + medium load only (P8_E4)
+    study: e5_e4
+    detector_study: e5_e4
+    dataset_config: config/models/dataset_e4.yaml
+    conditions:
+      E4: e4_high
+    secondary: [e4_in]                  # the in-distribution reference of E4
+
+policies: [gru, autoencoder, combined, threshold]
+metrics: [miss_rate, lead_mean_s, rel_lead_mean_s, false_alarms_per_h]
+
+out_dir: data/chapter/combined          # per-run sums and alarm arrays (gitignored, regenerable)
+report_dir: experiments/results
+report_name: chapter_combined_alarm
