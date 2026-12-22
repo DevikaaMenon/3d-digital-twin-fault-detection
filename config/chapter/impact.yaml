@@ -1,0 +1,80 @@
+# Chapter feature 2: downstream impact simulation. PRE-REGISTERED: this file (assumptions,
+# metrics, sweep ranges and the decision rule) is committed before the first impact run.
+# Any later change is a deviation and is listed in docs/chapter.md with its reason.
+# Built by: uv run poe chapter-impact, then uv run poe chapter-impact-report
+#
+# What is simulated. The E1 test runs of Line 1 (data/sim, 4 machines, buffers between them) are
+# regenerated from their seeds with the simulator. For each alarm policy the alarms that policy
+# raised on that run (feature 1, data/chapter/combined) trigger planned maintenance on the
+# alarmed machine. Planned maintenance clears a developing fault. Every run is compared with
+# the same run under "none" (no early warning: faults trip, then unplanned repair) and with a
+# no-fault reference run (the same plan with every fault removed).
+#
+# Stated assumptions (all varied in `sweep` below):
+#   A1  The only action is planned maintenance of the alarmed machine (SCHEDULE_MAINTENANCE).
+#   A2  It starts `prep_s` after the alarm (crew and parts). If the machine has already tripped,
+#       or is already in maintenance, at that moment, the action is dropped: the warning came too
+#       late, so the action never shortens an unplanned repair. Action time <= measured lead.
+#   A3  Planned maintenance takes `planned_s`; it removes a developing gradual fault entirely.
+#   A4  Unplanned repair after a trip: wait `repair_delay_s` (uniform), then `repair_s` of
+#       maintenance; a belt jam is cleared after `jam_clear_s` (uniform). No warning can help a
+#       belt jam (it has no precursor).
+#   A5  Every action on a machine with no developing fault at the action time is a false alarm
+#       and costs `falsealarm_parts` parts on top of its simulated downtime.
+#   A6  Open loop: alarm times come from the model run on the ORIGINAL (no action) data. After an
+#       action, the machine's later alarms are ignored until the original fault episode it
+#       addressed would have ended (original repair finished), or for `planned_s + rearm_s` if no
+#       fault was developing. Effects of the action on other machines' alarms are not modelled.
+label: "pre-registered assumptions; alarms post-hoc"
+combined_config: config/chapter/combined.yaml
+sim_dir: data/sim                     # manifest: scenario, simulator config, seeds, parts_produced
+line_config: config/line.yaml
+group: e1                             # feature 1 group whose test runs are re-simulated (Line 1)
+
+policies: [none, threshold, gru, combined]
+alarm_condition: clean                # primary: alarms on clean data (E1)
+secondary_conditions: [noise_20, mcar_20]   # same runs, alarms from noisy / gappy data (E2, E3)
+
+base:
+  prep_s: 60
+  planned_s: 300
+  rearm_s: 60
+  repair_delay_s: [120.0, 600.0]      # = config/scenarios/default.yaml recovery
+  repair_s: 600.0                     # = default.yaml maintenance_duration_s
+  jam_clear_s: [30.0, 120.0]          # = default.yaml
+  falsealarm_parts: 0.0
+
+# One assumption at a time, the others at `base`. Every value of every assumption is run.
+sweep:
+  prep_s: [0, 10, 30, 60, 120, 300, 600, 900]
+  planned_s: [60, 150, 300, 600, 900, 1200]
+  rearm_s: [0, 60, 300, 900]
+  repair_delay_s: [[0.0, 0.0], [30.0, 120.0], [120.0, 600.0], [600.0, 1200.0]]
+  repair_s: [150.0, 300.0, 600.0, 1200.0]
+  falsealarm_parts: [0.0, 5.0, 20.0, 50.0]
+
+metrics:
+  primary: lost_parts                 # no-fault reference parts minus policy parts, + A5 cost, per run
+  secondary:
+    - starved_s                       # seconds in STARVED, summed over the line's machines
+    - blocked_s                       # seconds in BLOCKED, summed over the line's machines
+    - downtime_s                      # seconds in FAULT or MAINTENANCE, summed over machines
+    - actions                         # planned maintenances started
+    - prevented                       # developing faults cleared before they tripped
+    - late                            # actions dropped because the machine had already tripped
+    - false_actions                   # actions on a machine with no developing fault (A5)
+    - trips                           # faults that tripped
+    - skipped_in_maintenance          # planned fault onsets skipped because the machine was in maintenance
+  benefit: lost_parts(none) - lost_parts(policy), paired by run
+  ci: eval_config                     # 95 % percentile bootstrap over runs, eval.yaml resamples and seed
+
+# Decision rule, fixed in advance, per (policy, assumption value):
+#   benefit   CI lower bound > 0
+#   harm      CI upper bound < 0
+#   no clear benefit  otherwise (the CI contains 0)
+decision: { benefit: ci_lo_gt_0, harm: ci_hi_lt_0 }
+
+workers: 0                            # 0 = all CPU cores minus one
+out_dir: data/chapter/impact
+report_dir: experiments/results
+report_name: chapter_impact
