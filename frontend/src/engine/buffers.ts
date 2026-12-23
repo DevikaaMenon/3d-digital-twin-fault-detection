@@ -89,7 +89,7 @@ export class BufferModel {
     this.root.add(pick);
     this.pickables.push(pick);
 
-    const itemMat = tracker.track(new MeshStandardMaterial({ color: cfg.colors.item, roughness: 0.8 }));
+    const itemMat = tracker.track(new MeshStandardMaterial({ color: cfg.colors.item, roughness: 0.8, ...(ctx.finishes?.cardboard === undefined ? {} : { map: ctx.finishes.cardboard }) }));
     this.stackCount = Math.max(FLOWING_ITEMS, Math.min(placement.capacity, cfg.buffer.maxStack));
     this.stack = tracker.track(new InstancedMesh(cache.box, itemMat, this.stackCount));
     this.stack.castShadow = true;

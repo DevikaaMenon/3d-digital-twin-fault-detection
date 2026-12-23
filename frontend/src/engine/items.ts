@@ -47,7 +47,7 @@ export class ItemFlow {
       this.mesh = null;
       return;
     }
-    const mat = tracker.track(new MeshStandardMaterial({ color: cfg.colors.item, roughness: 0.8 }));
+    const mat = tracker.track(new MeshStandardMaterial({ color: cfg.colors.item, roughness: 0.8, ...(ctx.finishes?.cardboard === undefined ? {} : { map: ctx.finishes.cardboard }) }));
     this.mesh = tracker.track(new InstancedMesh(cache.box, mat, total));
     this.mesh.name = "items";
     this.mesh.castShadow = true;

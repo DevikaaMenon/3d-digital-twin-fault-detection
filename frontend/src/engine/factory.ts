@@ -17,7 +17,6 @@ import {
   DataTexture,
   ExtrudeGeometry,
   FrontSide,
-  LinearMipmapLinearFilter,
   Shape,
   Group,
   InstancedMesh,
@@ -35,6 +34,7 @@ import type { FactoryConfig } from "./config.ts";
 import type { GeometryCache } from "./geometry/shared.ts";
 import type { Bounds, LineLayout, Placement } from "./layout.ts";
 import type { ResourceTracker } from "./resources.ts";
+import { greyTexture, makeCardboard, normalMap, rgbTexture } from "./geometry/finish.ts";
 
 /**
  * A full machine model for a decorative line (the engine passes its own builder, so the copies
@@ -163,78 +163,156 @@ function valueNoise(rnd: () => number, g: number): (u: number, v: number) => num
   };
 }
 
-function greyTexture(tracker: ResourceTracker, w: number, h: number, value: (x: number, y: number) => number, srgb = true): DataTexture {
-  const data = new Uint8Array(w * h * 4);
-  for (let y = 0; y < h; y++)
-    for (let x = 0; x < w; x++) {
-      const b = Math.round(Math.min(1, Math.max(0, value(x, y))) * 255);
-      const i = (y * w + x) * 4;
-      data[i] = b;
-      data[i + 1] = b;
-      data[i + 2] = b;
-      data[i + 3] = 255;
+
+/** The fields one concrete slab is drawn from (tiling; values per pixel, row 0 = v 0). */
+interface ConcreteFields {
+  size: number;
+  /** Albedo factor 0..1 (multiplied with the floor colour). */
+  tone: Float32Array;
+  /** Relief 0..1: the saw cut and the aggregate pits are low. */
+  height: Float32Array;
+  /** Roughness 0..1: worn traffic paths and oil stains are smoother. */
+  rough: Float32Array;
+}
+
+function concreteFields(seed: number, size: number): ConcreteFields {
+  const rnd = seededRandom(seed);
+  const broad = valueNoise(rnd, 4);
+  const mid = valueNoise(rnd, 12);
+  const fine = valueNoise(rnd, 48);
+  const wear = valueNoise(rnd, 3);
+  const stains = Array.from({ length: 4 }, () => ({ x: 0.1 + rnd() * 0.8, y: 0.1 + rnd() * 0.8, r: 0.04 + rnd() * 0.1, k: 0.05 + rnd() * 0.06 }));
+  const n = size * size;
+  const tone = new Float32Array(n);
+  const height = new Float32Array(n);
+  const rough = new Float32Array(n);
+  const joint = Math.max(1, Math.round(size / 96));
+  for (let y = 0; y < size; y++)
+    for (let x = 0; x < size; x++) {
+      const i = y * size + x;
+      if (x < joint || y < joint) {
+        tone[i] = 0.6; // the saw cut between two slabs
+        height[i] = 0;
+        rough[i] = 0.95;
+        continue;
+      }
+      const u = x / size;
+      const v = y / size;
+      let t = 0.9 + (broad(u, v) - 0.5) * 0.1 + (mid(u, v) - 0.5) * 0.06 + (fine(u, v) - 0.5) * 0.05;
+      let h = 0.75 + (fine(u, v) - 0.5) * 0.2;
+      const speck = rnd();
+      if (speck < 0.03) {
+        t -= 0.06 + 0.06 * rnd(); // exposed aggregate, a little darker and lower
+        h -= 0.25;
+      } else if (speck > 0.985) t += 0.05;
+      else t += (rnd() - 0.5) * 0.03;
+      let r = 0.86 - (wear(u, v) - 0.3) * 0.3; // worn, smoother paths
+      for (const st of stains) {
+        const d = Math.hypot(u - st.x, v - st.y) / st.r;
+        if (d < 1) {
+          const k = 1 - d * d;
+          t -= st.k * k;
+          r -= 0.25 * k; // oily: smoother
+        }
+      }
+      tone[i] = t;
+      height[i] = Math.max(0, h);
+      rough[i] = r;
     }
-  const tex = new DataTexture(data, w, h, RGBAFormat);
-  tex.wrapS = RepeatWrapping;
-  tex.wrapT = RepeatWrapping;
-  if (srgb) tex.colorSpace = SRGBColorSpace;
-  tex.generateMipmaps = true;
-  tex.minFilter = LinearMipmapLinearFilter;
-  tex.needsUpdate = true;
-  return tracker.track(tex);
+  return { size, tone, height, rough };
 }
 
 /**
  * One concrete slab as a greyscale texture (multiplied with the floor colour): broad cloudy
- * variation and finer mottling (both tiling seamlessly), aggregate speckle, a few faint stains, and
+ * variation and finer mottling (both tiling seamlessly), exposed aggregate, a few faint stains, and
  * darker saw-cut joints along two edges, so a repeat draws the expansion joints.
  */
 export function makeConcreteTexture(tracker: ResourceTracker, seed: number, size = 256): DataTexture {
-  const rnd = seededRandom(seed);
-  const broad = valueNoise(rnd, 4);
-  const mid = valueNoise(rnd, 12);
-  const fine = valueNoise(rnd, 40);
-  const stains = Array.from({ length: 3 }, () => ({ x: rnd(), y: rnd(), r: 0.06 + rnd() * 0.1, k: 0.04 + rnd() * 0.05 }));
-  const joint = Math.max(1, Math.round(size / 96));
-  return greyTexture(tracker, size, size, (x, y) => {
-    if (x < joint || y < joint) return 0.62; // the saw cut between two slabs
-    const u = x / size;
-    const v = y / size;
-    let val = 0.9 + (broad(u, v) - 0.5) * 0.1 + (mid(u, v) - 0.5) * 0.06 + (fine(u, v) - 0.5) * 0.04;
-    const speck = rnd();
-    if (speck < 0.025) val -= 0.08 * rnd();
-    else if (speck > 0.985) val += 0.05;
-    else val += (rnd() - 0.5) * 0.025;
-    for (const st of stains) {
-      const d = Math.hypot(u - st.x, v - st.y) / st.r;
-      if (d < 1) val -= st.k * (1 - d * d);
-    }
-    return val;
-  });
+  const f = concreteFields(seed, size);
+  return tracker.track(greyTexture(size, size, (x, y) => f.tone[y * size + x] ?? 0.9));
 }
 
-/** Insulated wall cladding: one rib of a trapezoidal sheet profile across u (light, shadowed side, valley). */
+/** The floor's full set: colour, relief (normal map) and roughness, from the same slab. */
+export function makeConcreteMaps(tracker: ResourceTracker, seed: number, size = 512): { map: DataTexture; normal: DataTexture; roughness: DataTexture } {
+  const f = concreteFields(seed, size);
+  return {
+    map: tracker.track(greyTexture(size, size, (x, y) => f.tone[y * size + x] ?? 0.9)),
+    normal: tracker.track(normalMap(f.height, size, size, 1.6)),
+    roughness: tracker.track(greyTexture(size, size, (x, y) => f.rough[y * size + x] ?? 0.85, { srgb: false })),
+  };
+}
+
+/**
+ * Insulated wall cladding over the full wall height, eight ribs of a trapezoidal sheet profile
+ * across u: colour (faint shading, rain streaks running down from the top, grime above the plinth)
+ * and a normal map, so the ribs are lit like real sheet metal.
+ */
 export function makeCladdingTexture(tracker: ResourceTracker): DataTexture {
-  const w = 32;
-  return greyTexture(tracker, w, 4, (x) => {
-    const t = x / w;
-    if (t < 0.18) return 0.98; // rib face, lit
-    if (t < 0.26) return 0.8; // rib flank
-    if (t < 0.3) return 0.72;
-    return 0.9; // pan
+  return makeCladdingMaps(tracker).map;
+}
+
+export const CLADDING_RIBS = 8;
+
+export function makeCladdingMaps(tracker: ResourceTracker): { map: DataTexture; normal: DataTexture } {
+  const w = 256;
+  const h = 256;
+  const rib = w / CLADDING_RIBS;
+  const r = seededRandom(91);
+  const profile = (x: number): number => {
+    const t = (x % rib) / rib;
+    if (t < 0.16) return 1; // rib crown
+    if (t < 0.26) return 1 - (t - 0.16) / 0.1; // flank down
+    if (t < 0.9) return 0; // pan
+    return (t - 0.9) / 0.1; // flank up
+  };
+  const streaks = Array.from({ length: w }, () => (r() < 0.12 ? 0.04 + r() * 0.08 : 0));
+  const smooth = valueNoise(r, 8);
+  const height = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) height[y * w + x] = profile(x);
+  const map = greyTexture(w, h, (x, y) => {
+    const v = y / h; // 0 = bottom of the wall
+    const p = profile(x);
+    // a run of dirt hangs from the top and fades out downwards
+    const run = (streaks[x] ?? 0) * Math.max(0, v - 0.35) / 0.65;
+    const grime = 0.1 * Math.max(0, 1 - (v - 0.2) / 0.12) * (v > 0.2 ? 1 : 0);
+    return (0.9 + p * 0.05 + (smooth(x / w, v) - 0.5) * 0.06) * (1 - run - grime);
   });
+  return { map: tracker.track(map), normal: tracker.track(normalMap(height, w, h, 3)) };
+}
+
+/** Pallet wood: five boards along u with dark gaps between them, grain and knots along the boards. */
+export function makeWoodTexture(tracker: ResourceTracker): DataTexture {
+  const size = 128;
+  const r = seededRandom(57);
+  const grain = valueNoise(r, 3);
+  const knots = Array.from({ length: 4 }, () => ({ x: r(), y: r() }));
+  return tracker.track(
+    rgbTexture(size, size, (x, y) => {
+      const u = x / size;
+      const v = y / size;
+      const board = Math.floor(v * 5);
+      const inBoard = (v * 5) % 1;
+      if (inBoard < 0.07) return [0.25, 0.22, 0.19]; // the gap between two boards
+      const lines = 0.5 + 0.5 * Math.sin((v * 5 + board * 0.37) * 60 + grain(u * 0.3, v) * 8);
+      let k = 0.82 + lines * 0.1 + (board % 2) * 0.05 + (r() - 0.5) * 0.04;
+      for (const kn of knots) if (Math.hypot((u - kn.x) * 0.5, v - kn.y) < 0.02) k *= 0.7;
+      return [k, k * 0.96, k * 0.9];
+    }),
+  );
 }
 
 /** Glazing: 4 x 2 panes with thin dark mullions and transoms (the frame does not glow). */
 export function makeWindowTexture(tracker: ResourceTracker): DataTexture {
   const w = 128;
   const h = 32;
-  return greyTexture(tracker, w, h, (x, y) => {
-    const fx = (x % (w / 4)) / (w / 4);
-    const fy = (y % (h / 2)) / (h / 2);
-    if (fx < 0.05 || fx > 0.95 || fy < 0.1 || fy > 0.9) return 0.12;
-    return 0.82 + 0.14 * (y / h); // a little lighter towards the top
-  });
+  return tracker.track(
+    greyTexture(w, h, (x, y) => {
+      const fx = (x % (w / 4)) / (w / 4);
+      const fy = (y % (h / 2)) / (h / 2);
+      if (fx < 0.05 || fx > 0.95 || fy < 0.1 || fy > 0.9) return 0.12;
+      return 0.82 + 0.14 * (y / h); // a little lighter towards the top
+    }),
+  );
 }
 
 /** Black and yellow diagonal hazard stripes (sRGB colour texture). */
@@ -317,6 +395,11 @@ function material(ctx: HallContext, color: number, opts: { roughness?: number; m
       side: FrontSide,
     }),
   );
+}
+
+function textured(mat: MeshStandardMaterial, map: DataTexture): MeshStandardMaterial {
+  mat.map = map;
+  return mat;
 }
 
 /** A flat strip on the floor (a plane laid down), from (x0, z0) to (x1, z1), `w` wide. */
@@ -419,11 +502,16 @@ export function buildFactoryHall(
   const cz = (z0 + z1) / 2;
 
   // ---------------------------------------------------------------- floor: concrete slabs
-  const concrete = makeConcreteTexture(ctx.tracker, cfg.seed);
-  concrete.repeat.set(W / cfg.slab, D / cfg.slab);
+  const slab = makeConcreteMaps(ctx.tracker, cfg.seed);
+  const concrete = slab.map;
+  for (const t of [slab.map, slab.normal, slab.roughness]) t.repeat.set(W / cfg.slab, D / cfg.slab);
   // sealed concrete: mostly matt, a faint sheen picks up the lamps and windows
   const floorMat = material(ctx, theme.floor, { roughness: 0.78 });
   floorMat.map = concrete;
+  floorMat.normalMap = slab.normal;
+  floorMat.normalScale.set(0.6, 0.6);
+  floorMat.roughnessMap = slab.roughness;
+  floorMat.roughness = 1; // the map holds the roughness (0.55 oily .. 0.95 in the joints)
   floorMat.envMapIntensity = 0.3;
   const floor = new Mesh(plane, floorMat);
   floor.name = "factory-floor";
@@ -525,10 +613,11 @@ export function buildFactoryHall(
   // ribs keep the same spacing on both; the dado is a concrete plinth wall
   const rib = 0.3;
   const clad = (length: number): MeshStandardMaterial => {
-    const mat = material(ctx, wall, { roughness: 0.7, metalness: 0.2 });
-    const tex = makeCladdingTexture(ctx.tracker);
-    tex.repeat.set(length / rib, 1);
-    mat.map = tex;
+    const mat = material(ctx, wall, { roughness: 0.6, metalness: 0.25 });
+    const maps = makeCladdingMaps(ctx.tracker);
+    for (const t of [maps.map, maps.normal]) t.repeat.set(length / (rib * CLADDING_RIBS), 1);
+    mat.map = maps.map;
+    mat.normalMap = maps.normal;
     return mat;
   };
   const dadoMat = material(ctx, dado, { roughness: 0.9 });
@@ -650,8 +739,8 @@ export function buildFactoryHall(
   const bollards: Place[] = [];
   for (const bx of [rx0 - 0.5, rx1 + 0.5]) for (const bz of [rz0 - 0.5, rz1 + 0.5]) bollards.push({ x: bx, y: 0.5, z: bz, sx: 0.16, sy: 1.0, sz: 0.16 });
   props.add(
-    instanced(ctx, box, material(ctx, c.wood, { roughness: 0.9 }), pallets, "factory-pallets"),
-    instanced(ctx, box, material(ctx, c.crate, { roughness: 0.8 }), crates, "factory-crates"),
+    instanced(ctx, box, textured(material(ctx, c.wood, { roughness: 0.9 }), makeWoodTexture(ctx.tracker)), pallets, "factory-pallets"),
+    instanced(ctx, box, textured(material(ctx, c.crate, { roughness: 0.8 }), ctx.tracker.track(makeCardboard())), crates, "factory-crates"),
     instanced(ctx, box, material(ctx, c.rack, { roughness: 0.5, metalness: 0.4 }), uprights, "factory-rack-uprights"),
     instanced(ctx, box, material(ctx, c.rackShelf, { roughness: 0.6, metalness: 0.3 }), shelves, "factory-rack-shelves"),
     instanced(ctx, cylinder, material(ctx, c.safety, { roughness: 0.5 }), bollards, "factory-bollards"),

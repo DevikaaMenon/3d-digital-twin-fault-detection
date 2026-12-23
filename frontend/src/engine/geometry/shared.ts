@@ -13,6 +13,7 @@ import {
   ConeGeometry,
   CylinderGeometry,
   DataTexture,
+  LinearMipmapLinearFilter,
   Group,
   Mesh,
   MeshStandardMaterial,
@@ -155,7 +156,7 @@ export class PartKit {
         opacity,
         depthWrite: opacity >= 1,
         ...(map === undefined ? {} : { map }),
-        ...(surface === "brushed" && fin !== null ? { roughnessMap: fin.brushed } : {}),
+        ...(surface === "brushed" && fin !== null ? { roughnessMap: fin.brushed, ...(map === undefined ? { map: fin.brushedColor } : {}) } : {}),
         ...(opts.envMapIntensity === undefined ? {} : { envMapIntensity: opts.envMapIntensity }),
       }),
     );
@@ -294,20 +295,37 @@ export class PartKit {
 /** Stand-in key for "the model root" in PartKit.statics. */
 const STATIC_ROOT = new Group();
 
-/** A stripe texture for belts (DataTexture: works without a DOM). */
+/**
+ * The belt surface (DataTexture: works without a DOM): dark rubber with a fine fabric grain, faint
+ * wear along the middle where the parts ride, and a splice line across the belt every repeat, so
+ * scrolling the texture offset along u (the flow direction) makes the belt visibly move.
+ */
 export function makeBeltTexture(cfg: VisualConfig, tracker: ResourceTracker): DataTexture {
-  // Stripes run across the belt (they vary along u = the flow direction), so scrolling the
-  // texture offset along u makes the belt visibly move.
-  const w = 32;
-  const h = 4;
+  const w = 128;
+  const h = 32;
+  // sRGB bytes of the config colours (not three's Color, which holds linear values)
+  const bytes = (hex: number): [number, number, number] => [(hex >> 16) & 0xff, (hex >> 8) & 0xff, hex & 0xff];
+  const base = bytes(cfg.colors.belt);
+  const line = bytes(cfg.colors.beltStripe);
+  let seed = 0x2f6b;
+  const rnd = (): number => {
+    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+    return seed / 0x7fffffff;
+  };
   const data = new Uint8Array(w * h * 4);
   for (let y = 0; y < h; y++) {
+    const across = Math.abs(y / (h - 1) - 0.5) * 2; // 0 in the middle, 1 at the edges
+    const wear = 1 + 0.08 * (1 - across) ** 2;
     for (let x = 0; x < w; x++) {
-      const hex = x % 16 < 3 ? cfg.colors.beltStripe : cfg.colors.belt; // sRGB bytes
+      const weave = (x + y) % 4 === 0 || (x - y + 64) % 4 === 0 ? 0.94 : 1;
+      const grain = 0.94 + rnd() * 0.12;
+      const splice = x % 64 < 3; // two splice lines per repeat
+      const c = splice ? line : base;
+      const k = (splice ? 1 : weave * grain) * wear;
       const i = (y * w + x) * 4;
-      data[i] = (hex >> 16) & 0xff;
-      data[i + 1] = (hex >> 8) & 0xff;
-      data[i + 2] = hex & 0xff;
+      data[i] = Math.min(255, Math.round(c[0] * k));
+      data[i + 1] = Math.min(255, Math.round(c[1] * k));
+      data[i + 2] = Math.min(255, Math.round(c[2] * k));
       data[i + 3] = 255;
     }
   }
@@ -315,6 +333,8 @@ export function makeBeltTexture(cfg: VisualConfig, tracker: ResourceTracker): Da
   tex.wrapS = RepeatWrapping;
   tex.wrapT = RepeatWrapping;
   tex.colorSpace = SRGBColorSpace;
+  tex.generateMipmaps = true;
+  tex.minFilter = LinearMipmapLinearFilter;
   tex.needsUpdate = true;
   return tracker.track(tex);
 }
