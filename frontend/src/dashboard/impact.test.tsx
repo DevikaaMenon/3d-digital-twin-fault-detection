@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * Chapter feature 3: the impact view. Pure helpers, and the card on a machine's page: hidden
+ * The impact view. Pure helpers, and the card on a machine's page: hidden
  * without a model warning, shown (and labelled as an estimate) while one is active, the 409
  * message for a source that cannot fork, and no request in replay mode.
  */
@@ -24,7 +24,7 @@ function estimate(over: Partial<ImpactEstimate> = {}): ImpactEstimate {
     horizonS: 1260,
     repairDelayS: [120, 600],
     repairS: 600,
-    assumptions: "config/chapter/impact.yaml",
+    assumptions: "config/impact_study/impact.yaml",
     outputAtRisk: 42,
     baselineProduced: 190,
     scenarioProduced: 148,
@@ -61,7 +61,7 @@ describe("impact helpers", () => {
     expect(machineRows(est)[0]?.text).toBe("starved for about 15 min more, from about 20 s after the stop");
     expect(headline(est)).toBe("About 42 parts of line output at risk within 21 min.");
     expect(assumptionText(est)).toContain("16 min");
-    expect(assumptionText(est)).toContain("config/chapter/impact.yaml");
+    expect(assumptionText(est)).toContain("config/impact_study/impact.yaml");
     expect(minutes(45)).toBe("45 s");
     expect(minutes(150)).toBe("2.5 min");
   });
@@ -89,7 +89,7 @@ describe("impact card", () => {
     });
     expect(screen.getByTestId("impact-label").textContent).toContain("Estimate from simulation assumptions");
     expect(screen.getByTestId("impact-machines").textContent).toContain("INSP-01");
-    expect(screen.getByTestId("impact-assumptions").textContent).toContain("config/chapter/impact.yaml");
+    expect(screen.getByTestId("impact-assumptions").textContent).toContain("config/impact_study/impact.yaml");
     const call = h.calls.find((c) => pathOf(c) === "/impact");
     expect(call === undefined ? null : new URL(call.url).searchParams.get("machineId")).toBe("CNC-01");
   });

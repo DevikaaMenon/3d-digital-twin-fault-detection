@@ -1,4 +1,4 @@
-"""Pydantic models of ``config/chapter/*.yaml`` (no heavy imports)."""
+"""Pydantic models of ``config/impact_study/*.yaml`` (no heavy imports)."""
 
 from __future__ import annotations
 

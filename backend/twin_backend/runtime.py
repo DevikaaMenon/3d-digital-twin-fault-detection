@@ -76,7 +76,7 @@ class Runtime:
     plant: PlantConfig | None = None
     # the simulator's speed multiplier when the launcher started it (devstack); None = unknown
     simulation_speed: float | None = None
-    # chapter feature 3: impact estimate (None without config/impactview.yaml)
+    # impact view: impact estimate (None without config/impactview.yaml)
     impact: ImpactService | None = None
 
     @property

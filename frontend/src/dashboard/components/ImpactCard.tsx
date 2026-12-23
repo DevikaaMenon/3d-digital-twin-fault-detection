@@ -1,5 +1,5 @@
 /**
- * Impact view (chapter feature 3): shown on a machine's page while the model warns about it.
+ * Impact view: shown on a machine's page while the model warns about it.
  * An ESTIMATE of what an unplanned stop of the machine would do to the rest of the line, from
  * a fork of the running simulation under stated assumptions. It sends nothing to the machine.
  */

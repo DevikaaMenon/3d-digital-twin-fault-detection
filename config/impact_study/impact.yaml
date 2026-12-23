@@ -1,11 +1,11 @@
-# Chapter feature 2: downstream impact simulation. PRE-REGISTERED: this file (assumptions,
+# Impact study: downstream impact simulation. PRE-REGISTERED: this file (assumptions,
 # metrics, sweep ranges and the decision rule) is committed before the first impact run.
-# Any later change is a deviation and is listed in docs/chapter.md with its reason.
-# Built by: uv run poe chapter-impact, then uv run poe chapter-impact-report
+# Any later change is a deviation and is listed in docs/impact_study.md with its reason.
+# Built by: uv run poe impact-study, then uv run poe impact-study-report
 #
 # What is simulated. The E1 test runs of Line 1 (data/sim, 4 machines, buffers between them) are
 # regenerated from their seeds with the simulator. For each alarm policy the alarms that policy
-# raised on that run (feature 1, data/chapter/combined) trigger planned maintenance on the
+# raised on that run (feature 1, data/impact_study/combined) trigger planned maintenance on the
 # alarmed machine. Planned maintenance clears a developing fault. Every run is compared with
 # the same run under "none" (no early warning: faults trip, then unplanned repair) and with a
 # no-fault reference run (the same plan with every fault removed).
@@ -26,7 +26,7 @@
 #       addressed would have ended (original repair finished), or for `planned_s + rearm_s` if no
 #       fault was developing. Effects of the action on other machines' alarms are not modelled.
 label: "pre-registered assumptions; alarms post-hoc"
-combined_config: config/chapter/combined.yaml
+combined_config: config/impact_study/combined.yaml
 sim_dir: data/sim                     # manifest: scenario, simulator config, seeds, parts_produced
 line_config: config/line.yaml
 group: e1                             # feature 1 group whose test runs are re-simulated (Line 1)
@@ -75,6 +75,6 @@ metrics:
 decision: { benefit: ci_lo_gt_0, harm: ci_hi_lt_0 }
 
 workers: 0                            # 0 = all CPU cores minus one
-out_dir: data/chapter/impact
+out_dir: data/impact_study/impact
 report_dir: experiments/results
-report_name: chapter_impact
+report_name: impact_study

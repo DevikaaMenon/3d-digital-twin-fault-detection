@@ -1,4 +1,4 @@
-"""Schema for ``config/impactview.yaml``: the dashboard impact view (chapter feature 3)."""
+"""Schema for ``config/impactview.yaml``: the dashboard impact view."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from twin_common.config.loader import load_model, read_yaml
 
 
 class ImpactViewConfig(ConfigModel):
-    assumptions: Path = Field(description="the chapter impact config whose `base` gives the outage")
+    assumptions: Path = Field(description="the impact study config whose `base` gives the outage")
     tail_s: int = Field(ge=0, description="simulated after the outage ends")
     min_extra_s: int = Field(ge=1, description="extra starved / blocked seconds to list a machine")
     history_s: int = Field(ge=1)
@@ -20,7 +20,7 @@ class ImpactViewConfig(ConfigModel):
 
 
 class OutageAssumptions(BaseModel):
-    """The ``base`` keys of ``config/chapter/impact.yaml`` the view uses (others ignored)."""
+    """The ``base`` keys of ``config/impact_study/impact.yaml`` the view uses (others ignored)."""
 
     model_config = ConfigDict(extra="ignore", frozen=True)
 

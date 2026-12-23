@@ -1,4 +1,4 @@
-"""Chapter feature 1: GRU alone, autoencoder alone and combined, on E1 to E5 (post-hoc).
+"""Combined alarm evaluation: GRU alone, autoencoder alone and combined, on E1 to E5 (post-hoc).
 
 For every group (dataset), seed and test condition this computes the sustained alarm of each
 policy with the evaluated rule (``e5_eval.sustained_alarm``, the rule the live twin runs, see
@@ -16,7 +16,7 @@ the alarms Phase 9 stored, where those exist.
 
 Output per (group, seed): ``<out_dir>/<group>_seed<seed>.npz`` with per-run sums of every
 (condition, policy), the run ids, and the packed per-window alarms with the window identity
-(end time, run, machine), which feature 2 reads. Run: ``uv run poe chapter-combined``.
+(end time, run, machine), which feature 2 reads. Run: ``uv run poe combined-alarm``.
 """
 
 from __future__ import annotations
@@ -30,9 +30,9 @@ from typing import Any
 
 import numpy as np
 
-from twin_ml.chapter.config import CombinedConfig, load_combined_config
+from twin_ml.impact_study.config import CombinedConfig, load_combined_config
 
-DEFAULT_CONFIG = Path("config/chapter/combined.yaml")
+DEFAULT_CONFIG = Path("config/impact_study/combined.yaml")
 
 
 def outpath(cfg: CombinedConfig, root: Path, group: str, seed: int) -> Path:
@@ -149,7 +149,7 @@ def rungroup(cfg: CombinedConfig, root: Path, group: str, seed: int) -> dict[str
     sums: dict[str, run_sums.Sums] = {}
     checks: dict[str, Any] = {}
 
-    with tempfile.TemporaryDirectory(prefix="twin_chapter_") as tmps:
+    with tempfile.TemporaryDirectory(prefix="twin_impact_study_") as tmps:
         tmp = Path(tmps)
         sup: dict[str, Any] = {}
         for name in (cfg.supervised, cfg.reference):
@@ -226,7 +226,7 @@ def rungroup(cfg: CombinedConfig, root: Path, group: str, seed: int) -> dict[str
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(prog="python -m twin_ml.chapter.combined", description=__doc__)
+    p = argparse.ArgumentParser(prog="python -m twin_ml.impact_study.combined", description=__doc__)
     p.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     p.add_argument("--group", action="append", help="only these groups (repeatable)")
     p.add_argument("--seed", type=int, action="append", help="only these seeds (repeatable)")

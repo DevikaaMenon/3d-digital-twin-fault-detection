@@ -1,4 +1,4 @@
-"""Response of ``GET /impact`` (camelCase JSON; chapter feature 3)."""
+"""Response of ``GET /impact`` (camelCase JSON; impact view)."""
 
 from __future__ import annotations
 

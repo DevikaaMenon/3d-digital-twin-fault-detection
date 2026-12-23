@@ -1,23 +1,23 @@
 # LineTwin progress
 
-## Chapter features (built, 2026-12-22; branch `chapter-features`, [ADR 0034](adr/0034-chapter-features.md))
+## Impact study features (built, 2026-12-22; [ADR 0034](adr/0034-impact-study-features.md))
 
-Features for the book chapter on early warning of supply chain disruptions (feature freeze 2026-12-27). Method, commands and limits: [docs/chapter.md](chapter.md). Results are only in the generated reports.
+Combined alarm evaluation, downstream impact simulation and a dashboard impact view, for early warning of supply chain disruptions. Method, commands and limits: [docs/impact_study.md](impact_study.md). Results are only in the generated reports.
 
 **What was built**
 
-1. **Combined alarm evaluation, post-hoc** (`ml/twin_ml/chapter/combined.py`, `combinedreport.py`, `config/chapter/combined.yaml`):
+1. **Combined alarm evaluation, post-hoc** (`ml/twin_ml/impact_study/combined.py`, `combinedreport.py`, `config/impact_study/combined.yaml`):
    - GRU alone, autoencoder alone, combined (the live rule) and the threshold rule on E1 to E5;
    - miss rate, lead time and false alarms per hour;
    - 95 % CIs by run and the spread over 3 seeds;
    - paired differences, and a drift check against the stored Phase 9 alarms.
-   - Report: `experiments/results/chapter_combined_alarm.{md,json,png}`.
-2. **Downstream impact simulation** (`ml/twin_ml/chapter/impact.py`, `impactreport.py`):
-   - The assumptions, metrics and decision rule in `config/chapter/impact.yaml` were pre-registered (commit 227f468).
+   - Report: `experiments/results/combined_alarm.{md,json,png}`.
+2. **Downstream impact simulation** (`ml/twin_ml/impact_study/impact.py`, `impactreport.py`):
+   - The assumptions, metrics and decision rule in `config/impact_study/impact.yaml` were pre-registered (commit 227f468, where the file was `config/chapter/impact.yaml`).
    - The E1 test runs of Line 1 are regenerated and re-simulated under: no warning, threshold rule, GRU, combined.
    - Planned maintenance is the only action, and it is never taken after the lead time.
    - The sweep varies every assumption.
-   - Report: `experiments/results/chapter_impact.{md,json,png}`.
+   - Report: `experiments/results/impact_study.{md,json,png}`.
 3. **Impact view** (`GET /impact`, `backend/twin_backend/impact/`, `config/impactview.yaml`, `frontend/src/dashboard/components/ImpactCard.tsx`):
    - On a warned machine's page, an estimate from a fork of the running simulation: machines that would starve or block, and parts at risk.
    - It is always labelled as an estimate with its assumptions.
@@ -26,19 +26,19 @@ Features for the book chapter on early warning of supply chain disruptions (feat
 **How to run**
 
 ```
-uv run poe chapter-combined && uv run poe chapter-combined-report   # needs mlruns/ and data/ of Phases 7-9
-uv run poe chapter-impact && uv run poe chapter-impact-report       # needs data/chapter/combined from the step above
+uv run poe combined-alarm && uv run poe combined-alarm-report   # needs mlruns/ and data/ of Phases 7-9
+uv run poe impact-study && uv run poe impact-study-report       # needs data/impact_study/combined from the step above
 ```
 
 **Known limitations**
 
-See *Limits* in [docs/chapter.md](chapter.md). In short:
+See *Limits* in [docs/impact_study.md](impact_study.md). In short:
 - Feature 1 is post-hoc.
 - Feature 2 is a one-line, open-loop simulation under stated assumptions, with planned maintenance only.
 - The autoencoder is refitted from its seed, with a few windows differing from Phase 9 (the counts are in the report).
 - The impact view needs a simulation source.
 
-**Deviations:** listed in [docs/chapter.md](chapter.md).
+**Deviations:** listed in [docs/impact_study.md](impact_study.md).
 
 ## Three production lines (done, 2026-12-09; branch `three-lines`, [ADR 0033](adr/0033-multi-line-plant.md))
 

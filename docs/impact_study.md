@@ -1,6 +1,6 @@
-# Chapter features: how they work and how to reproduce them
+# Impact study features: how they work and how to reproduce them
 
-This is the technical record of the features added for the book chapter (branch `chapter-features`, feature freeze 27 December 2026). It describes method, inputs and commands. It contains no results: every number lives in a generated file under `experiments/results/`.
+This is the technical record of the combined alarm evaluation, the downstream impact study and the dashboard impact view. It describes method, inputs and commands. It contains no results: every number lives in a generated file under `experiments/results/`.
 
 ## Inputs
 
@@ -26,7 +26,7 @@ mklink /J C:\dev\linetwin <repository root>
 - **Combined:** the GRU alarm OR the autoencoder alarm.
 - **Threshold:** the static threshold rule, kept as a reference. It is also an input to feature 2.
 
-**Conditions** (`config/chapter/combined.yaml`):
+**Conditions** (`config/impact_study/combined.yaml`):
 
 | Experiment | Condition | Models |
 |---|---|---|
@@ -51,13 +51,13 @@ mklink /J C:\dev\linetwin <repository root>
 **Reproduce.**
 
 ```
-uv run poe chapter-combined           # data/chapter/combined/<group>_seed<s>.npz
-uv run poe chapter-combined-report    # experiments/results/chapter_combined_alarm.{md,json,png}
+uv run poe combined-alarm           # data/impact_study/combined/<group>_seed<s>.npz
+uv run poe combined-alarm-report    # experiments/results/combined_alarm.{md,json,png}
 ```
 
 ## Feature 2: downstream impact simulation
 
-**Pre-registration.** `config/chapter/impact.yaml` holds the assumptions A1 to A6, the metrics, the sweep ranges and the benefit/harm rule. It was committed in 227f468 before the first impact run. Any later change to it is listed under *Deviations* below.
+**Pre-registration.** `config/impact_study/impact.yaml` holds the assumptions A1 to A6, the metrics, the sweep ranges and the benefit/harm rule. It was committed in 227f468 before the first impact run, at its old path `config/chapter/impact.yaml`. Any later change to it is listed under *Deviations* below.
 
 **Method.**
 
@@ -73,8 +73,8 @@ uv run poe chapter-combined-report    # experiments/results/chapter_combined_ala
 **Reproduce.**
 
 ```
-uv run poe chapter-impact             # data/chapter/impact/rows.jsonl (+ .meta.json)
-uv run poe chapter-impact-report      # experiments/results/chapter_impact.{md,json,png}
+uv run poe impact-study             # data/impact_study/impact/rows.jsonl (+ .meta.json)
+uv run poe impact-study-report      # experiments/results/impact_study.{md,json,png}
 ```
 
 ## Feature 3: impact view in the dashboard
@@ -89,28 +89,28 @@ When the model warns about a machine (an active `predicted_warning`, `predicted_
 **How it is computed.** The dashboard calls `GET /impact?machineId=...`, which forks the running simulation (the what-if fork, ADR 0031):
 
 - One copy runs unchanged.
-- The other has the machine taken out of service for the assumed unplanned outage: the mean of `repair_delay_s` plus `repair_s` from the `base` of `config/chapter/impact.yaml`.
+- The other has the machine taken out of service for the assumed unplanned outage: the mean of `repair_delay_s` plus `repair_s` from the `base` of `config/impact_study/impact.yaml`.
 - Both run `outage + tail_s` seconds (`config/impactview.yaml`).
 - Output at risk is the difference in parts made by the line. A machine is listed when it is starved or blocked at least `min_extra_s` longer than in the unchanged copy.
 - Nothing is sent to the machine.
 
 **Where it is available.** Only for sources that can fork a simulation (mock server, MQTT simulator). File replay (minimal mode) answers 409, and the card says it is not available for this source. Replay mode shows no estimate.
 
-**Reproduce.** Run `uv run poe demo` (or `dev` with the mock source), wait for a model warning, and open the warned machine's page. Tests: `tests/test_chapter_impact_view.py` and `frontend/src/dashboard/impact.test.tsx`.
+**Reproduce.** Run `uv run poe demo` (or `dev` with the mock source), wait for a model warning, and open the warned machine's page. Tests: `tests/test_impact_view.py` and `frontend/src/dashboard/impact.test.tsx`.
 
 ## Run log
 
 | Date | What | Notes |
 |---|---|---|
-| 2026-12-22 | Pre-registration commit of `config/chapter/impact.yaml` (227f468) | before any impact run |
-| 2026-12-22 | `chapter-combined`, all groups and seeds | agreement with the stored Phase 9 alarms: section *Checks* of `experiments/results/chapter_combined_alarm.md` |
-| 2026-12-22 | `chapter-impact` (run counts and time: `data/chapter/impact/rows.meta.json`) | the run aborts unless every regenerated run reproduces its stored parts count |
+| 2026-12-22 | Pre-registration commit of `config/chapter/impact.yaml` (227f468; now `config/impact_study/impact.yaml`) | before any impact run |
+| 2026-12-22 | `combined-alarm`, all groups and seeds | agreement with the stored Phase 9 alarms: section *Checks* of `experiments/results/combined_alarm.md` |
+| 2026-12-22 | `impact-study` (run counts and time: `data/impact_study/impact/rows.meta.json`) | the run aborts unless every regenerated run reproduces its stored parts count |
 
 ## Deviations from the plan or the pre-registration
 
-- **`config/chapter/impact.yaml` is unchanged since its pre-registration commit.**
+- **`config/impact_study/impact.yaml`: no assumption, metric, sweep range or decision rule has changed since its pre-registration commit (227f468).** On 2026-12-23 the file was moved from `config/chapter/impact.yaml` and renamed neutrally: its header comments and three path values (`combined_config`, `out_dir`, `report_name`) changed. Compare with `git diff 227f468:config/chapter/impact.yaml config/impact_study/impact.yaml`.
 - **Feature 1 was planned to reuse the stored Phase 9 alarms.** It recomputes them instead, because E2 and E3 have no stored alarms and the fitted autoencoders were not stored. The recomputation is checked against the stored alarms wherever they exist.
-- **`detector_study` was added to `config/chapter/combined.yaml` after the first smoke run.** It names where Phase 9 stored the autoencoder alarms of each group. It only changes the drift check, not any metric.
+- **`detector_study` was added to `config/impact_study/combined.yaml` after the first smoke run.** It names where Phase 9 stored the autoencoder alarms of each group. It only changes the drift check, not any metric.
 
 ## Limits (what the results do not show)
 

@@ -187,7 +187,7 @@ export interface paths {
         };
         /**
          * Impact estimate of an unplanned stop of one machine (simulation only)
-         * @description An ESTIMATE from simulation assumptions, not a forecast. Forks the simulation behind the active source: one copy unchanged, one with the machine out of service for the assumed unplanned outage (mean repair delay + repair, `config/chapter/impact.yaml`). Returns the parts the line would not make within the horizon and the machines that would be starved or blocked. Nothing is sent to the machine.
+         * @description An ESTIMATE from simulation assumptions, not a forecast. Forks the simulation behind the active source: one copy unchanged, one with the machine out of service for the assumed unplanned outage (mean repair delay + repair, `config/impact_study/impact.yaml`). Returns the parts the line would not make within the horizon and the machines that would be starved or blocked. Nothing is sent to the machine.
          */
         get: operations["impact_impact_get"];
         put?: never;

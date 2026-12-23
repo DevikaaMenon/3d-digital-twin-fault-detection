@@ -1,4 +1,4 @@
-"""Chapter feature 2: the impact simulation rules on a synthetic scenario (no stored data)."""
+"""Impact study: the impact simulation rules on a synthetic scenario (no stored data)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 
 from twin_common.config.loader import read_yaml
-from twin_ml.chapter.impact import (
+from twin_ml.impact_study.impact import (
     Assumptions,
     Case,
     load_impact_config,
@@ -61,7 +61,7 @@ def none() -> object:
 
 
 def test_repo_config_is_valid_and_sweeps_every_assumption() -> None:
-    cfg = load_impact_config(ROOT / "config/chapter/impact.yaml")
+    cfg = load_impact_config(ROOT / "config/impact_study/impact.yaml")
     assert set(cfg.sweep) == {
         "prep_s",
         "planned_s",

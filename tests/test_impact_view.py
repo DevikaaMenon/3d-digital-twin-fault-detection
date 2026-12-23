@@ -1,6 +1,6 @@
-"""Chapter feature 3: impact estimate of an unplanned stop (GET /impact).
+"""Impact estimate of an unplanned stop (GET /impact).
 
-* unit: the outage comes from the chapter assumptions; machines are listed by extra starved /
+* unit: the outage comes from the impact study assumptions; machines are listed by extra starved /
   blocked time; parts at risk = unchanged minus changed copy; a source without forks is refused;
 * end to end: a simulated line behind the mock machine server, ``GET /impact`` forks it and
   reports the machines that starve / block and the parts at risk, labelled as an estimate;
@@ -85,7 +85,7 @@ class FakeManager:
 
 def service(manager: Any) -> ImpactService:
     cfg = load_impactview_config(CONFIG / "impactview.yaml")
-    outage = load_outage(CONFIG / "chapter" / "impact.yaml")
+    outage = load_outage(CONFIG / "impact_study" / "impact.yaml")
     plant = PlantConfig.single(load_line_config(CONFIG / "line.yaml"))
     return ImpactService(cfg, outage, plant, manager)
 
@@ -116,7 +116,7 @@ def result(n: int = 100, starve_from: int = 30) -> WhatIfSimResult:
 
 
 def test_outage_is_mean_repair_delay_plus_repair() -> None:
-    o = load_outage(CONFIG / "chapter" / "impact.yaml")
+    o = load_outage(CONFIG / "impact_study" / "impact.yaml")
     lo, hi = o.repair_delay_s
     assert o.outage_s == round((lo + hi) / 2 + o.repair_s)
 
@@ -179,7 +179,7 @@ async def test_impact_end_to_end(sources_cfg: SourcesConfig, tmp_path: Path) -> 
         assert effects.get("CNV-01") == "BLOCKED"
         assert "CNC-01" not in effects
         assert "Estimate" in est["label"]
-        assert est["assumptions"] == "config/chapter/impact.yaml"
+        assert est["assumptions"] == "config/impact_study/impact.yaml"
         # an estimate only: nothing sent, the machine still runs
         assert (await s.http.get("/commands")).json()["commands"] == before
         ms = {m["machineId"]: m for m in (await s.http.get("/machines")).json()["machines"]}

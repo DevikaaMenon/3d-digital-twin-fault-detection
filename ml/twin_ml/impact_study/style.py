@@ -1,4 +1,4 @@
-"""Plot style of the chapter figures: fixed categorical order, recessive axes."""
+"""Plot style of the impact study figures: fixed categorical order, recessive axes."""
 
 from __future__ import annotations
 

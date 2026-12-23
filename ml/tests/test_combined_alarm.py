@@ -1,4 +1,4 @@
-"""Chapter feature 1: config, pooling over seeds, npz reading, report formatting (no data)."""
+"""Combined alarm evaluation: config, seed pooling, npz reading, report formatting (no data)."""
 
 from __future__ import annotations
 
@@ -9,15 +9,15 @@ import numpy as np
 import pytest
 
 from twin_common.config.loader import ConfigError
-from twin_ml.chapter import combinedreport as rep
-from twin_ml.chapter.config import CombinedConfig, load_combined_config
 from twin_ml.evaluate import run_sums
+from twin_ml.impact_study import combinedreport as rep
+from twin_ml.impact_study.config import CombinedConfig, load_combined_config
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 def test_repo_config_loads_and_maps_e1_to_e5() -> None:
-    cfg = load_combined_config(ROOT / "config/chapter/combined.yaml")
+    cfg = load_combined_config(ROOT / "config/impact_study/combined.yaml")
     exps = cfg.experiments()
     assert list(exps) == ["E1", "E2", "E3", "E4", "E5"]
     assert exps["E4"][0] == "e4"
@@ -31,7 +31,7 @@ def test_live_rule_settings_match_deployment() -> None:
     """The evaluated percentile and horizon are the ones the live twin runs."""
     import yaml
 
-    cfg = load_combined_config(ROOT / "config/chapter/combined.yaml")
+    cfg = load_combined_config(ROOT / "config/impact_study/combined.yaml")
     e5 = yaml.safe_load((ROOT / "config/models/e5.yaml").read_text("utf-8"))
     inf = yaml.safe_load((ROOT / "config/inference.yaml").read_text("utf-8"))
     assert cfg.percentile == e5["anomaly"]["primary_percentile"]
@@ -40,7 +40,7 @@ def test_live_rule_settings_match_deployment() -> None:
 
 
 def test_unknown_policy_rejected(tmp_path: Path) -> None:
-    raw = (ROOT / "config/chapter/combined.yaml").read_text("utf-8")
+    raw = (ROOT / "config/impact_study/combined.yaml").read_text("utf-8")
     bad = tmp_path / "c.yaml"
     bad.write_text(raw.replace("policies: [gru,", "policies: [magic, gru,"), "utf-8")
     with pytest.raises(ConfigError):

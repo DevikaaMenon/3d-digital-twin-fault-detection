@@ -1,7 +1,7 @@
-"""Chapter feature 2: downstream impact of early warning on one line (simulation).
+"""Impact study: downstream impact of early warning on one line (simulation).
 
-Every assumption is in ``config/chapter/impact.yaml`` (pre-registered; read its header). In short:
-the E1 test runs of Line 1 are regenerated from their seeds. Under each alarm policy, the
+Every assumption is in ``config/impact_study/impact.yaml`` (pre-registered; read its header).
+In short: the E1 test runs of Line 1 are regenerated from their seeds. Under each alarm policy, the
 policy's alarms on that run (feature 1) trigger planned maintenance of the alarmed machine,
 ``prep_s`` after the alarm, unless the machine has already tripped (then the warning came too
 late and nothing is done). The run is compared with "none" (no early warning) and with a
@@ -10,7 +10,7 @@ no-fault reference run.
 Two passes per assumption set: first "none" (it also gives each machine's original fault
 episodes, which the open-loop alarm rule A6 needs), then every alarm policy. Runs are
 independent and are simulated in a process pool. Output: ``<out_dir>/rows.jsonl``, one row
-per simulated (run, policy, condition, seed, assumption set). Run: ``uv run poe chapter-impact``.
+per simulated (run, policy, condition, seed, assumption set). Run: ``uv run poe impact-study``.
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ from pydantic import Field, model_validator
 from twin_common.config.line import ConfigModel
 from twin_common.config.loader import load_model
 
-DEFAULT_CONFIG = Path("config/chapter/impact.yaml")
+DEFAULT_CONFIG = Path("config/impact_study/impact.yaml")
 POLICIES = ("none", "threshold", "gru", "combined", "autoencoder")
 SEEDLESS = ("none", "threshold")  # alarms do not depend on the model seed
 PARAMS = ("prep_s", "planned_s", "rearm_s", "repair_delay_s", "repair_s", "jam_clear_s")
@@ -390,8 +390,8 @@ def pool(tasks: list[Task], workers: int) -> list[dict[str, Any]]:
 
 def run(cfg: ImpactConfig, root: Path, smoke: int | None = None) -> Path:
     """Simulate everything; returns the rows file."""
-    from twin_ml.chapter.combined import outpath
-    from twin_ml.chapter.config import load_combined_config
+    from twin_ml.impact_study.combined import outpath
+    from twin_ml.impact_study.config import load_combined_config
 
     started = time.perf_counter()
     ccfg = load_combined_config(root / cfg.combined_config)
@@ -481,7 +481,7 @@ def run(cfg: ImpactConfig, root: Path, smoke: int | None = None) -> Path:
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(prog="python -m twin_ml.chapter.impact", description=__doc__)
+    p = argparse.ArgumentParser(prog="python -m twin_ml.impact_study.impact", description=__doc__)
     p.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     p.add_argument("--smoke", type=int, help="only the first N runs (pipeline check, not a result)")
     args = p.parse_args(argv)

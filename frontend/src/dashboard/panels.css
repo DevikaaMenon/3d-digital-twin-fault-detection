@@ -1099,7 +1099,7 @@ details.about li + li {
   padding-right: 6px;
 }
 
-/* Impact view (chapter feature 3): an estimate, so it is framed and labelled as one. */
+/* Impact view: an estimate, so it is framed and labelled as one. */
 .impact-card {
   border: 1px dashed var(--warn, #b7791f);
   border-radius: 12px;

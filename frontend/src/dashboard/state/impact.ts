@@ -1,9 +1,9 @@
 /**
- * Impact view (chapter feature 3): pure helpers, unit tested.
+ * Impact view: pure helpers, unit tested.
  *
  * When the model warns about a machine, the dashboard asks the backend for an ESTIMATE of what an
  * unplanned stop of that machine would do to the rest of the line (`GET /impact`). The backend
- * forks the running simulation; the outage length comes from the chapter's stated assumptions.
+ * forks the running simulation; the outage length comes from the impact study's stated assumptions.
  * Everything shown is labelled as an estimate from simulation assumptions.
  */
 import type { Alert, ImpactEstimate, ImpactMachine } from "../../api/types.ts";

@@ -1,11 +1,12 @@
-"""Impact estimate of an unplanned stop of one machine (chapter feature 3, ``GET /impact``).
+"""Impact estimate of an unplanned stop of one machine (impact view, ``GET /impact``).
 
 The backend forks the simulation behind the active source (the what-if fork, ADR 0031): one copy
 runs unchanged, the other has the machine taken out of service now for the assumed unplanned
 outage (``SCHEDULE_MAINTENANCE`` for ``outage_s``; the outage is the mean repair delay plus the
-repair time of the pre-registered chapter assumptions, ``config/chapter/impact.yaml``). Both run
-``outage_s + tail_s`` seconds. The estimate is the difference between the copies: parts that
-leave the machine's line, and the extra seconds each other machine spends STARVED or BLOCKED.
+repair time of the pre-registered impact study assumptions,
+``config/impact_study/impact.yaml``). Both run ``outage_s + tail_s`` seconds. The estimate is
+the difference between the copies: parts that leave the machine's line, and the extra seconds
+each other machine spends STARVED or BLOCKED.
 
 It is an estimate from simulation assumptions, never a forecast: the response carries the
 label and the assumptions. Nothing is sent to the machine, published or stored.

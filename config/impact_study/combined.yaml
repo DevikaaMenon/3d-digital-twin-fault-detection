@@ -1,5 +1,5 @@
-# Chapter feature 1: combined alarm evaluation (post-hoc; see docs/chapter.md).
-# Built by: uv run poe chapter-combined, then uv run poe chapter-combined-report
+# Combined alarm evaluation (post-hoc; see docs/impact_study.md).
+# Built by: uv run poe combined-alarm, then uv run poe combined-alarm-report
 #
 # The live alarm rule (backend/twin_backend/inference/alarms.py, ADR 0030):
 #   supervised alarm  = uncalibrated argmax at the primary horizon is WARNING or FAULT,
@@ -45,6 +45,6 @@ groups:
 policies: [gru, autoencoder, combined, threshold]
 metrics: [miss_rate, lead_mean_s, rel_lead_mean_s, false_alarms_per_h]
 
-out_dir: data/chapter/combined          # per-run sums and alarm arrays (gitignored, regenerable)
+out_dir: data/impact_study/combined          # per-run sums and alarm arrays (gitignored, regenerable)
 report_dir: experiments/results
-report_name: chapter_combined_alarm
+report_name: combined_alarm

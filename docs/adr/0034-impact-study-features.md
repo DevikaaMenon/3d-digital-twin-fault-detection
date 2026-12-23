@@ -1,12 +1,12 @@
-# ADR 0034: Chapter features: combined alarm evaluation, downstream impact simulation, impact view
+# ADR 0034: Impact study features: combined alarm evaluation, downstream impact simulation, impact view
 
 - **Status:** Accepted (2026-12-22)
 - **Date:** 2026-12-22
-- **Scope:** new `ml/twin_ml/chapter/` package, `config/chapter/`, `config/impactview.yaml`; backend `GET /impact`; an additive field on the what-if simulator result; one dashboard card. No retraining, no new threshold, and no change to any existing result.
+- **Scope:** new `ml/twin_ml/impact_study/` package, `config/impact_study/`, `config/impactview.yaml`; backend `GET /impact`; an additive field on the what-if simulator result; one dashboard card. No retraining, no new threshold, and no change to any existing result.
 
 ## Context
 
-A book chapter on early warning of supply chain disruptions needs three things the project did not have:
+Studying early warning of supply chain disruptions needs three things the project did not have:
 
 - the live alarm rule (GRU OR autoencoder) evaluated on E1 to E5;
 - an estimate of what early warning is worth downstream (output lost, starved and blocked time);
@@ -28,9 +28,9 @@ Constraints:
    - The GRU is restored from its finished training run and checked against its stored predictions.
    - The autoencoder is refitted from its fixed seed, because Phase 9 did not store the fitted model and E2 and E3 need scores on new inputs.
    - Wherever Phase 9 stored alarms for the same windows, the recomputed alarms are compared with them. The report states how many windows differ and gives the metrics computed from the stored alarms side by side.
-   - All results are labelled post-hoc and written to new files (`chapter_combined_alarm.*`).
+   - All results are labelled post-hoc and written to new files (`combined_alarm.*`).
 2. **Feature 2 is pre-registered and simulated, open loop.**
-   - `config/chapter/impact.yaml` holds the assumptions, metrics, sweep and decision rule. It was committed (227f468) before the first run.
+   - `config/impact_study/impact.yaml` holds the assumptions, metrics, sweep and decision rule. It was committed (227f468, at its old path `config/chapter/impact.yaml`) before the first run.
    - The E1 test runs are regenerated from their seeds. Each regenerated run must reproduce the stored parts count, or the run aborts.
    - A policy's alarm onsets (feature 1) trigger planned maintenance `prep_s` later.
    - The action is dropped if the machine has already tripped, so no action starts after the measured lead time.
