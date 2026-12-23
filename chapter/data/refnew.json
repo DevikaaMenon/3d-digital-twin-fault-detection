@@ -1,0 +1,241 @@
+{
+ "breiman": {
+  "doi": "10.1023/A:1010933404324",
+  "title": "Random Forests",
+  "authors": [
+   "Leo Breiman"
+  ],
+  "editors": [],
+  "year": 2001,
+  "venue": "Machine Learning",
+  "publisher": "Springer Science and Business Media LLC",
+  "volume": "45",
+  "issue": "1",
+  "pages": "5-32",
+  "type": "journal-article"
+ },
+ "chen": {
+  "doi": "10.1145/2939672.2939785",
+  "title": "XGBoost",
+  "authors": [
+   "Tianqi Chen",
+   "Carlos Guestrin"
+  ],
+  "editors": [],
+  "year": 2016,
+  "venue": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+  "publisher": "ACM",
+  "volume": null,
+  "issue": null,
+  "pages": "785-794",
+  "type": "proceedings-article"
+ },
+ "hochreiter": {
+  "doi": "10.1162/neco.1997.9.8.1735",
+  "title": "Long Short-Term Memory",
+  "authors": [
+   "Sepp Hochreiter",
+   "Jürgen Schmidhuber"
+  ],
+  "editors": [],
+  "year": 1997,
+  "venue": "Neural Computation",
+  "publisher": "MIT Press",
+  "volume": "9",
+  "issue": "8",
+  "pages": "1735-1780",
+  "type": "journal-article"
+ },
+ "cho": {
+  "doi": "10.3115/v1/D14-1179",
+  "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+  "authors": [
+   "Kyunghyun Cho",
+   "Bart van Merrienboer",
+   "Caglar Gulcehre",
+   "Dzmitry Bahdanau",
+   "Fethi Bougares",
+   "Holger Schwenk",
+   "Yoshua Bengio"
+  ],
+  "editors": [],
+  "year": 2014,
+  "venue": "Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+  "publisher": "Association for Computational Linguistics",
+  "volume": null,
+  "issue": null,
+  "pages": "1724-1734",
+  "type": "proceedings-article"
+ },
+ "sadinle": {
+  "doi": "10.1080/01621459.2017.1395341",
+  "title": "Least Ambiguous Set-Valued Classifiers With Bounded Error Levels",
+  "authors": [
+   "Mauricio Sadinle",
+   "Jing Lei",
+   "Larry Wasserman"
+  ],
+  "editors": [],
+  "year": 2018,
+  "venue": "Journal of the American Statistical Association",
+  "publisher": "Informa UK Limited",
+  "volume": "114",
+  "issue": "525",
+  "pages": "223-234",
+  "type": "journal-article"
+ },
+ "vovk": {
+  "doi": "10.1007/b106715",
+  "title": "Algorithmic Learning in a Random World",
+  "authors": [],
+  "editors": [],
+  "year": 2005,
+  "venue": "",
+  "publisher": "Springer-Verlag",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "type": "book"
+ },
+ "zadrozny": {
+  "doi": "10.1145/775047.775151",
+  "title": "Transforming classifier scores into accurate multiclass probability estimates",
+  "authors": [
+   "Bianca Zadrozny",
+   "Charles Elkan"
+  ],
+  "editors": [],
+  "year": 2002,
+  "venue": "Proceedings of the eighth ACM SIGKDD international conference on Knowledge discovery and data mining",
+  "publisher": "ACM",
+  "volume": null,
+  "issue": null,
+  "pages": "694-699",
+  "type": "proceedings-article"
+ },
+ "sakurada": {
+  "doi": "10.1145/2689746.2689747",
+  "title": "Anomaly Detection Using Autoencoders with Nonlinear Dimensionality Reduction",
+  "authors": [
+   "Mayu Sakurada",
+   "Takehisa Yairi"
+  ],
+  "editors": [],
+  "year": 2014,
+  "venue": "Proceedings of the MLSDA 2014 2nd Workshop on Machine Learning for Sensory Data Analysis",
+  "publisher": "ACM",
+  "volume": null,
+  "issue": null,
+  "pages": "4-11",
+  "type": "proceedings-article"
+ },
+ "clopper": {
+  "doi": "10.1093/biomet/26.4.404",
+  "title": "THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL",
+  "authors": [
+   "C. J. CLOPPER",
+   "E. S. PEARSON"
+  ],
+  "editors": [],
+  "year": 1934,
+  "venue": "Biometrika",
+  "publisher": "Oxford University Press (OUP)",
+  "volume": "26",
+  "issue": "4",
+  "pages": "404-413",
+  "type": "journal-article"
+ },
+ "efron": {
+  "doi": "10.1214/aos/1176344552",
+  "title": "Bootstrap Methods: Another Look at the Jackknife",
+  "authors": [
+   "B. Efron"
+  ],
+  "editors": [],
+  "year": 1979,
+  "venue": "The Annals of Statistics",
+  "publisher": "Institute of Mathematical Statistics",
+  "volume": "7",
+  "issue": "1",
+  "pages": "1-26",
+  "type": "journal-article"
+ },
+ "davari": {
+  "doi": "10.1109/DSAA53316.2021.9564181",
+  "title": "Predictive maintenance based on anomaly detection using deep learning for air production unit in the railway industry",
+  "authors": [
+   "Narjes Davari",
+   "Bruno Veloso",
+   "Rita P. Ribeiro",
+   "Pedro Mota Pereira",
+   "Joao Gama"
+  ],
+  "editors": [],
+  "year": 2021,
+  "venue": "2021 IEEE 8th International Conference on Data Science and Advanced Analytics (DSAA)",
+  "publisher": "IEEE",
+  "volume": null,
+  "issue": null,
+  "pages": "1-10",
+  "type": "proceedings-article"
+ },
+ "ivanovdolgui": {
+  "doi": "10.1080/09537287.2020.1768450",
+  "title": "A digital supply chain twin for managing the disruption risks and resilience in the era of Industry 4.0",
+  "authors": [
+   "Dmitry Ivanov",
+   "Alexandre Dolgui"
+  ],
+  "editors": [],
+  "year": 2020,
+  "venue": "Production Planning &amp; Control",
+  "publisher": "Informa UK Limited",
+  "volume": "32",
+  "issue": "9",
+  "pages": "775-788",
+  "type": "journal-article"
+ },
+ "ivanovripple": {
+  "doi": "10.1080/00207543.2018.1488086",
+  "title": "The impact of digital technology and Industry 4.0 on the ripple effect and supply chain risk analytics",
+  "authors": [
+   "Dmitry Ivanov",
+   "Alexandre Dolgui",
+   "Boris Sokolov"
+  ],
+  "editors": [],
+  "year": 2018,
+  "venue": "International Journal of Production Research",
+  "publisher": "Informa UK Limited",
+  "volume": "57",
+  "issue": "3",
+  "pages": "829-846",
+  "type": "journal-article"
+ },
+ "hendricks": {
+  "doi": "10.1111/j.1937-5956.2005.tb00008.x",
+  "title": "An Empirical Analysis of the Effect of Supply Chain Disruptions on Long‐Run Stock Price Performance and Equity Risk of the Firm",
+  "authors": [
+   "Kevin B. Hendricks",
+   "Vinod R. Singhal"
+  ],
+  "editors": [],
+  "year": 2005,
+  "venue": "Production and Operations Management",
+  "publisher": "SAGE Publications",
+  "volume": "14",
+  "issue": "1",
+  "pages": "35-52",
+  "type": "journal-article"
+ },
+ "metropt3": {
+  "doi": "10.24432/C5VW3R",
+  "title": "MetroPT-3 Dataset",
+  "authors": [
+   "Narjes Davari, Bruno Veloso"
+  ],
+  "year": 2021,
+  "publisher": "UCI Machine Learning Repository",
+  "type": "Dataset"
+ }
+}

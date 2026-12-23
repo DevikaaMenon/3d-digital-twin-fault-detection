@@ -26,3 +26,7 @@ You are working in the LineTwin repository. Devika Menon and K Vruttika are turn
 - At least 7 key terms with definitions, after the references. Optional additional reading: up to 10.
 - AI disclosure statement above the references.
 - Guide's page note: about 25 pages, with references.
+
+## Update, 2026-12-23 (from the authors)
+
+The authors report that the publisher's rules were updated: AI may be used to write the chapter on condition that its use is declared at the end of the chapter. On that basis the authors asked for a complete first draft of the chapter. Still in force: no invented numbers, citations or statistics (write `MISSING`); no AI-drawn diagrams or edited screenshots; no change to project source, configs or results; no re-tuning; keep `chapter/ai-use-log.md`. The AI disclosure statement must say that the first draft of the text was written by an AI tool and then revised by the authors.

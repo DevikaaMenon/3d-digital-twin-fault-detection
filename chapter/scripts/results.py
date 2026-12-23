@@ -251,8 +251,12 @@ def realdata() -> None:
                     "seed": seed,
                     "warned": sum(1 for x in ev if x["warned"] == "yes"),
                     "evaluable": sum(1 for x in ev if x["warned"] in ("yes", "no")),
-                    "chance_expected": num(s.get("chance_expected")),
-                    "false_alarms_per_day": num(s.get("false_alarms_per_day")),
+                    "warned_saved": num(s["points"]["warned_count"]),
+                    "evaluable_saved": num(s["points"]["evaluable"]),
+                    "chance_expected": num(s["points"]["chance_expected"]),
+                    "chance_p": num(s["points"]["chance_p"]),
+                    "false_alarms_per_day": num(s["points"]["false_alarms_per_day"]),
+                    "lead_mean_h": num(s["points"]["lead_mean_h"]),
                 }
             )
     writecsv(

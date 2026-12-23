@@ -1,9 +1,9 @@
-dataset,method,seed,warned,evaluable,chance_expected,false_alarms_per_day
-"MetroPT-3 (metro train compressor, real)",autoencoder,0,3,4,,
-"MetroPT-3 (metro train compressor, real)",autoencoder,1,1,4,,
-"MetroPT-3 (metro train compressor, real)",autoencoder,2,3,4,,
-"MetroPT-3 (metro train compressor, real)",iforest,0,0,4,,
-"MetroPT-3 (metro train compressor, real)",iforest,1,0,4,,
-"MetroPT-3 (metro train compressor, real)",iforest,2,0,4,,
-"MetroPT-3 (metro train compressor, real)",threshold,0,2,4,,
-"MetroPT-3 (metro train compressor, real)",zscore,0,2,4,,
+dataset,method,seed,warned,evaluable,warned_saved,evaluable_saved,chance_expected,chance_p,false_alarms_per_day,lead_mean_h
+"MetroPT-3 (metro train compressor, real)",autoencoder,0,3,4,3.0,4.0,1.01433,0.253581,0.805023,2.05
+"MetroPT-3 (metro train compressor, real)",autoencoder,1,1,4,1.0,4.0,1.05775,0.264438,0.863927,6.0
+"MetroPT-3 (metro train compressor, real)",autoencoder,2,3,4,3.0,4.0,0.841902,0.210476,0.569407,2.05556
+"MetroPT-3 (metro train compressor, real)",iforest,0,0,4,0.0,4.0,0.0993468,0.0248367,0.0981736,
+"MetroPT-3 (metro train compressor, real)",iforest,1,0,4,0.0,4.0,0.060273,0.0150682,0.0589041,
+"MetroPT-3 (metro train compressor, real)",iforest,2,0,4,0.0,4.0,0.0610522,0.0152631,0.0589041,
+"MetroPT-3 (metro train compressor, real)",threshold,0,2,4,2.0,4.0,0.605917,0.151479,0.294521,3.40833
+"MetroPT-3 (metro train compressor, real)",zscore,0,2,4,2.0,4.0,0.977425,0.244356,0.952284,0.0916667
