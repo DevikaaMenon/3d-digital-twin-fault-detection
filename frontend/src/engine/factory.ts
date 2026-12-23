@@ -15,7 +15,10 @@
 import {
   Color,
   DataTexture,
+  ExtrudeGeometry,
   FrontSide,
+  LinearMipmapLinearFilter,
+  Shape,
   Group,
   InstancedMesh,
   Matrix4,
@@ -92,6 +95,9 @@ export function seededRandom(seed: number): () => number {
   };
 }
 
+/** Light-grey insulated cladding, the colour `wallLift` mixes the walls towards. */
+const WALL_CLADDING = 0xa9aca9;
+
 /** Wall colour: the floor colour mixed towards the background (0 = floor, 1 = background). */
 export function wallColor(floor: number, background: number, tone: number): number {
   return new Color(floor).lerp(new Color(background), Math.min(1, Math.max(0, tone))).getHex();
@@ -113,8 +119,8 @@ function luminance(color: number): number {
 /**
  * Turn a machine model into a decorative copy: every material becomes a neutral grey (light parts
  * light, dark parts dark, between `dark` and `light`, then faded towards the floor by `fade`), no
- * glow; every mesh is unpickable, casts no shadow and loses its config-part tag, so nothing can
- * treat it as a real machine.
+ * glow and no textures; every mesh is unpickable, casts no shadow and loses its config-part tag,
+ * so nothing can treat it as a real machine.
  */
 export function greyOut(model: GhostModel, tone: { dark: number; light: number; floor: number; fade: number }): void {
   for (const mat of model.materials) {
@@ -122,6 +128,12 @@ export function greyOut(model: GhostModel, tone: { dark: number; light: number; 
     mat.color.setHex(grey);
     mat.emissive.setHex(0x000000);
     mat.emissiveIntensity = 0;
+    // plain grey: no paint or brushed-steel texture on a background copy (cheaper to draw)
+    if (mat.map !== null || mat.roughnessMap !== null) {
+      mat.map = null;
+      mat.roughnessMap = null;
+      mat.needsUpdate = true;
+    }
   }
   model.root.traverse((o) => {
     o.userData.noPick = true;
@@ -133,47 +145,142 @@ export function greyOut(model: GhostModel, tone: { dark: number; light: number; 
   });
 }
 
-/**
- * One concrete slab as a greyscale texture (multiplied with the floor colour): fine grain, a few
- * soft blotches, and darker joint lines along two edges, so a repeat draws the expansion joints.
- */
-export function makeConcreteTexture(tracker: ResourceTracker, seed: number, size = 128): DataTexture {
-  const rnd = seededRandom(seed);
-  // low-frequency blotches: a coarse random grid, bilinearly sampled
-  const g = 8;
-  const coarse = Array.from({ length: (g + 1) * (g + 1) }, () => rnd());
-  const sample = (u: number, v: number): number => {
+/** Smooth value noise on a g x g grid that wraps, so the texture tiles without seams. */
+function valueNoise(rnd: () => number, g: number): (u: number, v: number) => number {
+  const grid = Array.from({ length: g * g }, () => rnd());
+  const at = (i: number, j: number): number => grid[(((j % g) + g) % g) * g + (((i % g) + g) % g)] ?? 0.5;
+  const ease = (t: number): number => t * t * (3 - 2 * t);
+  return (u, v) => {
     const x = u * g;
     const y = v * g;
     const x0 = Math.floor(x);
     const y0 = Math.floor(y);
-    const fx = x - x0;
-    const fy = y - y0;
-    const at = (i: number, j: number): number => coarse[Math.min(g, j) * (g + 1) + Math.min(g, i)] ?? 0.5;
+    const fx = ease(x - x0);
+    const fy = ease(y - y0);
     const top = at(x0, y0) * (1 - fx) + at(x0 + 1, y0) * fx;
     const bottom = at(x0, y0 + 1) * (1 - fx) + at(x0 + 1, y0 + 1) * fx;
     return top * (1 - fy) + bottom * fy;
   };
-  const data = new Uint8Array(size * size * 4);
-  const joint = Math.max(1, Math.round(size / 96));
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      let v = 0.9 + (sample(x / size, y / size) - 0.5) * 0.12 + (rnd() - 0.5) * 0.06;
-      if (x < joint || y < joint) v = 0.64; // the joint between two slabs
-      const b = Math.round(Math.min(1, Math.max(0, v)) * 255);
-      const i = (y * size + x) * 4;
+}
+
+function greyTexture(tracker: ResourceTracker, w: number, h: number, value: (x: number, y: number) => number, srgb = true): DataTexture {
+  const data = new Uint8Array(w * h * 4);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const b = Math.round(Math.min(1, Math.max(0, value(x, y))) * 255);
+      const i = (y * w + x) * 4;
       data[i] = b;
       data[i + 1] = b;
       data[i + 2] = b;
       data[i + 3] = 255;
     }
-  }
-  const tex = new DataTexture(data, size, size, RGBAFormat);
+  const tex = new DataTexture(data, w, h, RGBAFormat);
+  tex.wrapS = RepeatWrapping;
+  tex.wrapT = RepeatWrapping;
+  if (srgb) tex.colorSpace = SRGBColorSpace;
+  tex.generateMipmaps = true;
+  tex.minFilter = LinearMipmapLinearFilter;
+  tex.needsUpdate = true;
+  return tracker.track(tex);
+}
+
+/**
+ * One concrete slab as a greyscale texture (multiplied with the floor colour): broad cloudy
+ * variation and finer mottling (both tiling seamlessly), aggregate speckle, a few faint stains, and
+ * darker saw-cut joints along two edges, so a repeat draws the expansion joints.
+ */
+export function makeConcreteTexture(tracker: ResourceTracker, seed: number, size = 256): DataTexture {
+  const rnd = seededRandom(seed);
+  const broad = valueNoise(rnd, 4);
+  const mid = valueNoise(rnd, 12);
+  const fine = valueNoise(rnd, 40);
+  const stains = Array.from({ length: 3 }, () => ({ x: rnd(), y: rnd(), r: 0.06 + rnd() * 0.1, k: 0.04 + rnd() * 0.05 }));
+  const joint = Math.max(1, Math.round(size / 96));
+  return greyTexture(tracker, size, size, (x, y) => {
+    if (x < joint || y < joint) return 0.62; // the saw cut between two slabs
+    const u = x / size;
+    const v = y / size;
+    let val = 0.9 + (broad(u, v) - 0.5) * 0.1 + (mid(u, v) - 0.5) * 0.06 + (fine(u, v) - 0.5) * 0.04;
+    const speck = rnd();
+    if (speck < 0.025) val -= 0.08 * rnd();
+    else if (speck > 0.985) val += 0.05;
+    else val += (rnd() - 0.5) * 0.025;
+    for (const st of stains) {
+      const d = Math.hypot(u - st.x, v - st.y) / st.r;
+      if (d < 1) val -= st.k * (1 - d * d);
+    }
+    return val;
+  });
+}
+
+/** Insulated wall cladding: one rib of a trapezoidal sheet profile across u (light, shadowed side, valley). */
+export function makeCladdingTexture(tracker: ResourceTracker): DataTexture {
+  const w = 32;
+  return greyTexture(tracker, w, 4, (x) => {
+    const t = x / w;
+    if (t < 0.18) return 0.98; // rib face, lit
+    if (t < 0.26) return 0.8; // rib flank
+    if (t < 0.3) return 0.72;
+    return 0.9; // pan
+  });
+}
+
+/** Glazing: 4 x 2 panes with thin dark mullions and transoms (the frame does not glow). */
+export function makeWindowTexture(tracker: ResourceTracker): DataTexture {
+  const w = 128;
+  const h = 32;
+  return greyTexture(tracker, w, h, (x, y) => {
+    const fx = (x % (w / 4)) / (w / 4);
+    const fy = (y % (h / 2)) / (h / 2);
+    if (fx < 0.05 || fx > 0.95 || fy < 0.1 || fy > 0.9) return 0.12;
+    return 0.82 + 0.14 * (y / h); // a little lighter towards the top
+  });
+}
+
+/** Black and yellow diagonal hazard stripes (sRGB colour texture). */
+export function makeHazardTexture(tracker: ResourceTracker, yellow: number, black: number): DataTexture {
+  const n = 32;
+  const data = new Uint8Array(n * n * 4);
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      const c = (x + y) % 16 < 8 ? yellow : black;
+      const i = (y * n + x) * 4;
+      data[i] = (c >> 16) & 0xff;
+      data[i + 1] = (c >> 8) & 0xff;
+      data[i + 2] = c & 0xff;
+      data[i + 3] = 255;
+    }
+  const tex = new DataTexture(data, n, n, RGBAFormat);
   tex.wrapS = RepeatWrapping;
   tex.wrapT = RepeatWrapping;
   tex.colorSpace = SRGBColorSpace;
   tex.needsUpdate = true;
   return tracker.track(tex);
+}
+
+/** A unit I-section (flange width 1 along x, depth 1 along z, length 1 along y), centred. */
+export function makeIBeam(tracker: ResourceTracker): BufferGeometry {
+  const tf = 0.14; // flange thickness
+  const tw = 0.12; // web thickness
+  const sh = new Shape();
+  sh.moveTo(-0.5, -0.5);
+  sh.lineTo(0.5, -0.5);
+  sh.lineTo(0.5, -0.5 + tf);
+  sh.lineTo(tw / 2, -0.5 + tf);
+  sh.lineTo(tw / 2, 0.5 - tf);
+  sh.lineTo(0.5, 0.5 - tf);
+  sh.lineTo(0.5, 0.5);
+  sh.lineTo(-0.5, 0.5);
+  sh.lineTo(-0.5, 0.5 - tf);
+  sh.lineTo(-tw / 2, 0.5 - tf);
+  sh.lineTo(-tw / 2, -0.5 + tf);
+  sh.lineTo(-0.5, -0.5 + tf);
+  sh.closePath();
+  const g = new ExtrudeGeometry(sh, { depth: 1, bevelEnabled: false });
+  // the profile lies in x/y and is extruded along z: turn the length onto y and centre it
+  g.translate(0, 0, -0.5);
+  g.rotateX(-Math.PI / 2);
+  return tracker.track(g);
 }
 
 /** One draw call for many copies of a unit geometry (never pickable, no shadows). */
@@ -314,8 +421,10 @@ export function buildFactoryHall(
   // ---------------------------------------------------------------- floor: concrete slabs
   const concrete = makeConcreteTexture(ctx.tracker, cfg.seed);
   concrete.repeat.set(W / cfg.slab, D / cfg.slab);
-  const floorMat = material(ctx, theme.floor, { roughness: 0.92 });
+  // sealed concrete: mostly matt, a faint sheen picks up the lamps and windows
+  const floorMat = material(ctx, theme.floor, { roughness: 0.78 });
   floorMat.map = concrete;
+  floorMat.envMapIntensity = 0.3;
   const floor = new Mesh(plane, floorMat);
   floor.name = "factory-floor";
   floor.rotation.x = -Math.PI / 2;
@@ -374,17 +483,23 @@ export function buildFactoryHall(
       ...dashed(x0 + 1, mid, x1 - 1, mid, lw * 0.8, 0.9, 0.7),
     );
   }
+  // painted lines take the concrete's grain, so they read as worn floor paint, not as tape
+  const paint = (color: number): MeshStandardMaterial => {
+    const mat = material(ctx, color, { roughness: 0.62 });
+    mat.map = concrete;
+    return mat;
+  };
   root.add(
-    instanced(ctx, plane, material(ctx, c.safety, { roughness: 0.6 }), yellow, "factory-markings"),
-    instanced(ctx, plane, material(ctx, c.walkway, { roughness: 0.6 }), walkway, "factory-walkway"),
+    instanced(ctx, plane, paint(c.safety), yellow, "factory-markings"),
+    instanced(ctx, plane, paint(c.walkway), walkway, "factory-walkway"),
   );
 
   // ---------------------------------------------------------------- walls (one-sided, facing in)
-  const wall = wallColor(theme.floor, theme.background, cfg.wallTone);
+  const wall = mixSrgb(wallColor(theme.floor, theme.background, cfg.wallTone), WALL_CLADDING, cfg.wallLift ?? 0);
   const dado = new Color(wall).multiplyScalar(0.78).getHex();
   const dh = cfg.dadoHeight;
-  const walls: Place[] = [
-    { x: cx, y: H / 2, z: z0, sx: W, sy: H, sz: 1 },
+  const backWall: Place[] = [{ x: cx, y: H / 2, z: z0, sx: W, sy: H, sz: 1 }];
+  const sideWalls: Place[] = [
     { x: x0, y: H / 2, z: cz, sx: D, sy: H, sz: 1, rotY: Math.PI / 2 },
     { x: x1, y: H / 2, z: cz, sx: D, sy: H, sz: 1, rotY: -Math.PI / 2 },
   ];
@@ -406,10 +521,27 @@ export function buildFactoryHall(
     windows.push({ x: x0 + 0.02, y: wy, z, sx: w, sy: cfg.windows.height, sz: 1, rotY: Math.PI / 2 });
     windows.push({ x: x1 - 0.02, y: wy, z, sx: w, sy: cfg.windows.height, sz: 1, rotY: -Math.PI / 2 });
   }
+  // insulated metal cladding: one rib every `rib` metres, the back wall and the sides apart so the
+  // ribs keep the same spacing on both; the dado is a concrete plinth wall
+  const rib = 0.3;
+  const clad = (length: number): MeshStandardMaterial => {
+    const mat = material(ctx, wall, { roughness: 0.7, metalness: 0.2 });
+    const tex = makeCladdingTexture(ctx.tracker);
+    tex.repeat.set(length / rib, 1);
+    mat.map = tex;
+    return mat;
+  };
+  const dadoMat = material(ctx, dado, { roughness: 0.9 });
+  dadoMat.map = concrete;
+  const glazing = makeWindowTexture(ctx.tracker);
+  const windowMat = material(ctx, c.window, { roughness: 0.15, metalness: 0.1, emissive: c.window, emissiveIntensity: cfg.windows.glow });
+  windowMat.map = glazing;
+  windowMat.emissiveMap = glazing; // the frames stay dark
   root.add(
-    instanced(ctx, plane, material(ctx, wall, { roughness: 0.95 }), walls, "factory-walls"),
-    instanced(ctx, plane, material(ctx, dado, { roughness: 0.95 }), dados, "factory-dado"),
-    instanced(ctx, plane, material(ctx, c.window, { roughness: 0.2, emissive: c.window, emissiveIntensity: cfg.windows.glow }), windows, "factory-windows"),
+    instanced(ctx, plane, clad(W), backWall, "factory-walls"),
+    instanced(ctx, plane, clad(D), sideWalls, "factory-walls-side"),
+    instanced(ctx, plane, dadoMat, dados, "factory-dado"),
+    instanced(ctx, plane, windowMat, windows, "factory-windows"),
   );
 
   // ---------------------------------------------------------------- steel: columns and roof beams
@@ -421,13 +553,28 @@ export function buildFactoryHall(
     columns.push({ x: x0 + cs / 2 + 0.02, y: H / 2, z, sx: cs, sy: H, sz: cs });
     columns.push({ x: x1 - cs / 2 - 0.02, y: H / 2, z, sx: cs, sy: H, sz: cs });
   }
-  const beams: Place[] = [{ x: cx, y: H - 0.2, z: z0 + cs, sx: W, sy: 0.4, sz: 0.25 }];
-  for (let k = 0; k <= backBays; k++) beams.push({ x: x0 + (W * k) / backBays, y: H - 0.2, z: cz, sx: 0.25, sy: 0.4, sz: D });
-  const steel = material(ctx, c.steel, { roughness: 0.5, metalness: 0.55 });
+  // roof steel: I-section rafters across the hall over every column pair, an eaves beam along the
+  // back wall, and light purlins along the hall carrying the roof
+  const ibeam = makeIBeam(ctx.tracker);
+  const beams: Place[] = [{ x: cx, y: H - 0.2, z: z0 + cs, sx: 0.22, sy: W, sz: 0.4, rotX: Math.PI / 2, rotY: Math.PI / 2 }];
+  for (let k = 0; k <= backBays; k++) beams.push({ x: x0 + (W * k) / backBays, y: H - 0.2, z: cz, sx: 0.22, sy: D, sz: 0.4, rotX: Math.PI / 2 });
+  const purlins: Place[] = [];
+  for (let z = z0 + 3; z < z1 - 0.5; z += 3) purlins.push({ x: cx, y: H - 0.06, z, sx: W, sy: 0.12, sz: 0.07 });
+  const steel = material(ctx, c.steel, { roughness: 0.55, metalness: 0.45 });
+  // column feet: a base plate and a yellow / black impact guard (forklift protection)
+  const plates: Place[] = columns.map((p) => ({ x: p.x, y: 0.012, z: p.z, sx: cs * 1.7, sy: 0.024, sz: cs * 1.7 }));
+  const guards: Place[] = columns.map((p) => ({ x: p.x, y: 0.5, z: p.z, sx: cs * 1.25, sy: 1.0, sz: cs * 1.25 }));
+  const guardMat = material(ctx, 0xffffff, { roughness: 0.6 });
+  guardMat.map = makeHazardTexture(ctx.tracker, c.safety, 0x1d1e20);
   const ceiling = new Group();
   ceiling.name = "factory-ceiling";
-  root.add(instanced(ctx, box, steel, columns, "factory-columns"), ceiling);
-  ceiling.add(instanced(ctx, box, steel, beams, "factory-beams"));
+  root.add(
+    instanced(ctx, ibeam, steel, columns, "factory-columns"),
+    instanced(ctx, box, steel, plates, "factory-column-plates"),
+    instanced(ctx, box, guardMat, guards, "factory-column-guards"),
+    ceiling,
+  );
+  ceiling.add(instanced(ctx, ibeam, steel, beams, "factory-beams"), instanced(ctx, box, steel, purlins, "factory-purlins"));
 
   // ---------------------------------------------------------------- hanging lamps over the line
   const lampY = H - cfg.lamps.drop;
@@ -441,12 +588,12 @@ export function buildFactoryHall(
   for (const z of lampRows)
     for (let k = 0; k < lampCols; k++) {
       const x = bounds.minX + ((bounds.maxX - bounds.minX) * k) / (lampCols - 1);
-      shades.push({ x, y: lampY, z, sx: 0.7, sy: 0.22, sz: 0.7 });
-      glows.push({ x, y: lampY - 0.12, z, sx: 0.56, sy: 0.02, sz: 0.56 });
+      shades.push({ x, y: lampY, z, sx: 0.62, sy: 0.34, sz: 0.62 });
+      glows.push({ x, y: lampY - 0.17, z, sx: 0.5, sy: 0.02, sz: 0.5 });
       cables.push({ x, y: (lampY + H - 0.4) / 2, z, sx: 0.02, sy: H - 0.4 - lampY, sz: 0.02 });
     }
   ceiling.add(
-    instanced(ctx, cylinder, material(ctx, c.steel, { roughness: 0.4, metalness: 0.6 }), shades, "factory-lamp-shades"),
+    instanced(ctx, ctx.cache.cone, material(ctx, c.steel, { roughness: 0.4, metalness: 0.6 }), shades, "factory-lamp-shades"),
     instanced(ctx, cylinder, material(ctx, c.lamp, { roughness: 0.3, emissive: c.lamp, emissiveIntensity: cfg.lamps.glow }), glows, "factory-lamp-glow"),
     instanced(ctx, box, steel, cables, "factory-lamp-cables"),
   );
@@ -521,22 +668,27 @@ export function buildFactoryHall(
   fork.name = "factory-forklift";
   const fBody = material(ctx, c.forklift, { roughness: 0.55, metalness: 0.2 });
   const fDark = material(ctx, c.steel, { roughness: 0.6, metalness: 0.5 });
+  // parts are collected per material and geometry and drawn instanced (a few draw calls in all)
+  const groups = new Map<MeshStandardMaterial, Map<BufferGeometry, Place[]>>();
   const part = (mat: MeshStandardMaterial, geometry: BufferGeometry, p: Place): void => {
-    const mesh = new Mesh(geometry, mat);
-    mesh.position.set(p.x, p.y, p.z);
-    mesh.rotation.set(p.rotX ?? 0, p.rotY ?? 0, 0);
-    mesh.scale.set(p.sx, p.sy, p.sz);
-    mesh.userData.noPick = true;
-    fork.add(mesh);
+    const byGeom = groups.get(mat) ?? new Map<BufferGeometry, Place[]>();
+    groups.set(mat, byGeom);
+    byGeom.set(geometry, [...(byGeom.get(geometry) ?? []), p]);
   };
-  part(fBody, box, { x: 0, y: 0.55, z: 0, sx: 1.0, sy: 0.7, sz: 1.6 });
-  part(fBody, box, { x: 0, y: 1.05, z: 0.35, sx: 0.9, sy: 0.3, sz: 0.7 });
-  part(fDark, box, { x: 0, y: 1.6, z: -0.05, sx: 0.06, sy: 1.0, sz: 0.06 }); // roof posts
-  part(fDark, box, { x: 0, y: 2.1, z: 0.2, sx: 0.95, sy: 0.05, sz: 0.9 });
-  part(fDark, box, { x: 0, y: 1.2, z: -0.9, sx: 0.8, sy: 2.2, sz: 0.1 }); // mast
-  for (const dx of [-0.25, 0.25]) part(fDark, box, { x: dx, y: 0.08, z: -1.35, sx: 0.1, sy: 0.05, sz: 0.9 }); // forks
-  for (const dx of [-0.52, 0.52]) for (const dz of [-0.5, 0.5]) part(fDark, cylinder, { x: dx, y: 0.25, z: dz, sx: 0.5, sy: 0.18, sz: 0.5 });
-  for (const w of fork.children.slice(-4)) w.rotation.z = Math.PI / 2; // wheels: cylinder axis along x
+  // body, counterweight at the back, seat, overhead guard on four posts, mast with two forks
+  const rubber = material(ctx, 0x1c1d1f, { roughness: 0.9 });
+  part(fBody, box, { x: 0, y: 0.5, z: 0.05, sx: 1.0, sy: 0.6, sz: 1.5 });
+  part(fBody, box, { x: 0, y: 0.75, z: 0.72, sx: 1.0, sy: 0.7, sz: 0.36 }); // counterweight
+  part(fDark, box, { x: 0, y: 0.92, z: 0.25, sx: 0.5, sy: 0.12, sz: 0.45 }); // seat
+  part(fDark, box, { x: 0, y: 1.12, z: 0.45, sx: 0.5, sy: 0.4, sz: 0.08 }); // backrest
+  for (const dx of [-0.45, 0.45]) for (const dz of [-0.45, 0.55]) part(fDark, box, { x: dx, y: 1.45, z: dz, sx: 0.05, sy: 1.3, sz: 0.05 });
+  part(fDark, box, { x: 0, y: 2.12, z: 0.05, sx: 0.95, sy: 0.05, sz: 1.1 }); // overhead guard
+  for (const dx of [-0.3, 0.3]) part(fDark, box, { x: dx, y: 1.25, z: -0.78, sx: 0.08, sy: 2.4, sz: 0.1 }); // mast channels
+  part(fDark, box, { x: 0, y: 0.35, z: -0.85, sx: 0.8, sy: 0.35, sz: 0.05 }); // fork carriage
+  for (const dx of [-0.25, 0.25]) part(fDark, box, { x: dx, y: 0.06, z: -1.3, sx: 0.1, sy: 0.04, sz: 0.9 }); // forks
+  // wheels: the cylinder's axis laid along x
+  for (const dx of [-0.48, 0.48]) for (const dz of [-0.5, 0.5]) part(rubber, cylinder, { x: dx, y: 0.25, z: dz, sx: 0.5, sy: 0.2, sz: 0.5, rotX: Math.PI / 2, rotY: Math.PI / 2 });
+  for (const [mat, byGeom] of groups) for (const [geometry, places] of byGeom) fork.add(instanced(ctx, geometry, mat, places, "factory-forklift-part"));
   fork.position.set(x1 - 2.6, 0, z1 - 1.8);
   fork.rotation.y = 0.6;
   props.add(fork);
@@ -626,7 +778,11 @@ export function buildFactoryHall(
       panels.push({ x: p.x, y: 0.95, z: pz + 0.152, sx: 0.28, sy: 0.32, sz: 1 }); // blank front panel
       drops.push({ x: p.x, y: (1.2 + d.trayHeight) / 2, z: pz - 0.1, sx: 0.05, sy: d.trayHeight - 1.2, sz: 0.05 });
     }
-    tray.push({ x: (minX + maxX) / 2, y: d.trayHeight, z: pz - 0.1, sx: maxX - minX + 1, sy: 0.08, sz: 0.4 });
+    // a ladder cable tray: two side rails and a rung every 0.3 m
+    const tx0 = minX - 0.5;
+    const tx1 = maxX + 0.5;
+    for (const dz of [-0.2, 0.2]) tray.push({ x: (tx0 + tx1) / 2, y: d.trayHeight, z: pz - 0.1 + dz, sx: tx1 - tx0, sy: 0.08, sz: 0.025 });
+    for (let x = tx0 + 0.1; x < tx1; x += 0.3) tray.push({ x, y: d.trayHeight - 0.03, z: pz - 0.1, sx: 0.03, sy: 0.02, sz: 0.4 });
     const hangers = Math.max(1, Math.round((maxX - minX) / cfg.lamps.spacing));
     for (let i = 0; i <= hangers; i++)
       drops.push({ x: minX + ((maxX - minX) * i) / hangers, y: (d.trayHeight + H - 0.4) / 2, z: pz - 0.1, sx: 0.03, sy: H - 0.4 - d.trayHeight, sz: 0.03 }); // hangers

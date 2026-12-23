@@ -1,6 +1,7 @@
 /** Dev page without a backend: generated lines and readings (performance check, screenshots). */
 import type { LineResponse, MachineState } from "../api/types.ts";
 import lineFixture from "../engine/__fixtures__/line.json";
+import plantFixture from "../engine/__fixtures__/line_plant.json";
 import singleFixture from "../engine/__fixtures__/line_single.json";
 import {
   STATE_SCENE,
@@ -28,8 +29,9 @@ export function startSynthetic(engine: TwinEngine, scene: string, opts: Options)
     line = stateSceneLine();
     const fixed = new Map(STATE_SCENE.map((s) => [s.id, s.state]));
     stateOf = (id) => fixed.get(id) ?? "RUNNING";
-  } else if (scene === "line" || scene === "single") {
-    line = (scene === "line" ? lineFixture : singleFixture) as unknown as LineResponse;
+  } else if (scene === "line" || scene === "single" || scene === "plant") {
+    const fixtures = { line: lineFixture, single: singleFixture, plant: plantFixture };
+    line = fixtures[scene] as unknown as LineResponse;
     stateOf = () => "RUNNING";
   } else {
     const n = Number.parseInt(scene, 10);

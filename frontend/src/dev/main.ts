@@ -4,8 +4,10 @@
  * Live mode (default): GET /line, then the WebSocket stream of the running backend
  * (`uv run poe minimal` or `uv run poe dev`).
  *
- * URL options: `fps` shows the FPS counter. `synthetic=<n|line|single|states>` runs without a
- * backend on generated data (see synthetic.ts); `freeze=<s>` freezes synthetic time (screenshots).
+ * URL options: `fps` shows the FPS counter. `synthetic=<n|line|single|plant|states>` runs without a
+ * backend on generated data (see synthetic.ts); `freeze=<s>` freezes synthetic time (screenshots);
+ * `look=dashboard` uses the dashboard's scene look (sceneConfig.ts: lighting, factory hall) and
+ * its dark theme (`theme=light` for the light one).
  */
 import { bindStream } from "../api/bind.ts";
 import { ApiError, RestClient } from "../api/rest.ts";
@@ -37,14 +39,19 @@ void start(container, selectionEl);
 
 /** three.js and the engine load as their own chunk (dynamic import), after the page shell. */
 async function start(twin: HTMLElement, selection: HTMLElement): Promise<void> {
-  const [{ TwinEngine }, { startSynthetic }] = await Promise.all([
+  const [{ TwinEngine }, { startSynthetic }, { DEFAULT_CONFIG }, { sceneConfig }, { ENGINE_THEME }] = await Promise.all([
     import("../engine/TwinEngine.ts"),
     import("./syntheticMode.ts"),
+    import("../engine/config.ts"),
+    import("../dashboard/sceneConfig.ts"),
+    import("../dashboard/theme.ts"),
   ]);
   const engine = new TwinEngine(twin, {
     fps: params.has("fps"),
+    ...(params.get("look") === "dashboard" ? { config: sceneConfig(DEFAULT_CONFIG) } : {}),
     ...(frozenAt === null ? {} : { now: () => frozenAt, wallClock: () => Date.parse("2026-01-01T00:00:10Z") }),
   });
+  if (params.get("look") === "dashboard") engine.setTheme(ENGINE_THEME[params.get("theme") === "light" ? "light" : "dark"]);
   engine.on("select", ({ machineId }) => {
     selection.hidden = machineId === null;
     selection.textContent = machineId === null ? "" : `selected: ${machineId}`;

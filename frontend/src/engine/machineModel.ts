@@ -1,6 +1,10 @@
 /**
  * Runtime model of one machine in the scene: applies a VisualSpec to its materials and
  * indicators, animates it at the smoothed rate, and composes part highlights.
+ *
+ * Indicators besides the label: a signal tower (green RUNNING, amber WARNING, red FAULT, dark
+ * otherwise: the state always comes from the backend), a soft contact shadow on the floor, and a
+ * selection ring with a soft glow under the selected machine.
  */
 import {
   BackSide,
@@ -21,6 +25,7 @@ import type { AlertSeverity } from "../api/types.ts";
 import type { BuiltMachine } from "./geometry/machines.ts";
 import type { BuildContext, PartMaterial } from "./geometry/shared.ts";
 import { labelScreenScale, MIN_VISIBLE_OPACITY } from "./labelPolicy.ts";
+import type { Tone } from "./visuals.ts";
 import type { LabelTextureFactory } from "./labels.ts";
 import type { Placement } from "./layout.ts";
 import { smoothRate, toneColor, type VisualSpec } from "./visuals.ts";
@@ -67,6 +72,11 @@ export class MachineModel {
   private readonly marker: Mesh;
   private readonly markerMaterial: MeshStandardMaterial;
   private readonly selectionRing: Mesh;
+  private readonly selectionRingMaterial: MeshBasicMaterial;
+  private readonly selectionGlow: Mesh | null = null;
+  private readonly tower: { tone: Tone; material: MeshStandardMaterial; color: Color }[] = [];
+  private towerTone: Tone | null = null;
+  private selectPhase = 0;
   private readonly label: Sprite;
   private readonly labelMaterial: SpriteMaterial;
 
@@ -125,6 +135,7 @@ export class MachineModel {
 
     const fp = placement.footprint;
     const reach = Math.max(fp.length, fp.width) / 2;
+    const extras: Object3D[] = [];
 
     // Beacon (STARVED / BLOCKED yellow, MAINTENANCE blue).
     this.beacon = new Group();
@@ -160,14 +171,85 @@ export class MachineModel {
     this.marker.visible = false;
     this.root.add(this.marker);
 
-    // Selection ring.
+    // Selection ring (pulses gently) with a soft glow on the floor.
     const ringMat = tracker.track(new MeshBasicMaterial({ color: cfg.colors.selection, transparent: true, opacity: 0.9 }));
+    this.selectionRingMaterial = ringMat;
     this.selectionRing = new Mesh(cache.torus, ringMat);
     this.selectionRing.rotation.x = -Math.PI / 2;
     this.selectionRing.position.y = 0.03;
     this.selectionRing.scale.setScalar(reach + 0.2);
     this.selectionRing.visible = false;
     this.root.add(this.selectionRing);
+
+    const disc = ctx.finishes?.disc ?? null;
+    if (disc !== null && cfg.contactShadow > 0) {
+      // soft contact shadow: grounds the machine even where the shadow map is coarse or off
+      const shadowMat = tracker.track(
+        new MeshBasicMaterial({ color: 0x000000, alphaMap: disc, transparent: true, opacity: cfg.contactShadow, depthWrite: false }),
+      );
+      const contact = new Mesh(cache.plane, shadowMat);
+      contact.name = "contact-shadow";
+      contact.rotation.x = -Math.PI / 2;
+      contact.position.y = 0.006;
+      contact.scale.set(fp.length * 1.3, fp.width * 1.3, 1);
+      contact.renderOrder = -1;
+      this.root.add(contact);
+      extras.push(contact);
+    }
+    if (disc !== null && cfg.selectionGlow > 0) {
+      const glowMat = tracker.track(
+        new MeshBasicMaterial({ color: cfg.colors.selection, alphaMap: disc, transparent: true, opacity: cfg.selectionGlow, depthWrite: false }),
+      );
+      const glow = new Mesh(cache.plane, glowMat);
+      glow.name = "selection-glow";
+      glow.rotation.x = -Math.PI / 2;
+      glow.position.y = 0.012;
+      glow.scale.setScalar(2 * (reach + 0.6));
+      glow.visible = false;
+      this.root.add(glow);
+      this.selectionGlow = glow;
+      extras.push(glow);
+    }
+
+    // Signal tower: red, amber, green segments from the top, on a short pole.
+    const st = cfg.signalTower;
+    if (st.enabled) {
+      const tower = new Group();
+      tower.name = "signal-tower";
+      tower.position.set(...built.signal);
+      const poleMat = tracker.track(new MeshStandardMaterial({ color: cfg.colors.trim, metalness: 0.4, roughness: 0.5 }));
+      const pole = new Mesh(cache.cylinder, poleMat);
+      pole.scale.set(0.025, st.pole, 0.025);
+      pole.position.y = st.pole / 2;
+      tower.add(pole);
+      const base = new Mesh(cache.cylinder, poleMat);
+      base.scale.set(st.radius * 2.1, 0.03, st.radius * 2.1);
+      base.position.y = st.pole + 0.015;
+      tower.add(base);
+      const order: [Tone, number][] = [
+        ["running", cfg.colors.running],
+        ["warning", cfg.colors.warning],
+        ["fault", cfg.colors.fault],
+      ];
+      order.forEach(([tone, color], i) => {
+        const mat = tracker.track(new MeshStandardMaterial({ color, roughness: 0.35, metalness: 0 }));
+        const seg = new Mesh(cache.cylinder, mat);
+        seg.scale.set(st.radius * 2, st.segment * 0.94, st.radius * 2);
+        seg.position.y = st.pole + 0.03 + st.segment * (i + 0.5);
+        tower.add(seg);
+        this.tower.push({ tone, material: mat, color: new Color(color) });
+      });
+      const cap = new Mesh(cache.cylinder, poleMat);
+      cap.scale.set(st.radius * 2.1, 0.02, st.radius * 2.1);
+      cap.position.y = st.pole + 0.03 + st.segment * 3 + 0.01;
+      tower.add(cap);
+      tower.traverse((o) => {
+        o.userData.noPick = true;
+        if (o instanceof Mesh) o.castShadow = true;
+      });
+      this.root.add(tower);
+      this.setTower(null);
+    }
 
     // State label (camera-facing).
     this.labelMaterial = tracker.track(new SpriteMaterial({ transparent: true, depthWrite: false, depthTest: false }));
@@ -177,7 +259,7 @@ export class MachineModel {
     this.label.visible = false;
     this.root.add(this.label);
 
-    for (const o of [this.beacon, this.halo, this.marker, this.selectionRing, this.label]) {
+    for (const o of [this.beacon, this.halo, this.marker, this.selectionRing, this.label, ...extras]) {
       o.traverse((c) => (c.userData.noPick = true));
     }
   }
@@ -222,6 +304,7 @@ export class MachineModel {
       this.lampMaterial.emissive.set(c);
     }
     this.halo.visible = spec.dqBadge;
+    this.setTower(spec.tone === "running" || spec.tone === "warning" || spec.tone === "fault" ? spec.tone : null);
     this.setAlertMarker(spec.alertMarker);
     this.setLabel(spec);
   }
@@ -237,6 +320,24 @@ export class MachineModel {
   setSelected(selected: boolean): void {
     this.selected = selected;
     this.selectionRing.visible = selected;
+    if (this.selectionGlow !== null) this.selectionGlow.visible = selected;
+    this.selectPhase = 0;
+  }
+
+  /** The lit segment of the signal tower (null: all dark, or no tower). */
+  get signalTone(): Tone | null {
+    return this.tower.length === 0 ? null : this.towerTone;
+  }
+
+  private setTower(tone: Tone | null): void {
+    this.towerTone = tone;
+    const st = this.ctx.cfg.signalTower;
+    for (const seg of this.tower) {
+      const lit = seg.tone === tone;
+      seg.material.color.copy(seg.color).multiplyScalar(lit ? 1 : st.dim);
+      seg.material.emissive.copy(lit ? seg.color : BLACK);
+      seg.material.emissiveIntensity = lit ? st.glow : 0;
+    }
   }
 
   /** Per frame: rate smoothing, motion, flashing parts and highlights, marker spin. */
@@ -250,6 +351,8 @@ export class MachineModel {
     this.flashPhase += dt * this.ctx.cfg.flashHz * 2 * Math.PI;
     const flash = new Set(spec?.flashParts ?? []);
     const pulse = 0.5 + 0.5 * Math.sin(this.flashPhase);
+    // work lights and ring lights stay lit unless the machine is greyed out or see-through
+    const glowOn = spec === null || (spec.grey === 0 && spec.opacity >= 1);
     for (const pm of this.materials) {
       const e = pm.material.emissive;
       const part = pm.part;
@@ -259,9 +362,14 @@ export class MachineModel {
       }
       const h = part === null ? 0 : (this.highlights.get(part) ?? 0);
       if (h > 0) e.set(this.ctx.cfg.colors.highlight).multiplyScalar(0.8 * h);
+      else if (glowOn && typeof pm.material.userData.glow === "number") e.set(pm.material.userData.glow);
       else e.copy(BLACK);
     }
     if (this.marker.visible) this.marker.rotation.y += dt * 1.5;
+    if (this.selected) {
+      this.selectPhase += dt;
+      this.selectionRingMaterial.opacity = 0.65 + 0.3 * (0.5 + 0.5 * Math.cos(this.selectPhase * 2.4));
+    }
   }
 
   /** Every material this model owns (tests). */

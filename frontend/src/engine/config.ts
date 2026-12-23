@@ -74,6 +74,19 @@ export interface VisualConfig {
     belt: number;
     beltStripe: number;
     glass: number;
+    /** Graphite trim: plinths, frames, corner posts, pendants. */
+    trim: number;
+    /** Bare metal: rollers, rails, turntable, spindle (brushed). */
+    steel: number;
+    /** Drive motors and gearboxes. */
+    motor: number;
+    /** Cast parts: bearing housings. */
+    cast: number;
+    rubber: number;
+    /** Dark glass of screens and lenses (never shows text). */
+    screen: number;
+    /** Warm white of work lights and ring lights on the machines (never a state colour). */
+    lamp: number;
     item: number;
     neutral: number;
     running: number;
@@ -100,6 +113,15 @@ export interface VisualConfig {
   flashHz: number;
   /** Outline thickness (m) of the at-risk part. */
   outlineThickness: number;
+  /**
+   * Signal tower on every machine (red, amber, green from the top): the segment of the state's
+   * tone lights up (RUNNING green, WARNING amber, FAULT red); every other state leaves it dark,
+   * and the label and beacon say why. Size in metres; `dim` is how bright an unlit segment is.
+   */
+  signalTower: { enabled: boolean; radius: number; segment: number; pole: number; dim: number; glow: number };
+  /** Soft contact shadow on the floor under each machine (0 = none) and the selection glow. */
+  contactShadow: number;
+  selectionGlow: number;
   labels: LabelSizing & {
     enabled: boolean;
     /** Texture font size (px); the on-screen size comes from pixelHeight. */
@@ -116,6 +138,11 @@ export interface VisualConfig {
     /** Shadows only for lines up to this many machines. */
     shadowMaxMachines: number;
     fov: number;
+    /**
+     * Turn of the default view about the vertical (degrees, positive = from the front left), so
+     * the line is seen at three-quarters and its depth shows. Optional, default 0 (straight on).
+     */
+    yawDeg?: number;
   };
   /**
    * Optional scene realism (DESIGN.md §10). Every part is opt-in: without `scene` (the default)
@@ -141,6 +168,10 @@ export interface SceneConfig {
   };
   /** Softer, tighter shadows: PCF blur radius, shadow map size, shadow darkness (0..1). */
   softShadows?: { radius: number; mapSize: number; intensity: number };
+  /** Redraw the shadow map every n-th frame (1 or unset = every frame). */
+  shadowEvery?: number;
+  /** Tone-mapping exposure of the renderer (1 = three's default). */
+  exposure?: number;
   /** Image-based reflections from three's RoomEnvironment (needs a real WebGL renderer). */
   environment?: { intensity: number };
   /** Distance fog in the background colour; near / far are multiples of the framing distance. */
@@ -161,6 +192,11 @@ export interface FactoryConfig {
   dadoHeight: number;
   /** 0 = walls in the floor colour, 1 = in the background colour. */
   wallTone: number;
+  /**
+   * Lightens the walls towards light-grey cladding (0 = as mixed by wallTone, 1 = the cladding
+   * colour), so the hall reads as a lit building rather than a dark box. Optional, default 0.
+   */
+  wallLift?: number;
   /** Concrete slab size (the expansion joints repeat at this distance). */
   slab: number;
   /** Column spacing along the walls (one window per bay). */
@@ -248,6 +284,13 @@ export const DEFAULT_CONFIG: VisualConfig = {
     belt: 0x3d444c,
     beltStripe: 0x5f6873,
     glass: 0x9ec9e6,
+    trim: 0x34393f,
+    steel: 0xb4b9be,
+    motor: 0x4f5964,
+    cast: 0x5f656c,
+    rubber: 0x1d1f21,
+    screen: 0x0d1013,
+    lamp: 0xfff2de,
     item: 0xc9a46a,
     neutral: 0x9aa4ae,
     running: 0x43a047,
@@ -268,6 +311,9 @@ export const DEFAULT_CONFIG: VisualConfig = {
   maintenanceTint: 0.45,
   flashHz: 2,
   outlineThickness: 0.035,
+  signalTower: { enabled: true, radius: 0.06, segment: 0.095, pole: 0.26, dim: 0.2, glow: 1.8 },
+  contactShadow: 0.55,
+  selectionGlow: 0.35,
   labels: {
     enabled: true,
     fontPx: 44,

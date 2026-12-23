@@ -51,6 +51,7 @@ import { DEFAULT_CONFIG, type VisualConfig } from "./config.ts";
 import { buildMachine } from "./geometry/machines.ts";
 import { buildTransfer } from "./geometry/transfer.ts";
 import { GeometryCache, makeBeltTexture, type BuildContext } from "./geometry/shared.ts";
+import { makeFinishes, type Finishes } from "./geometry/finish.ts";
 import { BufferModel } from "./buffers.ts";
 import { buildFactoryHall, type FactoryHall, type GhostModel } from "./factory.ts";
 import { FpsMeter } from "./fps.ts";
@@ -116,7 +117,8 @@ interface Framing {
 
 export interface RendererLike {
   readonly domElement: HTMLElement;
-  shadowMap: { enabled: boolean };
+  /** autoUpdate / needsUpdate: three's WebGLRenderer (config.scene.shadowEvery redraws the map less often). */
+  shadowMap: { enabled: boolean; autoUpdate?: boolean; needsUpdate?: boolean };
   setSize(width: number, height: number, updateStyle?: boolean): void;
   setPixelRatio(ratio: number): void;
   setClearColor?(color: number): void;
@@ -206,6 +208,7 @@ export class TwinEngine {
   };
   private readonly cache: GeometryCache;
   private readonly beltTexture;
+  private readonly finishes: Finishes;
   /** sun = the shadow-casting key light; extra = fill and rim of the optional rig (config.scene.lighting) */
   private readonly lights: { hemi: HemisphereLight; sun: DirectionalLight; extra: DirectionalLight[] };
   private readonly raycaster = new Raycaster();
@@ -294,6 +297,8 @@ export class TwinEngine {
       extra.push(light);
     }
     this.lights = { hemi, sun, extra };
+    const exposure = this.cfg.scene?.exposure;
+    if (exposure !== undefined && "toneMappingExposure" in this.renderer) (this.renderer as { toneMappingExposure: number }).toneMappingExposure = exposure;
     const env = this.cfg.scene?.environment;
     if (env !== undefined) {
       const texture = (opts.createEnvironment ?? roomEnvironment)(this.renderer);
@@ -307,6 +312,7 @@ export class TwinEngine {
 
     this.cache = new GeometryCache(this.shared);
     this.beltTexture = makeBeltTexture(this.cfg, this.shared);
+    this.finishes = makeFinishes(this.shared);
 
     this.tooltipView = opts.tooltip === false ? null : TooltipView.create(container);
     this.fpsMeter = opts.fps === true ? new FpsMeter(container) : null;
@@ -651,9 +657,29 @@ export class TwinEngine {
     // a cutaway: roof beams and lamps go while the camera looks down from above them
     if (this.hall !== null) this.hall.ceiling.visible = this.camera.position.y < this.hall.ceilingY;
     this.updateLabels();
+    this.scheduleShadows();
     this.renderer.render(this.scene, this.camera);
     this.fpsMeter?.frame(nowMs);
   }
+
+  /**
+   * config.scene.shadowEvery: redraw the shadow map only every n-th frame. The lights never move
+   * between layouts and only small parts animate, so a shadow a frame or two old is not visible,
+   * but every skipped frame saves a full shadow pass.
+   */
+  private scheduleShadows(): void {
+    const every = this.cfg.scene?.shadowEvery ?? 1;
+    const map = this.renderer.shadowMap;
+    if (every <= 1 || !map.enabled) {
+      if (map.autoUpdate === false) map.autoUpdate = true;
+      return;
+    }
+    map.autoUpdate = false;
+    this.shadowFrame = (this.shadowFrame + 1) % every;
+    if (this.shadowFrame === 0) map.needsUpdate = true;
+  }
+
+  private shadowFrame = -1;
 
   /** Free everything: frame loop, listeners, controls, GPU resources, DOM. Safe to call twice. */
   dispose(): void {
@@ -818,7 +844,7 @@ export class TwinEngine {
 
   private buildContext(): BuildContext {
     const pickMaterial = this.layoutTracker.track(new MeshBasicMaterial({ visible: false }));
-    return { cfg: this.cfg, cache: this.cache, tracker: this.layoutTracker, beltTexture: this.beltTexture, pickMaterial };
+    return { cfg: this.cfg, cache: this.cache, tracker: this.layoutTracker, beltTexture: this.beltTexture, pickMaterial, finishes: this.finishes };
   }
 
   /** How far a plant line's sign stands out left of the row's first machine (m). */
@@ -868,7 +894,8 @@ export class TwinEngine {
       const ghost = (p: Placement): GhostModel | null => {
         const m = machines.get(p.id);
         if (m === undefined) return null;
-        const built = buildMachine(ctx, m, footprintOf(m.kind, this.cfg.layout));
+        // background copies: low detail (no bevels, no small parts); they are small and grey anyway
+        const built = buildMachine({ ...ctx, detail: "low" }, m, footprintOf(m.kind, this.cfg.layout));
         return { root: built.root, materials: built.materials.map((x) => x.material), belt: built.belt };
       };
       // a plant (ADR 0033): the real lines stand where the decorative ones would, so there are none
@@ -966,14 +993,23 @@ export class TwinEngine {
       tanV *= Math.max(0.1, (h - this.insets.top - this.insets.bottom) / h);
       tanH *= Math.max(0.1, (w - this.insets.left - this.insets.right) / w);
     }
-    const fit = Math.max((maxX - minX) / 2 / tanH, (maxZ - minZ) / 2 / tanV, 4);
+    // config.render.yawDeg turns the view about the vertical: fit the bounds as the turned camera sees them
+    const yaw = ((this.cfg.render.yawDeg ?? 0) * Math.PI) / 180;
+    const cy = Math.abs(Math.cos(yaw));
+    const sy = Math.abs(Math.sin(yaw));
+    const w = maxX - minX;
+    const dz = maxZ - minZ;
+    const fit = Math.max((w * cy + dz * sy) / 2 / tanH, (w * sy + dz * cy) / 2 / tanV, 4);
     const d = fit * 1.15 + 2;
     const distance = Math.hypot(d * 0.05, d * 0.5, d * 0.9);
     // default: about 29 degrees down; a given elevation keeps the distance and tilts the view
     const e = elevationDeg === undefined ? null : (elevationDeg * Math.PI) / 180;
     const up = e === null ? d * 0.5 : distance * Math.sin(e);
     const back = e === null ? d * 0.9 : distance * Math.cos(e);
-    return { target: new Vector3(cx, 0.8, cz), position: new Vector3(cx - d * 0.05, up, cz + back), distance };
+    const ox = -d * 0.05;
+    const px = ox * Math.cos(yaw) - back * Math.sin(yaw);
+    const pz = ox * Math.sin(yaw) + back * Math.cos(yaw);
+    return { target: new Vector3(cx, 0.8, cz), position: new Vector3(cx + px, up, cz + pz), distance };
   }
 
   private applyFraming(f: Framing): void {
@@ -1040,6 +1076,7 @@ export class TwinEngine {
       this.fitShadowCamera(layout);
     }
     cam.updateProjectionMatrix();
+    this.shadowFrame = -1; // new layout or lights: the next frame draws the shadows
     this.applyBackground();
     this.controls.update();
   }

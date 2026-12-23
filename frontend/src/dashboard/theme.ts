@@ -60,9 +60,9 @@ export function useTheme(): Theme {
  * REPLAY banner and an amber frame with a soft vignette around the 3D view (styles.css).
  */
 export const ENGINE_THEME: Record<Theme, { background: number; replayBackground: number; floor: number; grid: number }> = {
-  // DESIGN.md §10: the background keeps the glass's cool indigo / lavender hue; the floor is concrete
-  // grey (the factory hall's slabs, sceneConfig.ts) and the hall walls are mixed from the two, so the
-  // machines, not the room, carry the contrast. The grid is used only without the hall.
-  dark: { background: 0x151a2c, replayBackground: 0x1d1a16, floor: 0x2a2d35, grid: 0x262c45 },
+  // The 3D hall is neutral: a graphite background with only a trace of the glass's cool hue, and a
+  // concrete-grey floor (the factory hall's slabs, sceneConfig.ts); the hall walls are mixed from the
+  // two, so the machines, not the room, carry the contrast. The grid is used only without the hall.
+  dark: { background: 0x17191e, replayBackground: 0x1d1a16, floor: 0x403f3c, grid: 0x2c2f36 },
   light: { background: 0xdcdde9, replayBackground: 0xdcdde9, floor: 0xcdcac4, grid: 0xbfc1d4 },
 };
